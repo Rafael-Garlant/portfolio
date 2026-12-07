@@ -14,7 +14,7 @@ Respostas da entrevista, para montar o site. Começada em 2026-12-04.
 
 ## Provas
 - No ar: z4uoutfit.com.br, site da Z4U, a marca de roupa dele. É o único que pode ser mostrado hoje.
-- Outro: site de uma agência de design parceira da Z4U. Fora do ar, sem print e sem código.
+- Outro: site da HGM Design, agência de design parceira da Z4U, no ar em hgmdesign.com.br. A agência liberou mostrar (confirmado por ele em 07/12).
 - Nada da SPBIM nem da Prescia.
 - Resultado em número: nenhum até agora.
 - Depoimento: nenhum (o site da Z4U é dele mesmo).
@@ -67,7 +67,7 @@ Respostas da entrevista, para montar o site. Começada em 2026-12-04.
   1. Abertura: nome, frase e botão do WhatsApp. 3D e partículas que reagem ao mouse.
   2. A virada: site não é cartão de visita, uma boa página leva o cliente até o WhatsApp. Texto que se revela com a rolagem.
   3. Para quem: profissionais liberais, negócios locais, cursos e mentorias, construtoras e imobiliárias; cada um leva à sua página de exemplo. Faixa de texto que desliza e cartões que reagem ao mouse.
-  4. Trabalhos: a Z4U, no ar, e as quatro páginas de exemplo, marcadas como exemplo. Desde 07/12, galeria que corre de lado com a rolagem; cada página aparece inteira numa janela e desce sozinha (capturas em `site\img\pagina-<nome>.webp`). Trabalho novo é um bloco `li.trabalho` a mais no HTML.
+  4. Trabalhos: a Z4U e a HGM Design (desde 07/12), no ar, e as quatro páginas de exemplo, marcadas como exemplo. Desde 07/12, galeria que corre de lado com a rolagem; cada página aparece inteira numa janela e desce sozinha (capturas em `site\img\pagina-<nome>.webp`). Trabalho novo é um bloco `li.trabalho` a mais no HTML.
   5. O que entra: textos da página, domínio e hospedagem, integrações e manutenção mensal; identidade visual à parte, se precisar (07/12); também sites com mais páginas.
   6. Como funciona: conversa no WhatsApp, proposta, layout para aprovar (ajustes à vontade até aprovar), no ar em 7 a 15 dias, manutenção. A parte fica parada e os passos trocam com a rolagem. Desde 07/12, cada passo tem uma ilustração cromada no lugar do número grande, e a troca pede menos rolagem.
   7. Perguntas frequentes: preço (sob consulta), prazo, logo, o que o cliente manda, ajustes e domínio. Desde 07/12 é uma conversa: o visitante toca a pergunta e a resposta chega como mensagem dele; antes era a lista que abre uma por vez, que ele achou padronizada.
@@ -84,9 +84,9 @@ Respostas da entrevista, para montar o site. Começada em 2026-12-04.
 
 ## Ideias para a construção
 - 3D pesado só na abertura. No celular, efeitos mais leves; quem desligou a animação no aparelho vê o site parado.
+- Desempenho (revisão de 07/12): a fonte Archivo fica no próprio site (`site\fontes\`), sem Google Fonts; no toque, o globo desenha a 30 quadros por segundo; capturas de Trabalhos com versão de 640 px, carregadas uma a uma. Preload da fonte foi testado e piorou o celular fraco; não usar.
 
 ## Em aberto
-- Site da agência: só entra quando voltar ao ar, e com o ok da agência para mostrar.
 - Conhecidos com negócio para as páginas reais: ele vai pensar.
 - Domínio: ver se garlant está livre.
 - Número do WhatsApp do site: marcador no objeto CONFIG, no topo de `site\js\site.js`.

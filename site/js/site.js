@@ -68,6 +68,8 @@ const CONFIG = {
     // Aparelho fraco ou celular começa na versão leve; se os quadros caírem durante o uso, desce mais um nível.
     const fraco = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
     const toque = matchMedia('(pointer: coarse)').matches;
+    // No toque o globo gira a 30 quadros por segundo: a velocidade vem do relógio, então o olho não vê a diferença e a bateria agradece.
+    const passoMin = toque ? 29 : 0;
     let nivel = fraco || toque || innerWidth < 760 ? 'leve' : 'cheio';
 
     let W = 0, H = 0, R = 0, cx = 0, cy = 0, dpr = 1;
@@ -80,7 +82,7 @@ const CONFIG = {
 
     function gerar() {
       const area = W * H;
-      const n = nivel === 'cheio' ? limitar(Math.round(area / 620), 400, 1400) : limitar(Math.round(area / 800), 320, 600);
+      const n = nivel === 'cheio' ? limitar(Math.round(area / 620), 400, 1400) : toque ? limitar(Math.round(area / 950), 300, 480) : limitar(Math.round(area / 800), 320, 600);
       const ouro = Math.PI * (3 - Math.sqrt(5));
       pts = new Array(n);
       for (let i = 0; i < n; i++) {
@@ -157,11 +159,12 @@ const CONFIG = {
       const fps = (contagem * 1000) / (t - inicioContagem);
       inicioContagem = t; contagem = 0;
       if (nivel === 'cheio' && fps < 45) { nivel = 'leve'; medir(); }
-      else if (nivel === 'leve' && fps < 26) { nivel = 'parado'; ligar(); desenhar(0); }
+      else if (nivel === 'leve' && fps < (toque ? 20 : 26)) { nivel = 'parado'; ligar(); desenhar(0); }
     }
 
     function passo(t) {
       if (!rodando) return;
+      if (passoMin && ultimo && t - ultimo < passoMin) { quadro = requestAnimationFrame(passo); return; }
       const dt = Math.min(0.05, (t - (ultimo || t)) / 1000);
       ultimo = t;
       giro += dt * 0.13;
@@ -288,20 +291,25 @@ const CONFIG = {
     blocos.forEach((b) => vigia.observe(b));
 
     let pedidoLuz = 0, ex = 0, ey = 0;
+    // A luz do CSS alcança uns 220px; com folga, o bloco mais longe que isso não muda nada à vista e fica sem escrita.
+    const alcance = 600;
     const luz = () => {
       pedidoLuz = 0;
-      blocos.forEach((b) => {
-        const r = b.getBoundingClientRect();
-        b.style.setProperty('--mx', (ex - r.left).toFixed(0) + 'px');
-        b.style.setProperty('--my', (ey - r.top).toFixed(0) + 'px');
+      // Lê todos os retângulos antes de escrever, para o navegador calcular o layout uma vez só por quadro.
+      const rets = blocos.map((b) => b.getBoundingClientRect());
+      rets.forEach((r, i) => {
+        const dx = Math.max(r.left - ex, 0, ex - r.right), dy = Math.max(r.top - ey, 0, ey - r.bottom);
+        if (dx * dx + dy * dy > alcance * alcance) return;
+        blocos[i].style.setProperty('--mx', (ex - r.left).toFixed(0) + 'px');
+        blocos[i].style.setProperty('--my', (ey - r.top).toFixed(0) + 'px');
       });
     };
     secao.addEventListener('pointermove', (e) => {
       if (e.pointerType !== 'mouse' || reduz) return;
       ex = e.clientX; ey = e.clientY;
-      // Na primeira entrada a luz já nasce no cursor, sem passar pelo centro do bloco.
-      if (!secao.classList.contains('luz-dentro')) { luz(); secao.classList.add('luz-dentro'); }
-      else if (!pedidoLuz) pedidoLuz = requestAnimationFrame(luz);
+      // Na primeira entrada a luz já nasce no cursor: a posição e a classe entram no mesmo quadro.
+      secao.classList.add('luz-dentro');
+      if (!pedidoLuz) pedidoLuz = requestAnimationFrame(luz);
     });
     secao.addEventListener('pointerleave', () => secao.classList.remove('luz-dentro'));
     // Rolar com o mouse parado move os blocos sob o cursor.
@@ -374,7 +382,10 @@ const CONFIG = {
       if (k === ativo) return;
       ativo = k;
       itens.forEach((li, i) => li.classList.toggle('ativo', i === k));
-      if (k >= 0) { const g = paginas[k]; g.fase = g.pos > 0 ? 'volta' : 'espera'; g.relogio = 0; g.vel = 0; }
+      if (k >= 0) {
+        const g = paginas[k]; g.fase = g.pos > 0 ? 'volta' : 'espera'; g.relogio = 0; g.vel = 0;
+        carregar(k); carregar(k + 1);
+      }
       ligar();
     }
 
@@ -454,10 +465,14 @@ const CONFIG = {
     });
     lista.addEventListener('focusout', (e) => { if (!lista.contains(e.relatedTarget)) { comFoco = -1; marcar(); } });
 
-    // As janelas à direita, fora da tela, só carregariam ao entrar; perto da seção, carregam todas.
+    // As janelas à direita, fora da tela, só carregariam ao entrar. Perto da seção carregam as duas primeiras;
+    // as outras vêm quando o cartão anterior fica em foco (ver marcar).
+    let perto = false;
+    const carregar = (i) => { if (perto && paginas[i] && paginas[i].img.loading !== 'eager') paginas[i].img.loading = 'eager'; };
     new IntersectionObserver((ent, vigia) => {
       if (!ent[ent.length - 1].isIntersecting) return;
-      paginas.forEach((g) => { g.img.loading = 'eager'; });
+      perto = true;
+      carregar(0); carregar(1); carregar(ativo + 1);
       vigia.disconnect();
     }, { rootMargin: '100% 0px' }).observe(secao);
     new IntersectionObserver((ent) => { naTela = ent[ent.length - 1].isIntersecting; ligar(); }).observe(secao);
@@ -521,8 +536,10 @@ const CONFIG = {
       const p = limitar(-rv.top / Math.max(1, virada.offsetHeight - vh) * 1.3, 0, 1);
       const n = Math.round(p * palavras.length);
       if (n !== acesas) {
+        // Só as palavras entre o índice anterior e o novo mudam de estado; sem índice anterior (acesas < 0), todas.
+        const de = acesas < 0 ? 0 : Math.min(acesas, n), ate = acesas < 0 ? palavras.length : Math.max(acesas, n);
+        for (let i = de; i < ate; i++) palavras[i].classList.toggle('aceso', i < n);
         acesas = n;
-        palavras.forEach((s, i) => s.classList.toggle('aceso', i < n));
       }
     }
 
