@@ -448,41 +448,45 @@
       </div>
 
       <form class="formulario" id="formulario" novalidate>
-        <div class="campo">
-          <label for="f-nome">Nome</label>
-          <input id="f-nome" name="nome" type="text" autocomplete="name" required aria-describedby="f-nome-erro">
-          <p class="erro" id="f-nome-erro"></p>
-        </div>
-        <div class="campo">
-          <label for="f-whats">Seu WhatsApp, com DDD</label>
-          <input id="f-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="f-whats-erro">
-          <p class="erro" id="f-whats-erro"></p>
-        </div>
-        <div class="campo">
-          <label for="f-tipo">Tipo de negócio</label>
-          <div class="seletor">
-            <select id="f-tipo" name="tipo" required aria-describedby="f-tipo-erro">
-              <option value="">Escolha uma opção</option>
-              <option>Profissional liberal</option>
-              <option>Negócio local</option>
-              <option>Curso ou mentoria</option>
-              <option>Construtora ou imobiliária</option>
-              <option>Outro</option>
-            </select>
+        <div class="formulario-campos">
+          <div class="campo">
+            <label for="f-nome">Nome</label>
+            <input id="f-nome" name="nome" type="text" autocomplete="name" required aria-describedby="f-nome-erro">
+            <p class="erro" id="f-nome-erro"></p>
           </div>
-          <p class="erro" id="f-tipo-erro"></p>
+          <div class="campo">
+            <label for="f-whats">Seu WhatsApp, com DDD</label>
+            <input id="f-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="f-whats-erro">
+            <p class="erro" id="f-whats-erro"></p>
+          </div>
+          <fieldset class="campo opcoes">
+            <legend>Tipo de negócio</legend>
+            <div class="opcoes-lista">
+              <label class="opcao"><input id="f-tipo" type="radio" name="tipo" value="Profissional liberal" required aria-describedby="f-tipo-erro"><span class="opcao-corpo"><span class="opcao-marca"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-marcado"/></svg></span><span class="opcao-texto" data-texto="Profissional liberal">Profissional liberal</span></span></label>
+              <label class="opcao"><input type="radio" name="tipo" value="Negócio local" aria-describedby="f-tipo-erro"><span class="opcao-corpo"><span class="opcao-marca"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-marcado"/></svg></span><span class="opcao-texto" data-texto="Negócio local">Negócio local</span></span></label>
+              <label class="opcao"><input type="radio" name="tipo" value="Curso ou mentoria" aria-describedby="f-tipo-erro"><span class="opcao-corpo"><span class="opcao-marca"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-marcado"/></svg></span><span class="opcao-texto" data-texto="Curso ou mentoria">Curso ou mentoria</span></span></label>
+              <label class="opcao"><input type="radio" name="tipo" value="Construtora ou imobiliária" aria-describedby="f-tipo-erro"><span class="opcao-corpo"><span class="opcao-marca"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-marcado"/></svg></span><span class="opcao-texto" data-texto="Construtora ou imobiliária">Construtora ou imobiliária</span></span></label>
+              <label class="opcao"><input type="radio" name="tipo" value="Outro" aria-describedby="f-tipo-erro"><span class="opcao-corpo"><span class="opcao-marca"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-marcado"/></svg></span><span class="opcao-texto" data-texto="Outro">Outro</span></span></label>
+            </div>
+            <p class="erro" id="f-tipo-erro"></p>
+          </fieldset>
+          <div class="campo">
+            <label for="f-msg">Mensagem</label>
+            <textarea id="f-msg" name="mensagem" rows="4" required aria-describedby="f-msg-erro"></textarea>
+            <p class="erro" id="f-msg-erro"></p>
+          </div>
+          <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
         </div>
-        <div class="campo">
-          <label for="f-msg">Mensagem</label>
-          <textarea id="f-msg" name="mensagem" rows="4" required aria-describedby="f-msg-erro"></textarea>
-          <p class="erro" id="f-msg-erro"></p>
+        <!-- Só repete o que já está nos campos: fica fora do leitor de tela para não falar a cada tecla. -->
+        <div class="previa" aria-hidden="true" hidden>
+          <p class="previa-titulo">A mensagem que chega para mim</p>
+          <p class="previa-texto" data-previa></p>
         </div>
-        <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
         <div class="formulario-fim">
           <button class="botao-form" type="submit">Enviar pelo WhatsApp</button>
           <p class="formulario-nota"><span data-nota-envio>O WhatsApp abre com a sua mensagem pronta para enviar.</span> Seus dados servem só para eu responder você.</p>
+          <p class="formulario-retorno" id="formulario-retorno" role="status" tabindex="-1"></p>
         </div>
-        <p class="formulario-retorno" id="formulario-retorno" role="status" tabindex="-1"></p>
       </form>
     </div>
   </section>
@@ -505,6 +509,7 @@
   <linearGradient id="g-cromo-120" gradientUnits="userSpaceOnUse" x1="0" y1="12" x2="0" y2="110"><stop offset=".1" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#D5DCE2"/><stop offset=".65" stop-color="#9AA5AF"/><stop offset=".95" stop-color="#E9EEF2"/></linearGradient>
   <symbol id="i-conversa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11.2l-4.4 3.7a.5.5 0 0 1-.8-.4V16a2 2 0 0 1-2-2V6.5A2.5 2.5 0 0 1 6.5 4Z"/><path d="M8.5 9h7M8.5 12h4.5"/></symbol>
   <symbol id="i-saida" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 16 16 8M9.5 8H16v6.5"/></symbol>
+  <symbol id="i-marcado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="m6 12.5 4 4 8-9"/></symbol>
   <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" stroke="none"/></symbol>
 </svg>
 </body>

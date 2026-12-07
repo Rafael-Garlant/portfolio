@@ -632,7 +632,7 @@ const CONFIG = {
 
   // Cópia por e-mail: o contato chega mesmo se a pessoa abrir o WhatsApp e desistir de enviar.
   // keepalive deixa o envio terminar mesmo se a pessoa sair da página.
-  function enviarEmail(v) {
+  function enviarEmail() {
     if (form.elements.botcheck.checked) return;
     fetch('https://api.web3forms.com/submit', {
       method: 'POST',
@@ -655,31 +655,62 @@ const CONFIG = {
     tipo: (v) => v ? '' : 'Escolha o tipo de negócio.',
     mensagem: (v) => v.trim().length >= 3 ? '' : 'Escreva em poucas palavras o que você precisa.'
   };
-  function conferir(campo) {
-    const msg = regras[campo.name](campo.value);
-    campo.setAttribute('aria-invalid', msg ? 'true' : 'false');
-    $('#' + campo.id + '-erro').textContent = msg;
+  const v = (n) => form.elements[n].value.trim();
+  // O tipo é um grupo de radios: form.elements devolve a lista, não um campo.
+  const controles = (n) => { const c = form.elements[n]; return c.tagName ? [c] : [...c]; };
+  function conferir(n) {
+    const msg = regras[n](form.elements[n].value);
+    const lista = controles(n);
+    lista.forEach((c) => c.setAttribute('aria-invalid', msg ? 'true' : 'false'));
+    $('#' + lista[0].getAttribute('aria-describedby')).textContent = msg;
     return !msg;
   }
-  const campos = Object.keys(regras).map((n) => form.elements[n]);
-  campos.forEach((c) => {
-    const evento = c.tagName === 'SELECT' ? 'change' : 'input';
-    c.addEventListener(evento, () => { if (c.getAttribute('aria-invalid') === 'true') conferir(c); });
+  const campos = Object.keys(regras);
+
+  // Uma montagem só: o envio junta os pedaços em texto e a prévia desenha os mesmos pedaços.
+  const pedacos = () => [
+    CONFIG.MENSAGEM + '\n\nNome: ', { campo: 'nome' },
+    '\nWhatsApp: ', { campo: 'whatsapp' },
+    '\nTipo de negócio: ', { campo: 'tipo' },
+    '\nMensagem: ', { campo: 'mensagem' }
+  ];
+  const montarMensagem = () => pedacos().map((p) => typeof p === 'string' ? p : v(p.campo)).join('');
+
+  const previa = $('.previa', form);
+  const previaTexto = $('[data-previa]', form);
+  const vazios = { nome: 'seu nome', whatsapp: 'seu número com DDD', tipo: 'sua escolha', mensagem: 'o que você precisa' };
+  function desenharPrevia() {
+    previaTexto.replaceChildren(...pedacos().map((p) => {
+      if (typeof p === 'string') return p;
+      const s = document.createElement('span');
+      s.dataset.campo = p.campo;
+      s.textContent = v(p.campo) || vazios[p.campo];
+      s.className = v(p.campo) ? 'previa-valor' : 'previa-vazio';
+      return s;
+    }));
+  }
+  previa.hidden = false;
+  desenharPrevia();
+  // Marca na prévia a linha do campo em uso, para ligar o que se digita ao que vai chegar.
+  form.addEventListener('focusin', (e) => { if (regras[e.target.name]) previa.dataset.ativo = e.target.name; });
+  form.addEventListener('focusout', () => { delete previa.dataset.ativo; });
+
+  form.addEventListener('input', (e) => {
+    const n = e.target.name;
+    if (regras[n] && e.target.getAttribute('aria-invalid') === 'true') conferir(n);
+    desenharPrevia();
   });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const invalidos = campos.filter((c) => !conferir(c));
+    const invalidos = campos.filter((n) => !conferir(n));
     retorno.className = 'formulario-retorno';
     if (invalidos.length) {
       retorno.classList.add('problema');
       retorno.textContent = invalidos.length === 1 ? 'Falta corrigir 1 campo.' : 'Faltam corrigir ' + invalidos.length + ' campos.';
-      invalidos[0].focus();
+      controles(invalidos[0])[0].focus();
       return;
     }
-    const v = (n) => form.elements[n].value.trim();
-    const texto = CONFIG.MENSAGEM + '\n\nNome: ' + v('nome') + '\nWhatsApp: ' + v('whatsapp') +
-      '\nTipo de negócio: ' + v('tipo') + '\nMensagem: ' + v('mensagem');
-    const url = linkWhats(texto);
+    const url = linkWhats(montarMensagem());
     const janela = window.open(url, '_blank');
     if (janela) janela.opener = null;
     retorno.classList.add('ok');
@@ -692,6 +723,6 @@ const CONFIG = {
     retorno.append(a);
     retorno.focus();
     registrar('Formulário enviado');
-    if (CONFIG.WEB3FORMS) enviarEmail(v);
+    if (CONFIG.WEB3FORMS) enviarEmail();
   });
 })();

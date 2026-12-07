@@ -6,15 +6,18 @@
   --apoio: #A1A1A8;
   --fraco: #85858D;
   --cromo: #E9EEF2;
-  /* Campos do formulário: entrada de texto, seleção e a lista de opções que ela abre. */
+  /* Campos do formulário: entrada de texto, opções de um toque e a prévia da mensagem. */
   --campo-fundo: #0C0C0E;
   --campo-borda: #6B6B73;
   --campo-borda-hover: #8A8A93;
   --campo-borda-foco: var(--cromo);
   --campo-raio: 12px;
-  --campo-lista-fundo: #16161A;
-  --campo-opcao-hover: rgba(255, 255, 255, .08);
-  --campo-opcao-marcada: rgba(233, 238, 242, .14);
+  --campo-opcao-hover: rgba(255, 255, 255, .06);
+  --campo-opcao-marca: #8A8A93;
+  --campo-opcao-marcada: var(--cromo);
+  --campo-opcao-marcada-tinta: #0A0A0B;
+  --previa-fundo: var(--profundo);
+  --previa-raio: 18px;
   --erro: #FFA9A1;
   /* Perguntas frequentes em forma de conversa. */
   --conversa-raio: 24px;
@@ -607,60 +610,103 @@ html.js .abertura-acoes { animation: aparece .9s var(--saida) .8s both; }
   position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: radial-gradient(50% 60% at 18% 0%, rgba(200, 214, 226, .09), transparent 70%);
 }
-.fim-grade { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px clamp(40px, 6vw, 96px); align-items: start; }
+.fim-grade { display: grid; gap: clamp(48px, 6vw, 80px); }
+/* Título à esquerda e os outros caminhos à direita, nas mesmas colunas dos campos e da prévia logo abaixo. */
+.fim-chamada { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: 1fr auto; column-gap: clamp(40px, 6vw, 96px); align-items: end; }
 .fim h2 {
+  grid-row: span 2;
   font-size: clamp(46px, 7vw, 112px); font-stretch: var(--largo); font-weight: 540;
   line-height: .96; letter-spacing: -0.04em; max-width: 8em;
 }
-.fim-chamada > p { margin-top: 22px; color: var(--apoio); font-size: clamp(17px, 1.4vw, 20px); }
-.fim-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; margin-top: clamp(32px, 4vw, 52px); }
+.fim-chamada > p { color: var(--apoio); font-size: clamp(17px, 1.4vw, 20px); }
+.fim-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; margin-top: clamp(20px, 2.4vw, 32px); }
 
-.formulario { display: grid; gap: 18px; padding: clamp(24px, 2.6vw, 36px); background: var(--placa); border: 1px solid var(--fio); border-radius: 24px; }
+.formulario { display: grid; gap: 24px; padding: clamp(24px, 2.6vw, 36px); background: var(--placa); border: 1px solid var(--fio); border-radius: 24px; }
+html.js .formulario {
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: auto 1fr; column-gap: clamp(28px, 4vw, 64px);
+  grid-template-areas: "campos previa" "fim previa";
+}
+html.js .formulario-campos { grid-area: campos; }
+html.js .previa { grid-area: previa; }
+html.js .formulario-fim { grid-area: fim; }
+.formulario-campos { display: grid; gap: 22px; }
 .campo { display: grid; gap: 8px; }
 .campo label { font-weight: 600; font-size: 15.5px; }
-.campo input, .campo select, .campo textarea {
+.campo input, .campo textarea {
   width: 100%; min-height: 50px; padding: 12px 14px;
   background: var(--campo-fundo); border: 1px solid var(--campo-borda); border-radius: var(--campo-raio);
   font-size: 17px; line-height: 1.4;
   transition: border-color .2s, box-shadow .2s;
 }
-.campo input:hover, .campo select:hover, .campo textarea:hover { border-color: var(--campo-borda-hover); }
+.campo input:hover, .campo textarea:hover { border-color: var(--campo-borda-hover); }
 /* Foco numa linha só: a borda engrossa e fica cromada, sem o contorno geral afastado dela. */
-.campo input:focus-visible, .campo select:focus-visible, .campo textarea:focus-visible {
+.campo input:focus-visible, .campo textarea:focus-visible {
   outline: none; border-color: var(--campo-borda-foco); box-shadow: 0 0 0 1px var(--campo-borda-foco);
 }
 .campo textarea { min-height: 124px; resize: vertical; }
 .campo [aria-invalid="true"] { border-color: var(--erro); }
-.seletor { position: relative; }
-.seletor select { appearance: none; -webkit-appearance: none; padding-right: 44px; cursor: pointer; }
-.seletor select option { background: var(--campo-lista-fundo); color: var(--tinta); }
-/* Onde o navegador deixa desenhar a lista (Chrome e Edge recentes), ela segue os tokens; nos outros, fica a lista do sistema. */
-@supports (appearance: base-select) {
-  .seletor select, .seletor select::picker(select) { appearance: base-select; }
-  .seletor select::picker-icon { display: none; }
-  .seletor select::picker(select) {
-    margin: 6px 0; padding: 6px; border: 1px solid var(--campo-borda); border-radius: var(--campo-raio);
-    background: var(--campo-lista-fundo); box-shadow: 0 24px 48px -16px rgba(0, 0, 0, .7);
-  }
-  .seletor select option { padding: 10px 12px; border-radius: 8px; background: transparent; }
-  .seletor select option:hover, .seletor select option:focus-visible { outline: none; background: var(--campo-opcao-hover); }
-  .seletor select option:checked { background: var(--campo-opcao-marcada); font-weight: 600; }
-  .seletor select option::checkmark { color: var(--cromo); }
+
+/* Tipo de negócio: radios de verdade, com o círculo nativo escondido e a pílula no lugar. */
+.opcoes { margin: 0; padding: 0; border: 0; min-width: 0; }
+.opcoes legend { padding: 0; margin-bottom: 10px; font-weight: 600; font-size: 15.5px; }
+.opcoes-lista { display: flex; flex-wrap: wrap; gap: 8px; }
+.opcao { position: relative; display: flex; cursor: pointer; }
+.opcao input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.opcao-corpo {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 18px 8px 12px;
+  border: 1px solid var(--campo-borda); border-radius: 999px; background: var(--campo-fundo);
+  font-size: 16px; line-height: 1.25; font-weight: 500;
+  transition: background-color .2s, border-color .2s, color .2s;
 }
-.seletor::after {
-  content: ""; position: absolute; right: 18px; top: 50%; width: 8px; height: 8px; margin-top: -6px; pointer-events: none;
-  border-right: 1.5px solid var(--apoio); border-bottom: 1.5px solid var(--apoio); transform: rotate(45deg);
+.opcao-marca {
+  display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+  border: 1.5px solid var(--campo-opcao-marca); transition: background-color .2s, border-color .2s;
 }
+.opcao-marca svg { width: 13px; height: 13px; opacity: 0; transform: scale(.5); transition: opacity .2s, transform .35s var(--saida); }
+/* O texto reserva a largura do negrito, para a fileira não pular ao marcar. */
+.opcao-texto { display: inline-grid; }
+.opcao-texto::after { content: attr(data-texto); height: 0; overflow: hidden; visibility: hidden; font-weight: 650; }
+@media (hover: hover) { .opcao:hover .opcao-corpo { border-color: var(--campo-borda-hover); background: var(--campo-opcao-hover); } }
+.opcao input:checked + .opcao-corpo {
+  border-color: var(--campo-opcao-marcada); background: var(--campo-opcao-marcada); color: var(--campo-opcao-marcada-tinta); font-weight: 650;
+}
+.opcao input:checked + .opcao-corpo .opcao-marca { border-color: var(--campo-opcao-marcada-tinta); background: var(--campo-opcao-marcada-tinta); }
+.opcao input:checked + .opcao-corpo .opcao-marca svg { opacity: 1; transform: none; color: var(--campo-opcao-marcada); }
+.opcao input:focus-visible + .opcao-corpo { border-color: var(--campo-borda-foco); box-shadow: 0 0 0 1px var(--campo-borda-foco); }
+/* Na pílula marcada o fundo já é cromo: o foco vira uma linha afastada dela. */
+.opcao input:checked:focus-visible + .opcao-corpo { box-shadow: 0 0 0 2px var(--placa), 0 0 0 3px var(--campo-borda-foco); }
+.opcao input[aria-invalid="true"] + .opcao-corpo { border-color: var(--erro); }
+
+/* Prévia: a mensagem montada pela mesma função do envio. */
+.previa {
+  align-self: start; position: sticky; top: calc(var(--topo) + 24px);
+  display: grid; gap: 14px; padding: clamp(20px, 2vw, 28px);
+  background: var(--previa-fundo); border: 1px solid var(--fio); border-radius: var(--previa-raio);
+}
+.previa[hidden] { display: none; }
+.previa-titulo { font-size: 17px; font-stretch: var(--largo); font-weight: 600; letter-spacing: -0.01em; }
+.previa-texto {
+  color: var(--apoio); font-size: 16px; line-height: 1.6;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.previa-valor { color: var(--tinta); font-weight: 560; }
+.previa-vazio { color: var(--fraco); font-style: italic; }
+.previa [data-campo] { text-decoration: underline 1px transparent; text-underline-offset: .28em; transition: text-decoration-color .2s; }
+.previa[data-ativo="nome"] [data-campo="nome"],
+.previa[data-ativo="whatsapp"] [data-campo="whatsapp"],
+.previa[data-ativo="tipo"] [data-campo="tipo"],
+.previa[data-ativo="mensagem"] [data-campo="mensagem"] { text-decoration-color: var(--cromo); }
+
 .erro { color: var(--erro); font-size: 15px; }
 .erro:empty { display: none; }
-.formulario-fim { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 4px; }
+.formulario-fim { align-self: start; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .botao-form {
   position: relative; overflow: hidden; min-height: 54px; padding: 0 1.6em; border: 0; border-radius: 999px; cursor: pointer;
   background: var(--degrade-botao); color: #0A0A0B; font-weight: 650; font-size: 17px;
 }
 .botao-form:active { transform: scale(.98); }
 .formulario-nota { color: var(--apoio); font-size: 15px; flex: 1 1 200px; }
-.formulario-retorno { font-size: 16px; }
+.formulario-retorno { flex: 1 1 100%; font-size: 16px; }
 .formulario-retorno:empty { display: none; }
 .formulario-retorno.ok { color: var(--tinta); }
 .formulario-retorno.problema { color: var(--erro); }
@@ -683,7 +729,10 @@ html.js .abertura-acoes { animation: aparece .9s var(--saida) .8s both; }
   .trabalhos { --cartao-l: min(70vw, calc((100svh - 300px) * 1.6)); }
 }
 @media (max-width: 860px) {
-  .perguntas-grade, .fim-grade, .extras { grid-template-columns: 1fr; }
+  .perguntas-grade, .extras { grid-template-columns: 1fr; }
+  .fim-chamada { grid-template-columns: 1fr; grid-template-rows: none; }
+  .fim h2 { grid-row: auto; }
+  .fim-chamada > p { margin-top: 22px; }
   .perguntas.conversa-viva .conversa { grid-column: 1; }
   .perguntas-prontas { display: flex; flex-wrap: wrap; gap: 8px; border: 0; }
   .perguntas-prontas li { border: 0; }
@@ -753,6 +802,8 @@ html.js .abertura-acoes { animation: aparece .9s var(--saida) .8s both; }
   .trabalho-info { grid-template-columns: minmax(0, 1fr); }
   .trabalho-link { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 10px; }
   .formulario { border-radius: 20px; }
+  html.js .formulario { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "campos" "previa" "fim"; }
+  .previa { position: static; }
   .botao-form { width: 100%; }
   .rodape-linha { flex-direction: column; align-items: flex-start; }
 }
