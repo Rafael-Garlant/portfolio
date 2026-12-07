@@ -16,6 +16,12 @@
   --campo-opcao-hover: rgba(255, 255, 255, .08);
   --campo-opcao-marcada: rgba(233, 238, 242, .14);
   --erro: #FFA9A1;
+  /* Perguntas frequentes em forma de conversa. */
+  --conversa-raio: 24px;
+  --balao-fundo: #17171B;
+  --balao-raio: 22px;
+  --balao-canto: 6px;
+  --escolha-fundo: rgba(255, 255, 255, .05);
   --fio: rgba(255, 255, 255, .09);
   --fio-forte: rgba(255, 255, 255, .16);
   --degrade-cromo: linear-gradient(180deg, #FFFFFF 10%, #D5DCE2 42%, #8E99A4 60%, #E9EEF2 92%);
@@ -364,6 +370,9 @@ html.js .abertura-acoes { animation: aparece .9s var(--saida) .8s both; }
 .item { padding: 28px 0 36px; border-top: 1px solid var(--fio); }
 .item dt { font-size: clamp(22px, 1.9vw, 27px); font-stretch: var(--largo); font-weight: 560; line-height: 1.12; letter-spacing: -0.02em; }
 .item dd { margin-top: 12px; color: var(--apoio); max-width: 36ch; }
+/* Serviço opcional: linha inteira, para não parecer parte do pacote nem sobrar sozinho na grade. */
+.item-a-parte { grid-column: 1 / -1; }
+.item-a-parte dd { max-width: 60ch; }
 .entra-mais { grid-column: 2; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; max-width: 46ch; }
 
 /* ---------- 6. Como funciona ---------- */
@@ -412,29 +421,67 @@ html.js .abertura-acoes { animation: aparece .9s var(--saida) .8s both; }
 .trilha span.ativo b { color: var(--tinta); }
 
 /* ---------- 7. Perguntas ---------- */
-.perguntas-grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(40px, 6vw, 96px); align-items: start; }
-.faq { border-top: 1px solid var(--fio); }
-.faq details { border-bottom: 1px solid var(--fio); }
-.faq summary {
-  display: flex; align-items: center; justify-content: space-between; gap: 20px;
-  min-height: 44px; padding: 26px 0; cursor: pointer; list-style: none;
-  font-size: clamp(20px, 1.9vw, 26px); font-stretch: var(--largo); font-weight: 520; letter-spacing: -0.02em; line-height: 1.2;
+.perguntas-grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 5vw, 64px) clamp(40px, 6vw, 96px); align-items: stretch; }
+.perguntas-grade > .cabeca, .conversa { grid-column: 1 / -1; }
+.perguntas.conversa-viva .conversa { grid-column: 2; }
+.perguntas-prontas { align-self: start; border-top: 1px solid var(--fio); }
+.perguntas-prontas li { border-bottom: 1px solid var(--fio); }
+.pergunta-pronta {
+  display: flex; align-items: center; gap: 16px; width: 100%; min-height: 60px; padding: 8px 14px;
+  background: none; border: 0; border-radius: 12px; cursor: pointer; text-align: left; color: var(--apoio);
+  font-size: clamp(19px, 1.7vw, 23px); font-stretch: var(--largo); font-weight: 520; letter-spacing: -0.02em; line-height: 1.2;
+  transition: color .2s, background-color .2s;
 }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary:focus-visible { outline-offset: 4px; }
-.mais {
-  position: relative; flex: none; width: 40px; height: 40px; border-radius: 50%;
-  border: 1px solid var(--fio-forte); transition: background-color .2s, border-color .2s;
+.pergunta-pronta:hover { color: var(--tinta); }
+.pergunta-pronta[aria-pressed="true"] { color: var(--tinta); background: var(--escolha-fundo); }
+.pergunta-pronta:focus-visible { outline: 2px solid var(--cromo); outline-offset: -2px; }
+
+.conversa {
+  display: flex; flex-direction: column; gap: 24px; padding: clamp(20px, 2.4vw, 32px);
+  background: var(--placa); border: 1px solid var(--fio); border-radius: var(--conversa-raio);
 }
-.mais::before, .mais::after {
-  content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; margin: -.75px 0 0 -7px;
-  background: currentColor; border-radius: 2px; transition: transform .45s var(--saida);
+.trocas { display: grid; gap: 40px; }
+.troca { display: grid; gap: 14px; align-content: end; }
+.troca-pergunta {
+  justify-self: end; max-width: 85%; padding: 12px 18px;
+  background: var(--degrade-botao); color: var(--fundo);
+  border-radius: var(--balao-raio) var(--balao-raio) var(--balao-canto) var(--balao-raio);
+  font-size: 17px; font-weight: 620; line-height: 1.3;
 }
-.mais::after { transform: rotate(90deg); }
-.faq details[open] .mais::after { transform: rotate(0deg); }
-.faq summary:hover .mais { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .3); }
-.resposta p { padding: 0 64px 30px 0; color: var(--apoio); max-width: 58ch; font-size: clamp(17px, 1.4vw, 19px); }
-.faq details[open] .resposta { animation: aparece .5s var(--saida) both; }
+.troca-resposta, .digitando {
+  grid-area: 2 / 1; justify-self: start; background: var(--balao-fundo); border: 1px solid var(--fio);
+  border-radius: var(--balao-raio) var(--balao-raio) var(--balao-raio) var(--balao-canto);
+}
+.troca-resposta { max-width: min(92%, 60ch); padding: 14px 22px 18px; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.45; }
+.troca-resposta::before {
+  content: "Rafael" / ""; display: block; margin-bottom: 4px;
+  color: var(--fraco); font-size: 14px; font-weight: 600; letter-spacing: .02em;
+}
+/* As trocas ocupam a mesma célula: a mais alta define a altura, e a seção não pula ao trocar de pergunta. */
+.conversa-viva .trocas { flex: 1; }
+.conversa-viva .troca { grid-area: 1 / 1; visibility: hidden; }
+.conversa-viva .troca.ativa { visibility: visible; }
+.digitando { display: none; align-self: start; align-items: center; gap: 6px; padding: 18px 20px; }
+.digitando i { width: 7px; height: 7px; border-radius: 50%; background: var(--apoio); animation: ponto 1s ease-in-out infinite; }
+.digitando i:nth-child(2) { animation-delay: .15s; }
+.digitando i:nth-child(3) { animation-delay: .3s; }
+.troca.esperando .digitando { display: inline-flex; animation: balao .35s var(--saida) both; }
+.troca.esperando .troca-resposta { visibility: hidden; }
+.troca.chegou .troca-pergunta { animation: balao .45s var(--saida) both; }
+.troca.respondeu .troca-resposta { animation: balao .5s var(--saida) both; }
+@keyframes balao { from { opacity: 0; transform: translate3d(0, 10px, 0); } }
+@keyframes ponto { 0%, 60%, 100% { opacity: .35; transform: none; } 30% { opacity: 1; transform: translate3d(0, -3px, 0); } }
+
+.conversa-convite {
+  display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 22px;
+  border: 1px solid var(--fio-forte); border-radius: 999px;
+  color: var(--apoio); font-size: 16px; line-height: 1.35; text-decoration: none;
+  transition: background-color .2s, border-color .2s;
+}
+.conversa-convite strong { color: var(--tinta); font-weight: 600; }
+.conversa-convite-seta { margin-left: auto; }
+.conversa-convite:hover { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .3); }
+.conversa-convite:focus-visible { outline: none; border-color: var(--cromo); box-shadow: 0 0 0 1px var(--cromo); }
 
 /* ---------- 8. Fechamento ---------- */
 .fim { position: relative; isolation: isolate; overflow: hidden; padding: clamp(110px, 13vw, 190px) 0 clamp(96px, 11vw, 150px); border-top: 1px solid var(--fio); }
@@ -522,6 +569,14 @@ html.js .abertura-acoes { animation: aparece .9s var(--saida) .8s both; }
 @media (max-width: 860px) {
   .entra-grade, .perguntas-grade, .fim-grade { grid-template-columns: 1fr; }
   .entra-mais { grid-column: 1; }
+  .perguntas.conversa-viva .conversa { grid-column: 1; }
+  .perguntas-prontas { display: flex; flex-wrap: wrap; gap: 8px; border: 0; }
+  .perguntas-prontas li { border: 0; }
+  .pergunta-pronta {
+    width: auto; gap: 10px; min-height: 44px; padding: 8px 16px 8px 14px; border: 1px solid var(--fio-forte); border-radius: 999px;
+    font-size: 16px; font-stretch: 100%; font-weight: 600; letter-spacing: 0;
+  }
+  .pergunta-pronta[aria-pressed="true"] { border-color: var(--cromo); }
   .trabalho { grid-template-columns: minmax(0, 1fr) auto; }
   .trabalho-nome { grid-column: 1 / -1; }
   .trabalho-desc { grid-column: 1 / -1; grid-row: auto; }
@@ -566,9 +621,19 @@ html.js .abertura-acoes { animation: aparece .9s var(--saida) .8s both; }
   .cartao { min-height: 0; padding: 24px 22px 22px; }
   .cartao-estado { padding-top: 18px; }
   .itens { grid-template-columns: 1fr; }
+  /* Uma fileira rolável de ponta a ponta, para a resposta ficar logo abaixo da pergunta tocada. */
+  .perguntas-prontas {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+    margin-inline: calc(50% - 50vw); padding: 2px calc(50vw - 50%); scroll-padding-inline: calc(50vw - 50%);
+  }
+  .perguntas-prontas::-webkit-scrollbar { display: none; }
+  .pergunta-pronta { white-space: nowrap; }
+  .conversa { gap: 20px; }
+  .troca-pergunta { max-width: 92%; font-size: 16px; }
+  .troca-resposta { max-width: 100%; padding: 12px 18px 16px; }
+  .conversa-convite { padding: 10px 18px; border-radius: 20px; font-size: 15.5px; }
   .passo { grid-template-columns: 52px minmax(0, 1fr); gap: 4px 16px; }
   .passo-num { font-size: 40px; }
-  .resposta p { padding-right: 0; }
   .formulario { border-radius: 20px; }
   .botao-form { width: 100%; }
   .rodape-linha { flex-direction: column; align-items: flex-start; }

@@ -399,14 +399,70 @@ const CONFIG = {
   });
   globo.ligar();
 
-  /* ---------- Perguntas: uma aberta por vez ---------- */
-  // Navegador que não conhece <details name> recebe o mesmo comportamento por aqui.
-  if (!('name' in HTMLDetailsElement.prototype)) {
-    const todas = $$('.faq details');
-    todas.forEach((d) => d.addEventListener('toggle', () => {
-      if (d.open) todas.forEach((o) => { if (o !== d) o.open = false; });
-    }));
-  }
+  /* ---------- Perguntas: a resposta chega como mensagem, uma troca por vez ---------- */
+  (() => {
+    const secao = $('.perguntas');
+    const trocas = $$('.troca', secao);
+    const aviso = document.createElement('p');
+    aviso.className = 'so-leitor';
+    aviso.setAttribute('role', 'status');
+    const digitando = document.createElement('span');
+    digitando.className = 'digitando';
+    digitando.setAttribute('aria-hidden', 'true');
+    digitando.innerHTML = '<i></i><i></i><i></i>';
+    const lista = document.createElement('ul');
+    lista.className = 'perguntas-prontas';
+    lista.setAttribute('aria-label', 'Perguntas');
+    let atual = 0, espera = 0;
+
+    const botoes = trocas.map((troca, i) => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pergunta-pronta';
+      b.innerHTML = '<span class="marca-estado" aria-hidden="true"></span>';
+      b.append($('.troca-pergunta', troca).textContent);
+      b.addEventListener('click', () => escolher(i));
+      li.append(b);
+      lista.append(li);
+      return b;
+    });
+
+    function marcar(i) {
+      botoes.forEach((b, k) => {
+        b.setAttribute('aria-pressed', k === i ? 'true' : 'false');
+        $('.marca-estado', b).classList.toggle('acesa', k === i);
+      });
+    }
+
+    function escolher(i) {
+      if (i === atual) return;
+      clearTimeout(espera);
+      trocas[atual].classList.remove('ativa', 'chegou', 'esperando', 'respondeu');
+      atual = i;
+      marcar(i);
+      // No celular as perguntas rolam de lado: a escolhida fica inteira à vista.
+      botoes[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduz ? 'auto' : 'smooth' });
+      const troca = trocas[i];
+      const resposta = $('.troca-resposta', troca).textContent;
+      troca.classList.add('ativa');
+      if (reduz) { aviso.textContent = resposta; return; }
+      aviso.textContent = '';
+      troca.append(digitando);
+      troca.classList.add('chegou', 'esperando');
+      espera = setTimeout(() => {
+        troca.classList.remove('esperando');
+        troca.classList.add('respondeu');
+        aviso.textContent = resposta;
+      }, 850);
+    }
+
+    trocas[0].classList.add('ativa');
+    marcar(0);
+    secao.querySelector('.cabeca').after(lista);
+    $('.conversa', secao).append(aviso);
+    secao.classList.add('conversa-viva');
+  })();
 
   /* ---------- Formulário: valida e abre o WhatsApp com tudo preenchido ---------- */
   const form = $('#formulario');
