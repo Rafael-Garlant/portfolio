@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lousa Treino Funcional · Página de exemplo</title>
+<meta name="description" content="Página de exemplo de um estúdio de treino funcional fictício, feita por Rafael Garlant. Turmas de até 8 pessoas, aula de 50 minutos e horário marcado.">
+<meta name="theme-color" content="#0C0D0B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D2420'/%3E%3Cpath d='M11 7v17h11' fill='none' stroke='%23C6F432' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500..900&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="pagina.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="faixa-exemplo">
+  <p><span>Página de exemplo · negócio fictício · feita por Rafael Garlant</span>
+    <a href="../../index.html#contato" data-umami-event="Exemplo academia: quero uma assim (topo)">Quero uma assim</a></p>
+</div>
+
+<header class="topo">
+  <div class="miolo topo-linha">
+    <a class="marca" href="#inicio" aria-label="Lousa Treino Funcional, início">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" class="marca-quadro"/><path d="M11 7v17h11" class="marca-giz"/></svg>
+      <span>Lousa <small>treino funcional</small></span>
+    </a>
+    <button class="botao botao-topo" type="button" data-aviso>
+      <span class="botao-rotulo">Agendar aula experimental</span>
+      <span class="botao-aviso" aria-hidden="true">Exemplo: aqui abriria a agenda de aulas</span>
+    </button>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+
+  <section class="abertura" id="inicio" aria-labelledby="abertura-titulo">
+    <canvas class="po" aria-hidden="true"></canvas>
+    <div class="miolo abertura-grade">
+      <div class="abertura-texto">
+        <p class="sobretitulo">Estúdio de treino funcional</p>
+        <h1 id="abertura-titulo">
+          <span class="linha">Turma de <span class="oito">8<svg viewBox="0 0 120 150" aria-hidden="true"><path d="M58 8C22 10 6 46 10 84s30 60 58 56 46-38 42-76S82 2 46 14" pathLength="100"/></svg></span>.</span>
+          <span class="linha">Hora marcada.</span>
+          <span class="linha linha-giz">Treino no quadro.</span>
+        </h1>
+        <p class="abertura-apoio">Aulas de 50 minutos com no máximo oito pessoas e um professor olhando cada movimento. O treino do dia está escrito no quadro. Você escolhe o horário e chega.</p>
+        <div class="abertura-acoes">
+          <button class="botao" type="button" data-aviso>
+            <span class="botao-rotulo">Agendar aula experimental</span>
+            <span class="botao-aviso" aria-hidden="true">Exemplo: aqui abriria a agenda de aulas</span>
+          </button>
+          <a class="link-seco" href="#semana">Montar a minha semana<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        </div>
+        <dl class="ficha">
+          <div><dt>Turma</dt><dd>até 8 pessoas</dd></div>
+          <div><dt>Aula</dt><dd>50 min</dd></div>
+          <div><dt>Horários</dt><dd>seg a sáb, desde as 6h</dd></div>
+        </dl>
+      </div>
+
+      <figure class="cena" role="img" aria-label="Ilustração do estúdio: um quadro-negro com o treino do dia escrito a giz, um cronômetro de intervalo em cima, um kettlebell e uma anilha pendurados na parede e um pote de giz sobre uma caixa de salto.">
+        <svg class="quadro" viewBox="0 0 390 500" aria-hidden="true">
+          <defs>
+            <linearGradient id="q-lousa" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#232B26"/><stop offset="1" stop-color="#161B18"/></linearGradient>
+            <radialGradient id="q-borrao"><stop offset="0" stop-color="#EDEBE3" stop-opacity=".11"/><stop offset="1" stop-color="#EDEBE3" stop-opacity="0"/></radialGradient>
+            <linearGradient id="q-trilho" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A4E47"/><stop offset="1" stop-color="#22251F"/></linearGradient>
+            <filter id="giz" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="3" result="r"/>
+              <feDisplacementMap in="SourceGraphic" in2="r" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+              <feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="9" result="g"/>
+              <feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3 0 0 0 -.9" result="m"/>
+              <feComposite in="d" in2="m" operator="in"/>
+            </filter>
+          </defs>
+          <rect x="0" y="0" width="390" height="486" rx="8" fill="url(#q-trilho)"/>
+          <rect x="11" y="11" width="368" height="464" rx="3" fill="url(#q-lousa)"/>
+          <ellipse cx="120" cy="160" rx="130" ry="46" fill="url(#q-borrao)" transform="rotate(-8 120 160)"/>
+          <ellipse cx="290" cy="330" rx="110" ry="40" fill="url(#q-borrao)" transform="rotate(12 290 330)"/>
+          <ellipse cx="180" cy="420" rx="150" ry="34" fill="url(#q-borrao)"/>
+          <path d="M40 250q80-14 150 6t140-4" stroke="#EDEBE3" stroke-opacity=".05" stroke-width="26" fill="none" stroke-linecap="round"/>
+
+          <g filter="url(#giz)" class="giz-t">
+            <text x="34" y="64" class="q-cabeca">TER · TURMA DAS 7H</text>
+            <path d="M34 80q90-7 182 -1t110 2" class="q-traco-limao"/>
+            <g class="q-linhas">
+              <text x="34" y="128"><tspan class="q-num">01</tspan> AQUECIMENTO</text><text x="352" y="128" text-anchor="end">8 MIN</text>
+              <text x="34" y="172"><tspan class="q-num">02</tspan> AGACHAMENTO</text><text x="352" y="172" text-anchor="end">4 × 8</text>
+              <text x="34" y="216"><tspan class="q-num">03</tspan> KETTLEBELL</text><text x="352" y="216" text-anchor="end">3 × 12</text>
+              <text x="34" y="260"><tspan class="q-num">04</tspan> CIRCUITO</text><text x="352" y="260" text-anchor="end" class="q-limao">40 / 20</text>
+              <text x="62" y="290" class="q-nota">3 voltas · corda, caixa, remo</text>
+              <text x="34" y="338"><tspan class="q-num">05</tspan> MOBILIDADE</text><text x="352" y="338" text-anchor="end">6 MIN</text>
+            </g>
+            <path d="M34 368h318" class="q-traco" stroke-dasharray="6 9"/>
+            <text x="34" y="410" class="q-rodape">TURMA <tspan class="q-limao">8</tspan>   ·   AULA <tspan class="q-limao">50 MIN</tspan></text>
+            <path d="M300 396l8 18 6-20 6 22 6-14" class="q-traco-limao"/>
+          </g>
+          <rect x="-6" y="472" width="402" height="18" rx="4" fill="url(#q-trilho)"/>
+          <rect x="60" y="466" width="40" height="7" rx="3" fill="#EDEBE3"/>
+          <rect x="112" y="467" width="26" height="6" rx="3" fill="#C6F432"/>
+          <rect x="250" y="461" width="64" height="12" rx="3" fill="#2E2A26"/><rect x="250" y="461" width="64" height="5" rx="2" fill="#5B544C"/>
+        </svg>
+
+        <div class="timer" aria-hidden="true">
+          <span class="timer-fase" data-fase>Trabalho</span>
+          <span class="timer-tempo"><span data-tempo>00:40</span></span>
+          <span class="timer-volta" data-volta>volta 1 de 3</span>
+          <span class="timer-barra"><i data-barra></i></span>
+        </div>
+
+        <svg class="barra-parede" viewBox="0 0 205 40" aria-hidden="true">
+          <rect x="0" y="8" width="205" height="14" rx="4" fill="#2B2E28"/>
+          <rect x="0" y="8" width="205" height="5" rx="2" fill="#4F534B"/>
+          <circle cx="8" cy="15" r="3" fill="#121310"/><circle cx="197" cy="15" r="3" fill="#121310"/>
+          <path d="M50 20v12q0 6 6 6" fill="none" stroke="#7D8178" stroke-width="5" stroke-linecap="round"/>
+          <path d="M153 20v12q0 6 6 6" fill="none" stroke="#7D8178" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+
+        <div class="pendurado pendurado-kb" aria-hidden="true">
+          <svg viewBox="0 0 96 132">
+            <defs>
+              <radialGradient id="kb-corpo" cx=".36" cy=".32" r=".8"><stop offset="0" stop-color="#4A4E46"/><stop offset=".55" stop-color="#1D1F1B"/><stop offset="1" stop-color="#0A0B09"/></radialGradient>
+            </defs>
+            <path d="M24 60V34a24 24 0 0 1 48 0v26" fill="none" stroke="#24261F" stroke-width="12" stroke-linecap="round"/>
+            <path d="M28 52V35a20 20 0 0 1 18-20" fill="none" stroke="#6B6F65" stroke-width="3" stroke-linecap="round"/>
+            <path d="M14 118a40 40 0 1 1 68 0z" fill="url(#kb-corpo)"/>
+            <rect x="20" y="116" width="56" height="8" rx="3" fill="#0A0B09"/>
+            <rect x="33" y="78" width="30" height="20" rx="4" fill="#C6F432"/>
+            <text x="48" y="94" text-anchor="middle" class="kb-peso">16</text>
+            <ellipse cx="32" cy="70" rx="9" ry="5" fill="#EDEBE3" opacity=".12" transform="rotate(-40 32 70)"/>
+            <path d="M22 98q4 8 12 12" fill="none" stroke="#EDEBE3" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="pendurado pendurado-anilha" aria-hidden="true">
+          <svg viewBox="0 0 112 176">
+            <path d="M52 2h8v68h-8z" fill="#C6F432"/>
+            <path d="M52 8h8M52 20h8M52 32h8M52 44h8M52 56h8" stroke="#8DAF1F" stroke-width="1.5"/>
+            <circle cx="56" cy="120" r="54" fill="#121310"/>
+            <circle cx="56" cy="120" r="54" fill="none" stroke="#2C2F29" stroke-width="5"/>
+            <circle cx="56" cy="120" r="40" fill="none" stroke="#24271F" stroke-width="2"/>
+            <circle cx="56" cy="120" r="30" fill="none" stroke="#24271F" stroke-width="1.5"/>
+            <circle cx="56" cy="120" r="15" fill="#8E9188"/>
+            <circle cx="56" cy="120" r="15" fill="none" stroke="#C3C6BC" stroke-width="2"/>
+            <circle cx="56" cy="120" r="7" fill="#0A0B09"/>
+            <text x="56" y="94" text-anchor="middle" class="anilha-peso">20</text>
+            <text x="56" y="158" text-anchor="middle" class="anilha-kg">KG</text>
+            <path d="M14 104a44 44 0 0 1 24-30" fill="none" stroke="#EDEBE3" stroke-opacity=".14" stroke-width="4" stroke-linecap="round"/>
+            <g fill="#EDEBE3" opacity=".22"><circle cx="30" cy="132" r=".9"/><circle cx="84" cy="110" r=".8"/><circle cx="72" cy="150" r="1"/><circle cx="38" cy="96" r=".7"/><circle cx="90" cy="136" r=".8"/><circle cx="26" cy="118" r=".7"/></g>
+          </svg>
+        </div>
+
+        <svg class="caixa" viewBox="0 0 160 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="cx-madeira" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3B3027"/><stop offset="1" stop-color="#2A221C"/></linearGradient>
+            <linearGradient id="cx-balde" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#34372F"/><stop offset=".45" stop-color="#22251F"/><stop offset="1" stop-color="#121410"/></linearGradient>
+          </defs>
+          <path d="M46 22q34-26 68 0z" fill="#F4F3EC"/>
+          <path d="M60 14q18-9 34-1" fill="none" stroke="#D9D7CD" stroke-width="2" stroke-linecap="round"/>
+          <g transform="rotate(14 94 9)"><rect x="84" y="2" width="20" height="14" rx="2" fill="#FFFFFF"/><rect x="84" y="2" width="20" height="5" rx="2" fill="#E2E0D6"/></g>
+          <path d="M42 22h76l-7 46H49z" fill="url(#cx-balde)"/>
+          <ellipse cx="80" cy="22" rx="38" ry="6" fill="none" stroke="#4A4E45" stroke-width="4"/>
+          <path d="M45 40h70" stroke="#C6F432" stroke-width="4"/>
+          <path d="M52 30q-2 18 2 32" fill="none" stroke="#EDEBE3" stroke-opacity=".16" stroke-width="3" stroke-linecap="round"/>
+          <g fill="#F4F3EC" opacity=".5"><circle cx="40" cy="64" r="2"/><circle cx="124" cy="62" r="1.6"/><circle cx="118" cy="66" r="2.4"/><circle cx="34" cy="66" r="1.4"/></g>
+          <ellipse cx="78" cy="70" rx="44" ry="5" fill="#000" opacity=".35"/>
+          <rect x="4" y="68" width="152" height="128" rx="5" fill="url(#cx-madeira)"/>
+          <rect x="4" y="68" width="152" height="10" rx="4" fill="#4C3F33"/>
+          <rect x="52" y="112" width="56" height="18" rx="9" fill="#14110E"/>
+          <path d="M4 160h152" stroke="#C6F432" stroke-width="4"/>
+          <g fill="#EDEBE3" opacity=".18"><circle cx="30" cy="96" r="2"/><circle cx="122" cy="146" r="2.6"/><circle cx="40" cy="176" r="1.6"/><circle cx="134" cy="92" r="1.4"/></g>
+        </svg>
+      </figure>
+    </div>
+
+    <div class="piso" aria-hidden="true">
+      <svg class="ritmo" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path class="ritmo-base" d="M0 70H120q12-12 24 0H162l10 12 14-62 16 82 10-32H250q20-16 40 0H480q12-12 24 0H522l10 12 14-62 16 82 10-32H610q20-16 40 0H840q12-12 24 0H882l10 12 14-62 16 82 10-32H970q20-16 40 0H1200q12-12 24 0H1242l10 12 14-62 16 82 10-32H1330q20-16 40 0H1440"/>
+        <path class="ritmo-brilho" pathLength="1000" d="M0 70H120q12-12 24 0H162l10 12 14-62 16 82 10-32H250q20-16 40 0H480q12-12 24 0H522l10 12 14-62 16 82 10-32H610q20-16 40 0H840q12-12 24 0H882l10 12 14-62 16 82 10-32H970q20-16 40 0H1200q12-12 24 0H1242l10 12 14-62 16 82 10-32H1330q20-16 40 0H1440"/>
+        <path class="ritmo-pulso" pathLength="1000" d="M0 70H120q12-12 24 0H162l10 12 14-62 16 82 10-32H250q20-16 40 0H480q12-12 24 0H522l10 12 14-62 16 82 10-32H610q20-16 40 0H840q12-12 24 0H882l10 12 14-62 16 82 10-32H970q20-16 40 0H1200q12-12 24 0H1242l10 12 14-62 16 82 10-32H1330q20-16 40 0H1440"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="semana" id="semana" aria-labelledby="semana-titulo">
+    <div class="miolo">
+      <div class="cabeca">
+        <p class="sobretitulo">Monte a sua semana</p>
+        <h2 id="semana-titulo">Escolha os dias. <span class="acende">A grade acende.</span></h2>
+        <p>Marque os dias, a hora do dia e o tipo de aula que cabem na sua rotina. As turmas que encaixam acendem no quadro de horários.</p>
+      </div>
+
+      <div class="semana-grade">
+        <div class="controles">
+          <fieldset class="grupo">
+            <legend>Dias</legend>
+            <div class="chips" data-grupo="dias">
+              <button type="button" class="chip" data-valor="0" aria-pressed="true">Seg</button>
+              <button type="button" class="chip" data-valor="1" aria-pressed="false">Ter</button>
+              <button type="button" class="chip" data-valor="2" aria-pressed="true">Qua</button>
+              <button type="button" class="chip" data-valor="3" aria-pressed="false">Qui</button>
+              <button type="button" class="chip" data-valor="4" aria-pressed="true">Sex</button>
+              <button type="button" class="chip" data-valor="5" aria-pressed="false">Sáb</button>
+            </div>
+          </fieldset>
+          <fieldset class="grupo">
+            <legend>Hora do dia</legend>
+            <div class="chips" data-grupo="periodos">
+              <button type="button" class="chip chip-largo" data-valor="manha" aria-pressed="false">Manhã <small>6h às 9h</small></button>
+              <button type="button" class="chip chip-largo" data-valor="almoco" aria-pressed="false">Almoço <small>12h</small></button>
+              <button type="button" class="chip chip-largo" data-valor="noite" aria-pressed="true">Noite <small>18h às 20h</small></button>
+            </div>
+          </fieldset>
+          <fieldset class="grupo">
+            <legend>Tipo de aula</legend>
+            <div class="tipos" data-grupo="tipos">
+              <button type="button" class="tipo" data-valor="F" aria-pressed="true">
+                <svg class="tipo-cena tipo-forca" viewBox="0 0 160 84" aria-hidden="true">
+                  <ellipse class="sombra" cx="80" cy="76" rx="58" ry="4"/>
+                  <g class="sobe">
+                    <rect x="14" y="40" width="132" height="5" rx="2.5" class="metal"/>
+                    <rect x="22" y="22" width="12" height="42" rx="3" class="anilha-a"/><rect x="34" y="28" width="7" height="30" rx="2" class="anilha-b"/>
+                    <rect x="126" y="22" width="12" height="42" rx="3" class="anilha-a"/><rect x="119" y="28" width="7" height="30" rx="2" class="anilha-b"/>
+                  </g>
+                  <path class="chao" d="M8 80h144"/>
+                </svg>
+                <span class="tipo-nome">Força</span>
+                <span class="tipo-desc">Barra, anilha e kettlebell, com calma e técnica.</span>
+              </button>
+              <button type="button" class="tipo" data-valor="M" aria-pressed="true">
+                <svg class="tipo-cena tipo-mobilidade" viewBox="0 0 160 84" aria-hidden="true">
+                  <rect x="12" y="66" width="136" height="10" rx="3" class="tapete"/>
+                  <g class="rola"><g class="gira">
+                    <circle cx="80" cy="48" r="18" class="rolo"/>
+                    <path d="M80 30v36M62 48h36M67 35l26 26M93 35L67 61" class="rolo-risco"/>
+                    <circle cx="80" cy="48" r="18" class="rolo-borda"/>
+                  </g></g>
+                  <path class="chao" d="M8 80h144"/>
+                </svg>
+                <span class="tipo-nome">Mobilidade</span>
+                <span class="tipo-desc">Rolo, elástico e alongamento ativo.</span>
+              </button>
+              <button type="button" class="tipo" data-valor="C" aria-pressed="true">
+                <svg class="tipo-cena tipo-condicionamento" viewBox="0 0 160 84" aria-hidden="true">
+                  <defs><clipPath id="corda-recorte"><rect x="10" y="0" width="122" height="84"/></clipPath></defs>
+                  <rect x="132" y="22" width="16" height="54" rx="3" class="poste"/>
+                  <g clip-path="url(#corda-recorte)">
+                    <path class="corda onda" d="M-70 34q10-14 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0"/>
+                    <path class="corda onda onda-2" d="M-70 56q10 14 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0"/>
+                  </g>
+                  <path class="chao" d="M8 80h144"/>
+                </svg>
+                <span class="tipo-nome">Circuito</span>
+                <span class="tipo-desc">Corda, caixa e remo, por tempo.</span>
+              </button>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="horarios">
+          <div class="tabela-rolo" tabindex="0" role="region" aria-label="Quadro de horários das turmas">
+            <table class="tabela">
+              <caption class="so-leitor">Turmas da semana por dia e horário. As que encaixam nas suas escolhas aparecem marcadas.</caption>
+              <thead><tr><th scope="col"><span class="so-leitor">Horário</span></th><th scope="col">Seg</th><th scope="col">Ter</th><th scope="col">Qua</th><th scope="col">Qui</th><th scope="col">Sex</th><th scope="col">Sáb</th></tr></thead>
+              <tbody data-grade></tbody>
+            </table>
+          </div>
+          <div class="resultado">
+            <p class="resultado-texto" aria-live="polite"><strong data-total>8</strong> <span data-total-rotulo>turmas encaixam na sua semana</span><small data-resumo>Seg, qua e sex · noite</small></p>
+            <button class="botao" type="button" data-aviso>
+              <span class="botao-rotulo">Agendar aula experimental</span>
+              <span class="botao-aviso" aria-hidden="true">Exemplo: aqui abriria a agenda de aulas</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chamada" id="agendar" aria-labelledby="chamada-titulo">
+    <div class="miolo chamada-miolo">
+      <h2 id="chamada-titulo">Treine uma vez com a gente. <span>Depois você decide.</span></h2>
+      <button class="botao botao-grande" type="button" data-aviso>
+        <span class="botao-rotulo">Agendar aula experimental</span>
+        <span class="botao-aviso" aria-hidden="true">Exemplo: aqui abriria a agenda de aulas</span>
+      </button>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="miolo rodape-grade">
+    <div>
+      <p class="rodape-marca">Lousa Treino Funcional</p>
+      <p>Rua Exemplo, 000 · Bairro Exemplo · Cidade Exemplo</p>
+      <p>CNPJ 00.000.000/0000-00 · contato@exemplo.com.br</p>
+    </div>
+    <div class="rodape-exemplo">
+      <p>Página de exemplo · negócio fictício · feita por Rafael Garlant</p>
+      <p><a href="../../index.html" data-umami-event="Exemplo academia: voltou ao portfólio">Voltar ao portfólio</a>
+        <a href="../../index.html#contato" data-umami-event="Exemplo academia: quero uma assim (rodapé)">Quero uma assim</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="fixo" inert>
+  <button class="botao" type="button" data-aviso>
+    <span class="botao-rotulo">Agendar aula experimental</span>
+    <span class="botao-aviso" aria-hidden="true">Exemplo: aqui abriria a agenda de aulas</span>
+  </button>
+</div>
+
+<p class="so-leitor" id="fala" role="status"></p>
+</body>
+</html>

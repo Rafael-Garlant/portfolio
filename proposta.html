@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-cor="laranja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta do portfólio · Rafael Garlant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --fundo: #070708;
+  --tela: #0A0A0B;
+  --placa: #111114;
+  --tinta: #ECECEE;
+  --apoio: #A1A1A8;
+  --fraco: #85858D;
+  --fio: rgba(255,255,255,.09);
+  --fio-forte: rgba(255,255,255,.16);
+  --largo: 125%;
+  --saida: cubic-bezier(.16,1,.3,1);
+  --entrada: cubic-bezier(.55,0,.75,.2);
+  --fonte: "Archivo", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+/* A troca de cor anima só nos elementos que usam o destaque: animar a variável na raiz recalculava a página inteira a cada quadro. */
+html[data-cor="laranja"] { --acc: #FF5A1F; }
+html[data-cor="verde"]   { --acc: #C6F432; }
+html[data-cor="cromado"] { --acc: #E9EEF2; --acc-texto: #B9C2CA; }
+
+* { box-sizing: border-box; }
+html { background: var(--fundo); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  color: var(--tinta);
+  font-family: var(--fonte);
+  font-size: 17px;
+  line-height: 1.55;
+  font-stretch: 100%;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection { background: var(--acc); color: var(--tela); }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 6px; }
+
+.miolo { width: min(1240px, 100% - 48px); margin-inline: auto; }
+
+/* ---------- Topo ---------- */
+.topo { padding: 28px 0 0; }
+.topo-linha {
+  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  color: var(--apoio); font-size: 15px;
+  padding-bottom: 18px; border-bottom: 1px solid var(--fio);
+}
+.topo-linha time { font-variant-numeric: tabular-nums; }
+.abre {
+  margin: clamp(48px, 9vw, 112px) 0 clamp(56px, 8vw, 96px);
+  font-size: clamp(34px, 5.2vw, 76px);
+  font-stretch: var(--largo);
+  font-weight: 520;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  max-width: 19ch;
+  text-wrap: balance;
+}
+.abre a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .14em;
+  text-decoration-color: var(--fio-forte);
+  transition: text-decoration-color .25s;
+}
+.abre a:hover { text-decoration-color: var(--acc); }
+
+/* ---------- Blocos ---------- */
+.bloco { padding: clamp(40px, 6vw, 72px) 0; border-top: 1px solid var(--fio); }
+.bloco-cabeca {
+  display: grid; grid-template-columns: auto 1fr; gap: 4px 20px; align-items: baseline;
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+.bloco-num {
+  font-stretch: var(--largo); font-weight: 300; color: var(--fraco);
+  font-size: clamp(34px, 4vw, 54px); line-height: 1; font-variant-numeric: tabular-nums;
+}
+.bloco h2 {
+  margin: 0; font-size: clamp(34px, 4vw, 54px); line-height: 1;
+  font-stretch: var(--largo); font-weight: 560; letter-spacing: -0.025em;
+}
+.bloco-cabeca p { grid-column: 2; margin: 6px 0 0; color: var(--apoio); max-width: 60ch; }
+
+/* ---------- Seletor de cor ---------- */
+.seletor {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  padding: 6px; margin-bottom: 14px;
+  background: var(--placa); border: 1px solid var(--fio); border-radius: 18px;
+}
+.opcao {
+  display: flex; align-items: center; gap: 12px; text-align: left;
+  min-height: 60px; padding: 10px 14px;
+  background: transparent; border: 1px solid transparent; border-radius: 13px;
+  cursor: pointer;
+  transition: background-color .25s, border-color .25s;
+}
+.opcao:hover { background: rgba(255,255,255,.035); }
+.opcao[aria-checked="true"] { background: #1A1A1E; border-color: var(--fio-forte); }
+.amostra {
+  flex: none; width: 22px; height: 22px; border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.18);
+}
+.amostra.laranja { background: #FF5A1F; }
+.amostra.verde { background: #C6F432; }
+.amostra.cromado { background: linear-gradient(140deg, #FFFFFF 0%, #C9D1D8 40%, #8E99A4 58%, #E9EEF2 100%); }
+.opcao-texto { display: grid; line-height: 1.25; min-width: 0; }
+.opcao-nome { font-weight: 600; font-size: 16px; }
+.opcao-estado { font-size: 13.5px; color: var(--fraco); font-variant-numeric: tabular-nums; }
+.opcao[aria-checked="true"] .opcao-estado { color: var(--tinta); }
+.estado-ativo { display: none; align-items: center; gap: 6px; }
+.estado-ativo::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--acc); transition: background-color .7s var(--saida); }
+.opcao[aria-checked="true"] .estado-ativo, .cartao[aria-checked="true"] .estado-ativo { display: inline-flex; }
+.opcao[aria-checked="true"] .estado-inativo, .cartao[aria-checked="true"] .estado-inativo { display: none; }
+
+/* ---------- Prévia ---------- */
+.previa-lugar { position: relative; }
+.previa-reflexo {
+  position: absolute; left: 8%; right: 8%; bottom: -70px; height: 160px; pointer-events: none;
+}
+.previa-reflexo i, .luz i, .botao-fundo i {
+  position: absolute; inset: 0; opacity: 0; transition: opacity .7s var(--saida);
+}
+.previa-reflexo i { background: radial-gradient(closest-side, var(--c), transparent); }
+.previa-reflexo i[data-c="laranja"] { --c: rgba(255,90,31,.22); }
+.previa-reflexo i[data-c="verde"] { --c: rgba(198,244,50,.16); }
+.previa-reflexo i[data-c="cromado"] { --c: rgba(233,238,242,.13); }
+html[data-cor="laranja"] [data-c="laranja"],
+html[data-cor="verde"] [data-c="verde"],
+html[data-cor="cromado"] [data-c="cromado"] { opacity: 1; }
+
+.previa {
+  position: relative; isolation: isolate; overflow: hidden;
+  container-type: inline-size;
+  aspect-ratio: 16 / 9;
+  background: var(--tela);
+  border-radius: 24px;
+  box-shadow: 0 0 0 1px var(--fio-forte) inset;
+  touch-action: pan-y;
+  -webkit-user-select: none; user-select: none;
+}
+.previa > * { position: absolute; inset: 0; }
+.luz { z-index: 0; pointer-events: none; }
+.luz i { background:
+  radial-gradient(42% 60% at 70% 52%, var(--c1), transparent 70%),
+  radial-gradient(60% 40% at 30% 115%, var(--c2), transparent 70%); }
+.luz i[data-c="laranja"] { --c1: rgba(255,90,31,.20); --c2: rgba(255,90,31,.10); }
+.luz i[data-c="verde"] { --c1: rgba(198,244,50,.13); --c2: rgba(198,244,50,.07); }
+.luz i[data-c="cromado"] { --c1: rgba(200,214,226,.13); --c2: rgba(233,238,242,.06); }
+.globo { z-index: 1; width: 100%; height: 100%; pointer-events: none; }
+.veu {
+  z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, rgba(10,10,11,.86) 0%, rgba(10,10,11,.55) 38%, rgba(10,10,11,0) 62%);
+}
+.brilho {
+  z-index: 2; pointer-events: none; inset: auto; left: 0; top: 0;
+  width: 520px; height: 520px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,255,255,.075), rgba(255,255,255,0));
+  opacity: 0; transition: opacity .5s var(--saida);
+  will-change: transform;
+}
+.previa.mouse-dentro .brilho { opacity: 1; }
+.grao {
+  z-index: 3; pointer-events: none; opacity: .07; mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.prev-conteudo {
+  z-index: 4; display: flex; flex-direction: column;
+  padding: clamp(18px, 3.2cqi, 44px) clamp(20px, 4.2cqi, 60px);
+}
+.prev-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.prev-marca { font-stretch: var(--largo); font-weight: 620; font-size: clamp(15px, 1.45cqi, 19px); letter-spacing: -0.01em; }
+.prev-nav { color: var(--apoio); font-size: clamp(12.5px, 1.1cqi, 15px); white-space: nowrap; }
+.prev-meio { margin: auto 0; max-width: min(64%, 760px); padding-top: 8px; }
+.titulo {
+  margin: 0;
+  font-size: clamp(30px, 5cqi, 74px);
+  font-stretch: var(--largo);
+  font-weight: 560;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.titulo .w { display: inline-block; overflow: hidden; padding: .06em 0 .1em; margin: -.06em 0 -.1em; vertical-align: top; }
+.titulo .wi { display: inline-block; }
+.titulo .acc { position: relative; color: var(--acc-texto, var(--acc)); transition: color .7s var(--saida); }
+.titulo .acc::after {
+  content: attr(data-t) / ""; position: absolute; left: 0; top: 0; white-space: nowrap;
+  background: linear-gradient(180deg, #FFFFFF 10%, #D5DCE2 42%, #8E99A4 60%, #E9EEF2 92%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  opacity: 0; transition: opacity .7s var(--saida);
+}
+html[data-cor="cromado"] .titulo .acc::after { opacity: 1; }
+html.js .titulo.espera .wi { opacity: 0; transform: translate3d(0, 108%, 0); }
+html.js .titulo.revela .wi { animation: sobe .72s var(--saida) both; animation-delay: calc(var(--i) * 38ms + 60ms); }
+html.js .titulo.sai .wi { opacity: 0; transform: translate3d(0, -40%, 0); transition: opacity .18s var(--entrada), transform .18s var(--entrada); }
+@keyframes sobe { from { opacity: 0; transform: translate3d(0, 108%, 0); } to { opacity: 1; transform: none; } }
+
+.prev-apoio {
+  margin: clamp(14px, 1.9cqi, 26px) 0 0; max-width: 44ch;
+  color: #B4B4BB; font-size: clamp(14.5px, 1.4cqi, 19px); line-height: 1.5;
+}
+.botao-lugar { display: inline-block; margin-top: clamp(18px, 2.6cqi, 36px); }
+.botao {
+  position: relative; display: inline-flex; align-items: center; gap: .6em; overflow: hidden;
+  padding: 1em 1.5em; border-radius: 999px;
+  color: #0A0A0B; font-weight: 650; font-size: clamp(14.5px, 1.3cqi, 18px); line-height: 1;
+  will-change: transform;
+}
+.botao-fundo { position: absolute; inset: 0; z-index: 0; }
+.botao-fundo i[data-c="laranja"] { background: #FF5A1F; }
+.botao-fundo i[data-c="verde"] { background: #C6F432; }
+.botao-fundo i[data-c="cromado"] { background: linear-gradient(170deg, #FFFFFF 0%, #DCE2E7 40%, #A9B3BC 62%, #E9EEF2 100%); }
+.botao-rotulo { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: .6em; will-change: transform; }
+.botao svg { width: 1.2em; height: 1.2em; flex: none; }
+
+.cor-info {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px 40px; align-items: end;
+  margin-top: 28px; padding-top: 22px;
+}
+.cor-nome { margin: 0; font-size: clamp(26px, 2.6vw, 36px); font-stretch: var(--largo); font-weight: 560; letter-spacing: -0.02em; line-height: 1.05; }
+.cor-codigo { margin: 6px 0 0; color: var(--apoio); font-variant-numeric: tabular-nums; }
+.cor-frase { margin: 0; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.5; max-width: 52ch; }
+.troca { transition: opacity .3s var(--saida), transform .3s var(--saida); }
+.troca.saindo { opacity: 0; transform: translate3d(0, 6px, 0); transition-duration: .15s; transition-timing-function: var(--entrada); }
+
+/* ---------- Frases ---------- */
+.cartoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.cartao {
+  display: flex; flex-direction: column; gap: 22px; text-align: left;
+  min-height: 230px; padding: 22px 22px 24px;
+  background: var(--placa); border: 1px solid var(--fio); border-radius: 18px;
+  cursor: pointer;
+  transition: background-color .25s, border-color .5s var(--saida);
+}
+.cartao:hover { background: #151518; border-color: var(--fio-forte); }
+.cartao[aria-checked="true"] { background: #17171B; border-color: var(--acc); }
+.cartao-cima { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.cartao-letra { font-stretch: var(--largo); font-weight: 600; font-size: 30px; line-height: 1; }
+.cartao-estado { font-size: 14px; color: var(--fraco); }
+.cartao[aria-checked="true"] .cartao-estado { color: var(--tinta); }
+.cartao-frase { margin: 0; margin-top: auto; font-size: clamp(20px, 1.75vw, 24px); line-height: 1.25; font-weight: 480; letter-spacing: -0.01em; text-wrap: pretty; }
+.nota { margin: 18px 0 0; color: var(--apoio); max-width: 70ch; }
+
+/* ---------- Ordem ---------- */
+.partes { list-style: none; margin: 0; padding: 0; counter-reset: parte; }
+.parte {
+  display: grid; grid-template-columns: 92px minmax(0, 300px) minmax(0, 1fr); gap: 6px 28px;
+  padding: 26px 0; border-top: 1px solid var(--fio);
+}
+.parte:last-child { border-bottom: 1px solid var(--fio); }
+.parte-num {
+  position: relative; display: block;
+  font-stretch: var(--largo); font-weight: 300; font-size: 44px; line-height: .9;
+  font-variant-numeric: tabular-nums; color: var(--fraco);
+}
+.parte-num b { position: absolute; left: 0; top: 0; font-weight: 300; color: var(--acc); opacity: 0; transition: opacity .5s var(--saida), color .7s var(--saida); }
+.parte.no-centro .parte-num b { opacity: 1; }
+.parte h3 { margin: 0; font-stretch: var(--largo); font-weight: 580; font-size: 24px; line-height: 1.15; letter-spacing: -0.015em; }
+.parte p { margin: 0; color: var(--apoio); max-width: 62ch; }
+.parte-corpo { display: grid; gap: 12px; justify-items: start; }
+.efeito {
+  display: inline-flex; gap: .45em; align-items: baseline;
+  padding: 5px 12px; border-radius: 999px; border: 1px solid var(--fio-forte);
+  color: #C4C4CA; font-size: 14px; line-height: 1.35;
+}
+.efeito span { color: var(--fraco); }
+html.js .parte { opacity: 0; transform: translate3d(0, 22px, 0); }
+html.js .parte.visto { opacity: 1; transform: none; transition: opacity .6s var(--saida), transform .7s var(--saida); transition-delay: var(--atraso, 0ms); }
+.depois { margin-top: 28px; display: grid; gap: 8px; color: var(--apoio); max-width: 75ch; }
+.depois p { margin: 0; }
+
+/* ---------- Fechamento ---------- */
+.fim { padding: clamp(64px, 9vw, 120px) 0 clamp(72px, 10vw, 140px); border-top: 1px solid var(--fio); }
+.fim-frase {
+  margin: 0; max-width: 21ch;
+  font-size: clamp(32px, 4.6vw, 66px); font-stretch: var(--largo); font-weight: 520;
+  line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance;
+}
+.resumo { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 36px; }
+.resumo p { margin: 0; color: var(--apoio); }
+.resumo strong { color: var(--tinta); font-weight: 600; }
+.copiar {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px;
+  background: var(--placa); border: 1px solid var(--fio-forte); border-radius: 999px; cursor: pointer;
+  font-weight: 600; font-size: 15px;
+  transition: background-color .2s, border-color .2s;
+}
+.copiar:hover { background: #1A1A1E; border-color: rgba(255,255,255,.28); }
+.copiar:active { transform: scale(.98); }
+.copiar svg { width: 18px; height: 18px; }
+.copiar-retorno { color: var(--tinta); font-size: 15px; min-height: 1.5em; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 860px) {
+  .cartoes { grid-template-columns: 1fr; }
+  .cartao { min-height: 0; gap: 16px; }
+  .cor-info { grid-template-columns: 1fr; }
+  .parte { grid-template-columns: 56px minmax(0, 1fr); }
+  .parte-num { font-size: 34px; grid-row: span 2; }
+  .parte-corpo { grid-column: 2; }
+}
+@media (max-width: 760px) {
+  .previa { aspect-ratio: auto; min-height: 620px; border-radius: 20px; }
+  .previa-lugar .previa { height: auto; }
+  .veu { background: linear-gradient(180deg, rgba(10,10,11,0) 34%, rgba(10,10,11,.72) 54%, rgba(10,10,11,.93) 72%); }
+  .prev-conteudo { position: relative; min-height: 620px; }
+  .prev-topo { display: grid; gap: 4px; }
+  .prev-nav { font-size: 13px; }
+  .prev-meio { max-width: none; margin: auto 0 0; padding-top: 220px; }
+  .seletor { grid-template-columns: 1fr; }
+  .opcao { min-height: 56px; }
+}
+@media (max-width: 420px) {
+  .miolo { width: calc(100% - 32px); }
+  .bloco-cabeca { gap: 4px 12px; }
+  .bloco-cabeca p { grid-column: 1 / -1; }
+  .titulo { font-size: 29px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { transition: none; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  html.js .parte, html.js .titulo.espera .wi, html.js .titulo.sai .wi { opacity: 1 !important; transform: none !important; }
+  .brilho { display: none; }
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<header class="topo miolo">
+  <div class="topo-linha">
+    <span>Proposta do portfólio · Rafael Garlant</span>
+    <time datetime="2026-12-04">04/12/2026</time>
+  </div>
+  <h1 class="abre">Três escolhas antes de construir: <a href="#cor">a cor</a>, <a href="#frase">a frase de abertura</a> e <a href="#ordem">a ordem das partes</a>.</h1>
+</header>
+
+<main>
+  <section class="bloco miolo" id="cor" aria-labelledby="cor-titulo">
+    <div class="bloco-cabeca">
+      <span class="bloco-num" aria-hidden="true">1</span>
+      <h2 id="cor-titulo">A cor</h2>
+      <p>Escolha uma das três e veja a abertura do site mudar ao vivo.</p>
+    </div>
+
+    <div class="seletor" role="radiogroup" aria-label="Cor de destaque" data-grupo="cor">
+      <button type="button" class="opcao" role="radio" aria-checked="true" data-valor="laranja">
+        <span class="amostra laranja" aria-hidden="true"></span>
+        <span class="opcao-texto">
+          <span class="opcao-nome">Laranja sinal</span>
+          <span class="opcao-estado"><span class="estado-ativo">Na prévia</span><span class="estado-inativo">#FF5A1F</span></span>
+        </span>
+      </button>
+      <button type="button" class="opcao" role="radio" aria-checked="false" data-valor="verde">
+        <span class="amostra verde" aria-hidden="true"></span>
+        <span class="opcao-texto">
+          <span class="opcao-nome">Verde ácido</span>
+          <span class="opcao-estado"><span class="estado-ativo">Na prévia</span><span class="estado-inativo">#C6F432</span></span>
+        </span>
+      </button>
+      <button type="button" class="opcao" role="radio" aria-checked="false" data-valor="cromado">
+        <span class="amostra cromado" aria-hidden="true"></span>
+        <span class="opcao-texto">
+          <span class="opcao-nome">Cromado</span>
+          <span class="opcao-estado"><span class="estado-ativo">Na prévia</span><span class="estado-inativo">Sem cor, prateado</span></span>
+        </span>
+      </button>
+    </div>
+
+    <div class="previa-lugar">
+      <div class="previa-reflexo" aria-hidden="true"><i data-c="laranja"></i><i data-c="verde"></i><i data-c="cromado"></i></div>
+      <figure class="previa" aria-label="Prévia da abertura do site" style="margin:0">
+        <div class="luz" aria-hidden="true"><i data-c="laranja"></i><i data-c="verde"></i><i data-c="cromado"></i></div>
+        <canvas class="globo" aria-hidden="true"></canvas>
+        <div class="veu" aria-hidden="true"></div>
+        <div class="brilho" aria-hidden="true"></div>
+        <div class="grao" aria-hidden="true"></div>
+        <div class="prev-conteudo">
+          <div class="prev-topo">
+            <span class="prev-marca">Rafael Garlant</span>
+            <span class="prev-nav">Trabalhos · Como funciona · Contato</span>
+          </div>
+          <div class="prev-meio">
+            <p class="titulo" id="titulo" aria-live="polite">Seu site pode <span class="acc" data-t="trazer cliente">trazer cliente</span>, não só mostrar a empresa.</p>
+            <p class="prev-apoio">Landing pages e sites sob medida, com animação e interação de alto nível. No ar em 7 a 15 dias.</p>
+            <span class="botao-lugar">
+              <span class="botao" id="botao">
+                <span class="botao-fundo" aria-hidden="true"><i data-c="laranja"></i><i data-c="verde"></i><i data-c="cromado"></i></span>
+                <span class="botao-rotulo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11.2l-4.4 3.7a.5.5 0 0 1-.8-.4V16a2 2 0 0 1-2-2V6.5A2.5 2.5 0 0 1 6.5 4Z"/><path d="M8.5 9h7M8.5 12h4.5"/></svg>
+                  Chamar no WhatsApp
+                </span>
+              </span>
+            </span>
+          </div>
+        </div>
+      </figure>
+    </div>
+
+    <div class="cor-info">
+      <div class="troca" data-troca>
+        <p class="cor-nome" id="cor-nome">Laranja sinal</p>
+        <p class="cor-codigo" id="cor-codigo">#FF5A1F</p>
+      </div>
+      <p class="cor-frase troca" data-troca id="cor-frase">Quente e de ação. É a cor da sinalização de obra: conversa com construtora e leva o olho para o botão.</p>
+    </div>
+  </section>
+
+  <section class="bloco miolo" id="frase" aria-labelledby="frase-titulo">
+    <div class="bloco-cabeca">
+      <span class="bloco-num" aria-hidden="true">2</span>
+      <h2 id="frase-titulo">A frase de abertura</h2>
+      <p>A escolhida aparece na prévia, no lugar do título.</p>
+    </div>
+    <div class="cartoes" role="radiogroup" aria-label="Frase de abertura" data-grupo="frase">
+      <button type="button" class="cartao" role="radio" aria-checked="true" data-valor="A">
+        <span class="cartao-cima">
+          <span class="cartao-letra">A</span>
+          <span class="cartao-estado"><span class="estado-ativo">Na prévia</span><span class="estado-inativo">Ver na prévia</span></span>
+        </span>
+        <span class="cartao-frase">Seu site pode trazer cliente, não só mostrar a empresa.</span>
+      </button>
+      <button type="button" class="cartao" role="radio" aria-checked="false" data-valor="B">
+        <span class="cartao-cima">
+          <span class="cartao-letra">B</span>
+          <span class="cartao-estado"><span class="estado-ativo">Na prévia</span><span class="estado-inativo">Ver na prévia</span></span>
+        </span>
+        <span class="cartao-frase">Landing pages que fazem o cliente chamar você.</span>
+      </button>
+      <button type="button" class="cartao" role="radio" aria-checked="false" data-valor="C">
+        <span class="cartao-cima">
+          <span class="cartao-letra">C</span>
+          <span class="cartao-estado"><span class="estado-ativo">Na prévia</span><span class="estado-inativo">Ver na prévia</span></span>
+        </span>
+        <span class="cartao-frase">Bonito é o mínimo. A página tem que trazer cliente.</span>
+      </button>
+    </div>
+    <p class="nota">A opção A vem da sua frase na entrevista: muita gente não sabe que o site pode trazer cliente.</p>
+  </section>
+
+  <section class="bloco miolo" id="ordem" aria-labelledby="ordem-titulo">
+    <div class="bloco-cabeca">
+      <span class="bloco-num" aria-hidden="true">3</span>
+      <h2 id="ordem-titulo">A ordem das partes</h2>
+      <p>O site, de cima para baixo. Diga o que sobe, desce, sai ou entra.</p>
+    </div>
+    <ol class="partes">
+      <li class="parte">
+        <span class="parte-num" aria-hidden="true">1<b>1</b></span>
+        <h3>Abertura</h3>
+        <div class="parte-corpo">
+          <p>Seu nome, a frase e o botão do WhatsApp.</p>
+          <span class="efeito"><span>Efeito:</span> 3D e partículas que reagem ao mouse</span>
+        </div>
+      </li>
+      <li class="parte">
+        <span class="parte-num" aria-hidden="true">2<b>2</b></span>
+        <h3>A virada</h3>
+        <div class="parte-corpo">
+          <p>Site não é cartão de visita: uma boa página leva o cliente até o seu WhatsApp.</p>
+          <span class="efeito"><span>Efeito:</span> texto que se revela conforme a pessoa rola</span>
+        </div>
+      </li>
+      <li class="parte">
+        <span class="parte-num" aria-hidden="true">3<b>3</b></span>
+        <h3>Para quem</h3>
+        <div class="parte-corpo">
+          <p>Profissionais liberais, negócios locais, cursos e mentorias, construtoras e imobiliárias. Cada um leva à sua página de exemplo.</p>
+          <span class="efeito"><span>Efeito:</span> faixa de texto que desliza e cartões que reagem ao mouse</span>
+        </div>
+      </li>
+      <li class="parte">
+        <span class="parte-num" aria-hidden="true">4<b>4</b></span>
+        <h3>Trabalhos</h3>
+        <div class="parte-corpo">
+          <p>A Z4U, no ar, e as quatro páginas de exemplo, marcadas como exemplo.</p>
+          <span class="efeito"><span>Efeito:</span> imagem que aparece ao passar o mouse</span>
+        </div>
+      </li>
+      <li class="parte">
+        <span class="parte-num" aria-hidden="true">5<b>5</b></span>
+        <h3>O que entra</h3>
+        <div class="parte-corpo">
+          <p>Textos da página, domínio e hospedagem, integrações (WhatsApp, formulário, medição de anúncios) e manutenção mensal. Também sites com mais páginas.</p>
+        </div>
+      </li>
+      <li class="parte">
+        <span class="parte-num" aria-hidden="true">6<b>6</b></span>
+        <h3>Como funciona</h3>
+        <div class="parte-corpo">
+          <p>Conversa no WhatsApp, proposta, layout para aprovar (ajustes à vontade até aprovar), página no ar em 7 a 15 dias e manutenção.</p>
+          <span class="efeito"><span>Efeito:</span> a parte fica parada na tela e os passos trocam conforme a rolagem, como nas antigas páginas de produto da Apple</span>
+        </div>
+      </li>
+      <li class="parte">
+        <span class="parte-num" aria-hidden="true">7<b>7</b></span>
+        <h3>Perguntas frequentes</h3>
+        <div class="parte-corpo">
+          <p>Preço (sob consulta, pelo WhatsApp), prazo, o que o cliente precisa mandar, ajustes e domínio.</p>
+          <span class="efeito"><span>Efeito:</span> fechadas, abre uma por vez</span>
+        </div>
+      </li>
+      <li class="parte">
+        <span class="parte-num" aria-hidden="true">8<b>8</b></span>
+        <h3>Fechamento</h3>
+        <div class="parte-corpo">
+          <p>“Me conta do seu negócio”, com WhatsApp, formulário e Instagram.</p>
+          <span class="efeito"><span>Efeito:</span> botão que puxa o mouse</span>
+        </div>
+      </li>
+    </ol>
+    <div class="depois">
+      <p>Depoimentos entram quando houver página entregue para cliente de verdade.</p>
+      <p>No celular: o 3D vira uma versão leve, o que reage ao mouse passa a reagir ao toque, e quem desligou a animação no aparelho vê tudo parado.</p>
+    </div>
+  </section>
+
+  <section class="fim miolo" aria-labelledby="fim-titulo">
+    <h2 class="fim-frase" id="fim-titulo">Me responda no chat: a cor, a frase (A, B ou C) e o que muda na ordem.</h2>
+    <div class="resumo">
+      <p>Até agora: <strong id="resumo-cor">Laranja sinal</strong> e a frase <strong id="resumo-frase">A</strong>.</p>
+      <button type="button" class="copiar" id="copiar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>
+        Copiar minhas escolhas
+      </button>
+      <span class="copiar-retorno" id="copiar-retorno" role="status"></span>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const CORES = {
+    laranja: { nome: 'Laranja sinal', codigo: '#FF5A1F', rgb: [255, 90, 31],
+      frase: 'Quente e de ação. É a cor da sinalização de obra: conversa com construtora e leva o olho para o botão.' },
+    verde: { nome: 'Verde ácido', codigo: '#C6F432', rgb: [198, 244, 50],
+      frase: 'Elétrico e raro em site de serviço. Passa tecnologia e novidade.' },
+    cromado: { nome: 'Cromado', codigo: 'Sem cor: branco gelo #E9EEF2 com degradê prateado', rgb: [226, 234, 241],
+      frase: 'O destaque é o brilho, como produto de luxo. O mais sóbrio dos três.' }
+  };
+  const FRASES = {
+    A: [['Seu site pode ', 0], ['trazer cliente', 1], [', não só mostrar a empresa.', 0]],
+    B: [['Landing pages que fazem o cliente ', 0], ['chamar você', 1], ['.', 0]],
+    C: [['Bonito é o mínimo. A página tem que ', 0], ['trazer cliente', 1], ['.', 0]]
+  };
+
+  const raiz = document.documentElement;
+  const mmReduz = matchMedia('(prefers-reduced-motion: reduce)');
+  let reduz = mmReduz.matches;
+  const $ = (s) => document.querySelector(s);
+
+  let estado = { cor: 'laranja', frase: 'A' };
+  try {
+    const salvo = JSON.parse(localStorage.getItem('proposta-garlant') || '{}');
+    if (CORES[salvo.cor]) estado.cor = salvo.cor;
+    if (FRASES[salvo.frase]) estado.frase = salvo.frase;
+  } catch (e) {}
+  const guardar = () => { try { localStorage.setItem('proposta-garlant', JSON.stringify(estado)); } catch (e) {} };
+
+  /* ---------- Título palavra por palavra ---------- */
+  const titulo = $('#titulo');
+  function montarTitulo(chave) {
+    const palavras = [];
+    let nova = true;
+    for (const [texto, destaque] of FRASES[chave]) {
+      for (const parte of texto.split(/(\s+)/)) {
+        if (!parte) continue;
+        if (/^\s+$/.test(parte)) { nova = true; continue; }
+        if (nova || !palavras.length) { palavras.push([]); nova = false; }
+        palavras[palavras.length - 1].push([parte, destaque]);
+      }
+    }
+    titulo.innerHTML = palavras.map((p, i) =>
+      '<span class="w"><span class="wi" style="--i:' + i + '">' +
+      p.map(([t, d]) => d ? '<span class="acc" data-t="' + t + '">' + t + '</span>' : t).join('') +
+      '</span></span>').join(' ');
+  }
+  let previaVisivel = false, revelacaoPendente = false, trocaTimer = 0;
+  function revelar() {
+    revelacaoPendente = false;
+    titulo.classList.remove('revela', 'sai');
+    void titulo.offsetWidth;
+    titulo.classList.remove('espera');
+    titulo.classList.add('revela');
+  }
+  function trocarFrase(chave, animar) {
+    clearTimeout(trocaTimer);
+    if (reduz || !animar) {
+      montarTitulo(chave);
+      titulo.classList.remove('espera', 'sai', 'revela');
+      return;
+    }
+    const aplicar = () => {
+      montarTitulo(chave);
+      titulo.classList.remove('sai', 'revela');
+      titulo.classList.add('espera');
+      if (previaVisivel) requestAnimationFrame(revelar); else revelacaoPendente = true;
+    };
+    if (titulo.classList.contains('revela') || !titulo.classList.contains('espera')) {
+      titulo.classList.remove('revela');
+      titulo.classList.add('sai');
+      trocaTimer = setTimeout(aplicar, 180);
+    } else aplicar();
+  }
+
+  /* ---------- Cor ---------- */
+  const trocas = document.querySelectorAll('[data-troca]');
+  let corAlvo = CORES[estado.cor].rgb.slice();
+  let corAtual = corAlvo.slice();
+  function aplicarCor(chave, animar) {
+    raiz.dataset.cor = chave;
+    const c = CORES[chave];
+    corAlvo = c.rgb.slice();
+    if (reduz) { corAtual = corAlvo.slice(); globo.desenharParado(); }
+    const escrever = () => {
+      $('#cor-nome').textContent = c.nome;
+      $('#cor-codigo').textContent = c.codigo;
+      $('#cor-frase').textContent = c.frase;
+    };
+    if (!animar || reduz) { escrever(); return; }
+    trocas.forEach((el) => el.classList.add('saindo'));
+    setTimeout(() => { escrever(); trocas.forEach((el) => el.classList.remove('saindo')); }, 150);
+  }
+
+  function atualizarResumo() {
+    $('#resumo-cor').textContent = CORES[estado.cor].nome;
+    $('#resumo-frase').textContent = estado.frase;
+  }
+
+  /* ---------- Grupos de escolha (teclado: setas, Home, End) ---------- */
+  document.querySelectorAll('[role="radiogroup"]').forEach((grupo) => {
+    const nome = grupo.dataset.grupo;
+    const itens = [...grupo.querySelectorAll('[role="radio"]')];
+    const marcar = (valor, focar, animar) => {
+      itens.forEach((b) => {
+        const ativo = b.dataset.valor === valor;
+        b.setAttribute('aria-checked', ativo ? 'true' : 'false');
+        b.tabIndex = ativo ? 0 : -1;
+        if (ativo && focar) b.focus();
+      });
+      if (estado[nome] === valor && animar) return;
+      estado[nome] = valor;
+      guardar(); atualizarResumo();
+      if (nome === 'cor') aplicarCor(valor, animar); else trocarFrase(valor, animar);
+    };
+    grupo._marcar = marcar;
+    itens.forEach((b, i) => {
+      b.addEventListener('click', () => marcar(b.dataset.valor, false, true));
+      b.addEventListener('keydown', (e) => {
+        let j = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % itens.length;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + itens.length) % itens.length;
+        else if (e.key === 'Home') j = 0;
+        else if (e.key === 'End') j = itens.length - 1;
+        if (j === null) return;
+        e.preventDefault();
+        marcar(itens[j].dataset.valor, true, true);
+      });
+    });
+  });
+
+  /* ---------- Globo de partículas ---------- */
+  const previa = $('.previa');
+  const canvas = $('.globo');
+  const ctx = canvas.getContext('2d');
+  const botao = $('#botao');
+  const rotulo = botao.querySelector('.botao-rotulo');
+  const brilho = $('.brilho');
+  const sprite = document.createElement('canvas');
+  sprite.width = sprite.height = 48;
+  const sctx = sprite.getContext('2d');
+  let spriteCor = '';
+
+  const globo = (() => {
+    let W = 0, H = 0, R = 0, cx = 0, cy = 0, dpr = 1;
+    let pts = [], anel = [];
+    let giro = 0.6, inclX = 0, inclY = 0, alvoX = 0, alvoY = 0;
+    let rodando = false, ultimo = 0, quadro = 0;
+    let botaoCentro = { x: 0, y: 0, raio: 120 };
+    let ponteiro = { x: 0, y: 0, dentro: false };
+    let ima = { x: 0, y: 0 }, brilhoPos = { x: 0, y: 0 };
+
+    function gerar() {
+      const celular = W < 640 || matchMedia('(pointer: coarse)').matches;
+      const n = Math.max(260, Math.min(1400, Math.round((W * H) / (celular ? 420 : 620))));
+      const ouro = Math.PI * (3 - Math.sqrt(5));
+      pts = new Array(n);
+      for (let i = 0; i < n; i++) {
+        const y = 1 - ((i + 0.5) / n) * 2;
+        const r = Math.sqrt(1 - y * y);
+        const t = i * ouro;
+        const k = 1 + (Math.random() - 0.5) * 0.05;
+        pts[i] = { x: Math.cos(t) * r * k, y: y * k, z: Math.sin(t) * r * k, s: 0.7 + Math.random() * 0.6 };
+      }
+      const m = Math.round(n * 0.16);
+      anel = new Array(m);
+      for (let i = 0; i < m; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const d = 1.42 + Math.pow(Math.random(), 1.6) * 0.42;
+        anel[i] = { a, d, h: (Math.random() - 0.5) * 0.05, s: 0.5 + Math.random() * 0.6 };
+      }
+    }
+
+    function medir() {
+      const r = previa.getBoundingClientRect();
+      W = r.width; H = r.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (W < 760) { R = Math.min(W * 0.4, 190); cx = W * 0.56; cy = Math.min(H * 0.3, 230); }
+      else { R = Math.min(H * 0.38, W * 0.24); cx = W * 0.7; cy = H * 0.53; }
+      const b = botao.getBoundingClientRect();
+      botaoCentro = { x: b.left - r.left + b.width / 2, y: b.top - r.top + b.height / 2, raio: Math.max(110, b.width * 0.85) };
+      gerar();
+    }
+
+    function pintarSprite() {
+      const chave = corAtual.map(Math.round).join(',');
+      if (chave === spriteCor) return;
+      spriteCor = chave;
+      const g = sctx.createRadialGradient(24, 24, 0, 24, 24, 24);
+      g.addColorStop(0, 'rgba(' + chave + ',1)');
+      g.addColorStop(0.28, 'rgba(' + chave + ',.85)');
+      g.addColorStop(1, 'rgba(' + chave + ',0)');
+      sctx.clearRect(0, 0, 48, 48);
+      sctx.fillStyle = g;
+      sctx.fillRect(0, 0, 48, 48);
+    }
+
+    function desenhar(t) {
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'lighter';
+      const D = 3.2;
+      const ay = giro + inclY, ax = -0.28 + inclX;
+      const cY = Math.cos(ay), sY = Math.sin(ay), cX = Math.cos(ax), sX = Math.sin(ax);
+      const base = Math.max(W < 760 ? 2.3 : 1.9, R / 70);
+      const resp = reduz ? 0 : Math.sin(t * 0.0006) * 0.012;
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        const x1 = p.x * cY - p.z * sY;
+        const z1 = p.x * sY + p.z * cY;
+        const y2 = p.y * cX - z1 * sX;
+        const z2 = p.y * sX + z1 * cX;
+        const esc = (D / (D - z2)) * (1 + resp);
+        const prof = (z2 + 1) * 0.5;
+        const tam = base * p.s * (0.55 + prof * 1.05) * esc;
+        ctx.globalAlpha = 0.1 + Math.pow(prof, 1.7) * 0.85;
+        ctx.drawImage(sprite, cx + x1 * R * esc - tam / 2, cy + y2 * R * esc - tam / 2, tam, tam);
+      }
+      // Anel em outro plano, girando ao contrário, para dar profundidade.
+      const ga = -giro * 1.7, iA = 1.18 + inclX * 0.6;
+      const cA = Math.cos(iA), sA = Math.sin(iA), cG = Math.cos(inclY), sG = Math.sin(inclY);
+      for (let i = 0; i < anel.length; i++) {
+        const q = anel[i];
+        const a = q.a + ga;
+        let x = Math.cos(a) * q.d, z = Math.sin(a) * q.d, y = q.h;
+        const y2 = y * cA - z * sA;
+        let z2 = y * sA + z * cA;
+        const x2 = x * cG - z2 * sG;
+        z2 = x * sG + z2 * cG;
+        const esc = D / (D - z2 * 0.8);
+        const prof = Math.max(0, Math.min(1, (z2 + 1.9) / 3.8));
+        const tam = base * q.s * (0.5 + prof) * esc;
+        ctx.globalAlpha = 0.06 + prof * 0.5;
+        ctx.drawImage(sprite, cx + x2 * R * esc - tam / 2, cy + y2 * R * esc - tam / 2, tam, tam);
+      }
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    function passo(t) {
+      if (!rodando) return;
+      const dt = Math.min(0.05, (t - (ultimo || t)) / 1000);
+      ultimo = t;
+      giro += dt * 0.13;
+      const k = 1 - Math.pow(0.04, dt);
+      inclX += (alvoX - inclX) * k;
+      inclY += (alvoY - inclY) * k;
+      // Cor das partículas anda aos poucos até a nova (cerca de 0,7 s).
+      const kc = 1 - Math.pow(0.003, dt);
+      for (let i = 0; i < 3; i++) corAtual[i] += (corAlvo[i] - corAtual[i]) * kc;
+      pintarSprite();
+      desenhar(t);
+
+      // Ímã do botão e brilho que segue o cursor.
+      let ix = 0, iy = 0;
+      if (ponteiro.dentro) {
+        const dx = ponteiro.x - botaoCentro.x, dy = ponteiro.y - botaoCentro.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < botaoCentro.raio) { ix = dx * 0.32; iy = dy * 0.42; }
+      }
+      const km = 1 - Math.pow(0.0008, dt);
+      ima.x += (ix - ima.x) * km; ima.y += (iy - ima.y) * km;
+      botao.style.transform = 'translate3d(' + ima.x.toFixed(2) + 'px,' + ima.y.toFixed(2) + 'px,0)';
+      rotulo.style.transform = 'translate3d(' + (ima.x * 0.35).toFixed(2) + 'px,' + (ima.y * 0.35).toFixed(2) + 'px,0)';
+      const kb = 1 - Math.pow(0.002, dt);
+      brilhoPos.x += (ponteiro.x - brilhoPos.x) * kb; brilhoPos.y += (ponteiro.y - brilhoPos.y) * kb;
+      brilho.style.transform = 'translate3d(' + (brilhoPos.x - 260).toFixed(1) + 'px,' + (brilhoPos.y - 260).toFixed(1) + 'px,0)';
+
+      quadro = requestAnimationFrame(passo);
+    }
+
+    function ligar() {
+      const deve = !reduz && previaVisivel && !document.hidden;
+      if (deve && !rodando) { rodando = true; ultimo = 0; quadro = requestAnimationFrame(passo); }
+      else if (!deve && rodando) { rodando = false; cancelAnimationFrame(quadro); }
+    }
+
+    function desenharParado() {
+      corAtual = corAlvo.slice();
+      pintarSprite();
+      desenhar(0);
+      botao.style.transform = rotulo.style.transform = '';
+    }
+
+    previa.addEventListener('pointermove', (e) => {
+      const r = previa.getBoundingClientRect();
+      ponteiro.x = e.clientX - r.left; ponteiro.y = e.clientY - r.top;
+      const mouse = e.pointerType === 'mouse';
+      if (mouse && !ponteiro.dentro) {
+        brilhoPos.x = ponteiro.x; brilhoPos.y = ponteiro.y;
+        previa.classList.add('mouse-dentro');
+      }
+      ponteiro.dentro = mouse;
+      // Mouse ou dedo inclinam o globo na direção do ponteiro.
+      alvoY = ((ponteiro.x - cx) / W) * 0.9;
+      alvoX = -((ponteiro.y - cy) / H) * 0.7;
+    });
+    const sair = () => { ponteiro.dentro = false; alvoX = alvoY = 0; previa.classList.remove('mouse-dentro'); };
+    previa.addEventListener('pointerleave', sair);
+    previa.addEventListener('pointercancel', sair);
+    previa.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') sair(); });
+
+    return { medir, ligar, desenharParado, get rodando() { return rodando; } };
+  })();
+
+  /* ---------- Pausa fora da tela ou com a aba oculta ---------- */
+  new IntersectionObserver((ent) => {
+    for (const e of ent) {
+      previaVisivel = e.isIntersecting;
+      if (previaVisivel && revelacaoPendente) revelar();
+    }
+    globo.ligar();
+  }, { threshold: 0 }).observe(previa);
+  document.addEventListener('visibilitychange', globo.ligar);
+
+  let espera = 0;
+  new ResizeObserver(() => {
+    cancelAnimationFrame(espera);
+    espera = requestAnimationFrame(() => { globo.medir(); if (reduz || !globo.rodando) globo.desenharParado(); });
+  }).observe(previa);
+
+  mmReduz.addEventListener('change', (e) => {
+    reduz = e.matches;
+    if (reduz) { titulo.classList.remove('espera', 'sai', 'revela'); globo.ligar(); globo.desenharParado(); }
+    else globo.ligar();
+  });
+
+  /* ---------- Lista: revela ao rolar e acende o número no meio da tela ---------- */
+  const partes = [...document.querySelectorAll('.parte')];
+  if (!reduz && 'IntersectionObserver' in window) {
+    const visto = new IntersectionObserver((ent) => {
+      let n = 0;
+      ent.filter((e) => e.isIntersecting).forEach((e) => {
+        e.target.style.setProperty('--atraso', Math.min(n++ * 40, 160) + 'ms');
+        e.target.classList.add('visto');
+        visto.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    partes.forEach((p) => visto.observe(p));
+  } else partes.forEach((p) => p.classList.add('visto'));
+  const centro = new IntersectionObserver((ent) => {
+    ent.forEach((e) => e.target.classList.toggle('no-centro', e.isIntersecting));
+  }, { rootMargin: '-42% 0px -42% 0px' });
+  partes.forEach((p) => centro.observe(p));
+
+  /* ---------- Copiar escolhas ---------- */
+  const retorno = $('#copiar-retorno');
+  let retornoTimer = 0;
+  $('#copiar').addEventListener('click', async () => {
+    const c = CORES[estado.cor];
+    const texto = 'Cor: ' + c.nome + '. Frase: ' + estado.frase + '. Ordem: ';
+    let ok = false;
+    try { await navigator.clipboard.writeText(texto); ok = true; } catch (e) {
+      const t = document.createElement('textarea');
+      t.value = texto; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e2) {}
+      t.remove();
+    }
+    retorno.textContent = ok
+      ? 'Copiado. Cole no chat e escreva o que muda na ordem.'
+      : 'Não deu para copiar. Escreva no chat: ' + texto;
+    clearTimeout(retornoTimer);
+    retornoTimer = setTimeout(() => { retorno.textContent = ''; }, 6000);
+  });
+
+  /* ---------- Estado inicial ---------- */
+  document.querySelector('[data-grupo="cor"]')._marcar(estado.cor, false, false);
+  document.querySelector('[data-grupo="frase"]')._marcar(estado.frase, false, false);
+  aplicarCor(estado.cor, false);
+  corAtual = CORES[estado.cor].rgb.slice();
+  montarTitulo(estado.frase);
+  if (!reduz) { titulo.classList.add('espera'); revelacaoPendente = true; }
+  atualizarResumo();
+  globo.medir();
+  globo.desenharParado();
+})();
+</script>
+</body>
+</html>

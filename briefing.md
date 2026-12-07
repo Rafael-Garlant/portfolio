@@ -1,0 +1,95 @@
+# Briefing do portfólio
+
+Respostas da entrevista, para montar o site. Começada em 2026-12-04.
+
+## Oferta
+- O que vende: landing page e também site com mais páginas. Sistema completo fica fora.
+- Para quem: profissionais liberais, negócios locais, cursos e mentorias, construtoras e imobiliárias.
+- O que entra: textos da página; domínio e hospedagem; integrações (botão de WhatsApp, formulário que chega por e-mail, código que mede os anúncios do Instagram e do Google); manutenção mensal.
+- Preço: só sob consulta. Nenhum valor no site.
+- Prazo: de 7 a 15 dias, do primeiro contato até a página no ar.
+- Ajustes: o cliente pede o que quiser até aprovar o layout. Depois, só texto e imagem; mudança maior vira orçamento à parte.
+- Domínio e hospedagem do cliente: ele paga e cobra junto, no preço (04/12).
+
+## Provas
+- No ar: z4uoutfit.com.br, site da Z4U, a marca de roupa dele. É o único que pode ser mostrado hoje.
+- Outro: site de uma agência de design parceira da Z4U. Fora do ar, sem print e sem código.
+- Nada da SPBIM nem da Prescia.
+- Resultado em número: nenhum até agora.
+- Depoimento: nenhum (o site da Z4U é dele mesmo).
+
+## Exemplos
+- Agora: uma página de exemplo por público (consultório, loja, curso, lançamento de prédio), marcada como exemplo, para lançar logo.
+- Depois: 2 ou 3 páginas reais para conhecidos com negócio, de graça ou com desconto, que vão substituindo os exemplos e trazem depoimento.
+- Cada exemplo tem identidade própria, faixa "Página de exemplo · negócio fictício" com o link "Quero uma assim" para o contato do portfólio, botões que avisam "Exemplo: aqui abriria…" e noindex.
+- Feitos (04/12), todos fictícios:
+  - consultório: a Seixo Odontologia, em `site\exemplos\consultorio\`;
+  - loja: a Lápis-Lazúli Papelaria, em `site\exemplos\loja\`;
+  - curso: a Levedo, escola de pão, com o curso online Primeira Fornada, em `site\exemplos\curso\`;
+  - lançamento de prédio: o Edifício Arrebol, da Marcotela Construtora, em `site\exemplos\lancamento\`.
+- Aviso de exemplo no botão: no computador, cabe em uma linha; o botão alarga se a fileira tiver espaço.
+- Link para exemplo sempre com `index.html` no fim: link só para a pasta mostra a lista de arquivos quando o site é aberto do disco.
+
+## Opções novas (04/12)
+- Pedido: cerca de 8 páginas de exemplo de negócios que ainda não têm exemplo, para ele escolher quais entram em Trabalhos.
+- Cada uma nasce como prévia: faixa de exemplo, abertura e a parte animada principal. As escolhidas viram página completa e entram no portfólio; as outras saem, com o ok dele.
+- Animação contínua, que se mexe com a tela parada, só nas novas. Ela para fora da tela e com a aba escondida, e fica parada para quem desligou a animação no aparelho.
+- Ficam em `site\exemplos\<pasta>\`, sem link no portfólio, com a imagem em `site\img\exemplo-<pasta>.webp`. A página `opcoes.html`, na pasta do portfólio, junta todas para ele escolher.
+- As 8, com a pasta: restaurante (`restaurante`), barbearia (`barbearia`), academia (`academia`), pet shop (`petshop`), energia solar (`energia-solar`), fotógrafo de casamento (`fotografo`), estúdio de tatuagem (`tatuagem`) e aplicativo (`aplicativo`).
+- Feitas (05/12), todas fictícias, com o nome conferido numa busca: Cantina Forchetta Torta, Ladrilho Barbearia, Lousa Treino Funcional, Bolhaço Banho e Tosa, Telhado Aceso, Velatura Fotografia, Andorinha Torta e Revezo, nesta ordem.
+- Para quando a escolhida virar página completa:
+  - o código do aviso do botão está copiado em cada página, com diferenças: o fotógrafo resolveu o botão estreito que não alargava, e a energia solar tirou o link ao lado do botão. Usar um jeito só;
+  - pet shop: com a animação desligada no aparelho, duas bolhas paradas ficam sobre o texto da abertura.
+
+## Você
+- Nome no topo: Rafael Garlant.
+- Foto: não aparece no site. Quem quiser vê-lo, vê pelo Instagram e pelo WhatsApp.
+- Contato: WhatsApp, Instagram e formulário no site. Sem e-mail.
+- História: gosta de programar e de entregar o que a pessoa precisa. Um site mostra melhor a empresa do cliente e pode trazer mais clientes, e muita gente não sabe disso.
+- Diferenciais, nas palavras dele: prazo, qualidade, personalização, atendimento, sites modernos e de alto nível, com interações, animações e efeitos ao passar o mouse.
+- Domínio: ainda não tem. Pensa em garlant, o sobrenome dele.
+- Ferramenta: Claude Code. Não precisa aparecer no site.
+
+## Gosto
+- Estilo: escuro e tecnológico (fundo quase preto, brilho e luz em degradê, detalhes em 3D).
+- Efeitos: os quatro, ou seja, 3D e partículas, mouse que reage, texto em movimento e rolagem que conta história.
+- Tom: direto e confiante.
+- Referências: a Apple da época em que as páginas de produto se montavam com a rolagem; a página de lançamento do GPT-6 Astra, da OpenAI (setembro de 2026), pela interação.
+- Cor de destaque: Cromado, sem cor (branco gelo #E9EEF2 com degradê prateado). Escolhida na proposta em 04/12, entre laranja sinal, verde ácido e cromado.
+
+## Site aprovado (04/12)
+- Frase de abertura: "Seu site pode trazer cliente, não só mostrar a empresa."
+- Linha de apoio: "Landing pages e sites sob medida, com animação e interação de alto nível. No ar em 7 a 15 dias."
+- Visual: o de `proposta.html` (Archivo larga nos títulos, fundo #0A0A0B, globo de partículas, granulação, brilho que segue o mouse).
+- Ordem das partes, com o efeito de cada uma:
+  1. Abertura: nome, frase e botão do WhatsApp. 3D e partículas que reagem ao mouse.
+  2. A virada: site não é cartão de visita, uma boa página leva o cliente até o WhatsApp. Texto que se revela com a rolagem.
+  3. Para quem: profissionais liberais, negócios locais, cursos e mentorias, construtoras e imobiliárias; cada um leva à sua página de exemplo. Faixa de texto que desliza e cartões que reagem ao mouse.
+  4. Trabalhos: a Z4U, no ar, e as quatro páginas de exemplo, marcadas como exemplo. Imagem que aparece ao passar o mouse.
+  5. O que entra: textos da página, domínio e hospedagem, integrações e manutenção mensal; também sites com mais páginas.
+  6. Como funciona: conversa no WhatsApp, proposta, layout para aprovar (ajustes à vontade até aprovar), no ar em 7 a 15 dias, manutenção. A parte fica parada e os passos trocam com a rolagem.
+  7. Perguntas frequentes: preço (sob consulta), prazo, o que o cliente manda, ajustes e domínio. Abre uma por vez.
+  8. Fechamento: "Me conta do seu negócio", com WhatsApp, formulário e Instagram. Botão que puxa o mouse.
+
+## Regras do conteúdo
+- Depoimento só de quem recebeu o trabalho. Número só se for real.
+- Página de exemplo aparece marcada como exemplo.
+
+## Ideias para o texto
+- A frase dele vira a mensagem: muita gente não sabe que o site pode trazer cliente, e não só mostrar a empresa.
+- "Mais gente chamando você no WhatsApp" no lugar de "conversão", que é termo de marketing.
+- O destaque é o que se vê: página sob medida, com animação e interação. Prazo e atendimento entram como garantia.
+
+## Ideias para a construção
+- 3D pesado só na abertura. No celular, efeitos mais leves; quem desligou a animação no aparelho vê o site parado.
+
+## Em aberto
+- Site da agência: só entra quando voltar ao ar, e com o ok da agência para mostrar.
+- Conhecidos com negócio para as páginas reais: ele vai pensar.
+- Domínio: ver se garlant está livre.
+- Número do WhatsApp do site: marcador no objeto CONFIG, no topo de `site\js\site.js`.
+- Instagram: um perfil novo, só de sites, a criar (04/12); até lá fica o marcador no CONFIG.
+- Domínio do portfólio: `SEU-DOMINIO.com.br` em três linhas do cabeçalho de `site\index.html`.
+- Contas a criar por ele, ambas grátis: Umami, para medir visitas e cliques, e Web3Forms, para o formulário chegar também no e-mail. Ele cola o id do Umami e a chave do Web3Forms no CONFIG; sem eles, nada é medido e o formulário só abre o WhatsApp.
+- Git: repositório na pasta, no ramo `dev`, na mesma conta do GitHub da Z4U (`Rafael-Garlant`), com o autor e o e-mail de privacidade dela (07/12). O repositório no GitHub ainda não existe: o `gh` desta máquina está na conta da SPBIM.
+- Textos escritos por nós que ele deixou para revisar depois: as respostas de "Quanto custa?" e "O que eu preciso mandar?", "Pelo WhatsApp, pelo formulário ou pelo Instagram." e "Seus dados servem só para eu responder você." Os demais foram aprovados em 04/12; a Z4U aparece sem dizer de quem é ("marca de roupa de rua").

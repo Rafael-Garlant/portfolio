@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Revezo · Página de exemplo</title>
+<meta name="description" content="Página de exemplo de um aplicativo fictício que divide as tarefas da casa entre quem mora junto, feita por Rafael Garlant.">
+<meta name="theme-color" content="#FBF8FF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%235B3FD6'/%3E%3Cpath d='M11 18a9 9 0 0 1 15.5-5.2M29 22a9 9 0 0 1-15.5 5.2' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M27.6 8.6v4.8h-4.8M12.4 31.4v-4.8h4.8' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='20' cy='20' r='3' fill='%23FFE48C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="pagina.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="faixa-exemplo">
+  <p><span>Página de exemplo · negócio fictício · feita por Rafael Garlant</span>
+    <a href="../../index.html#contato" data-umami-event="Exemplo aplicativo: quero uma assim (topo)">Quero uma assim</a></p>
+</div>
+
+<header class="topo">
+  <div class="miolo topo-linha">
+    <a class="marca" href="#inicio" aria-label="Revezo, início">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" class="marca-fundo"/>
+        <path class="marca-seta" d="M11 18a9 9 0 0 1 15.5-5.2M29 22a9 9 0 0 1-15.5 5.2M27.6 8.6v4.8h-4.8M12.4 31.4v-4.8h4.8"/>
+        <circle cx="20" cy="20" r="3" class="marca-ponto"/>
+      </svg>
+      <span>Revezo</span>
+    </a>
+    <button class="botao botao-topo" type="button" data-aviso>
+      <span class="botao-rotulo">Baixar o Revezo</span>
+      <span class="botao-aviso" aria-hidden="true">Exemplo: aqui abriria a loja de aplicativos</span>
+    </button>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+  <section class="abertura" id="inicio" aria-labelledby="abertura-titulo" data-anima>
+    <div class="bolhas" aria-hidden="true"><span class="bolha bolha-1"></span><span class="bolha bolha-2"></span><span class="bolha bolha-3"></span></div>
+    <div class="miolo abertura-grade">
+      <div class="abertura-texto">
+        <p class="sobretitulo">Aplicativo para quem mora junto</p>
+        <h1 id="abertura-titulo">A casa em dia, <span class="grifo">cada um na sua vez.</span></h1>
+        <p class="abertura-apoio">O Revezo divide as tarefas da casa entre quem mora junto, lembra cada um no dia certo e comemora quando a semana fecha. Sem lista colada na geladeira e sem ninguém cobrando ninguém.</p>
+        <div class="acoes">
+          <button class="botao" type="button" data-aviso>
+            <span class="botao-rotulo"><svg class="icone" aria-hidden="true"><use href="#i-baixar"/></svg>Baixar para iPhone</span>
+            <span class="botao-aviso" aria-hidden="true">Exemplo: aqui abriria a loja de aplicativos</span>
+          </button>
+          <button class="botao botao-agua" type="button" data-aviso>
+            <span class="botao-rotulo"><svg class="icone" aria-hidden="true"><use href="#i-baixar"/></svg>Baixar para Android</span>
+            <span class="botao-aviso" aria-hidden="true">Exemplo: aqui abriria a loja de aplicativos</span>
+          </button>
+        </div>
+        <ul class="tres">
+          <li><span class="ponto ponto-lilas" aria-hidden="true"></span>Divide</li>
+          <li><span class="ponto ponto-agua" aria-hidden="true"></span>Lembra</li>
+          <li><span class="ponto ponto-manteiga" aria-hidden="true"></span>Comemora</li>
+        </ul>
+      </div>
+
+      <figure class="vitrine" data-vitrine>
+        <div class="vitrine-palco" aria-hidden="true">
+          <div class="celular">
+            <div class="tela">
+              <span class="ilha"></span>
+              <div class="vista vista-hoje">
+                <p class="tela-dia">Domingo · Casa do 302</p>
+                <p class="tela-titulo">Hoje</p>
+                <ul class="mini-lista">
+                  <li class="mini-tarefa" data-mini="1"><span class="avatar av-voce">V</span><span class="mini-nome">Lavar a louça<small>Sua vez</small></span><span class="marcar"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span></li>
+                  <li class="mini-tarefa" data-mini="2"><span class="avatar av-lia">L</span><span class="mini-nome">Tirar o lixo<small>Lia</small></span><span class="marcar"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span></li>
+                  <li class="mini-tarefa" data-mini="3"><span class="avatar av-davi">D</span><span class="mini-nome">Varrer a sala<small>Davi</small></span><span class="marcar"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span></li>
+                  <li class="mini-tarefa" data-mini="4"><span class="avatar av-nina">N</span><span class="mini-nome">Trocar as toalhas<small>Nina</small></span><span class="marcar"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span></li>
+                </ul>
+                <div class="mini-resumo"><p><span>Semana da casa</span><span><b data-mini-feitas>20</b> de 24</span></p><span class="barra"><i data-mini-barra></i></span></div>
+              </div>
+              <div class="vista vista-semana">
+                <p class="tela-dia">Seg a dom · Casa do 302</p>
+                <p class="tela-titulo">Semana</p>
+                <div class="mini-anel">
+                  <svg viewBox="0 0 120 120"><circle class="anel-trilho" cx="60" cy="60" r="50"/><circle class="anel-cheio" cx="60" cy="60" r="50" pathLength="100"/></svg>
+                  <p><b data-mini-conta>20</b><span>de 24</span></p>
+                </div>
+                <ul class="mini-barras">
+                  <li><span class="avatar av-voce">V</span><span class="barra"><i style="--fim:1"></i></span></li>
+                  <li><span class="avatar av-lia">L</span><span class="barra"><i style="--fim:1"></i></span></li>
+                  <li><span class="avatar av-davi">D</span><span class="barra"><i style="--fim:1"></i></span></li>
+                  <li><span class="avatar av-nina">N</span><span class="barra"><i style="--fim:1"></i></span></li>
+                </ul>
+              </div>
+              <div class="vista vista-fechada">
+                <div class="estouro"><span></span><span></span><span></span></div>
+                <div class="confete">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <p class="fechada-titulo">Semana fechada!</p>
+                <p class="fechada-texto">24 de 24 tarefas.<br>Cada um fez a sua parte.</p>
+                <div class="fechada-casa"><span class="avatar av-voce">V</span><span class="avatar av-lia">L</span><span class="avatar av-davi">D</span><span class="avatar av-nina">N</span></div>
+              </div>
+              <div class="mini-abas"><span class="mini-aba">Hoje</span><span class="mini-aba">Semana</span><span class="mini-aba">Casa</span><i class="mini-marca"></i></div>
+            </div>
+          </div>
+
+          <div class="nota nota-1"><div class="nota-cartao"><span class="nota-icone nota-sino"><svg viewBox="0 0 24 24"><use href="#i-sino"/></svg></span><span><small>Revezo · agora</small>A louça é sua hoje</span></div></div>
+          <div class="nota nota-2"><div class="nota-cartao"><span class="avatar av-lia">L</span><span><small>Lia marcou como feita</small>Tirar o lixo</span></div></div>
+          <div class="nota nota-3"><div class="nota-cartao"><span class="nota-icone nota-estrela"><svg viewBox="0 0 24 24"><use href="#i-estrela"/></svg></span><span><small>Revezo · agora</small>Semana fechada!</span></div></div>
+        </div>
+        <figcaption class="so-leitor">Celular com o Revezo aberto. As tarefas de domingo vão sendo marcadas uma a uma, a semana chega a 24 de 24 e o aplicativo comemora. Em volta, avisos como "A louça é sua hoje" e "Semana fechada!".</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="prove" id="experimente" aria-labelledby="prove-titulo" data-anima>
+    <div class="miolo prove-grade">
+      <div class="prove-texto">
+        <p class="sobretitulo">Experimente</p>
+        <h2 id="prove-titulo">É domingo. Faltam seis tarefas para a semana fechar.</h2>
+        <p class="prove-apoio">Marque as suas no celular ao lado. Enquanto isso, o resto da casa vai fazendo a parte dele.</p>
+        <ul class="legenda">
+          <li><b>Hoje</b><span>o que é seu e o que é de quem mora com você.</span></li>
+          <li><b>Semana</b><span>quanto falta e quem já fez a sua parte.</span></li>
+          <li><b>Casa</b><span>de quem é cada tarefa agora e na semana que vem.</span></li>
+        </ul>
+      </div>
+
+      <div class="app-palco">
+        <div class="celular celular-vivo">
+          <div class="tela tela-viva">
+            <span class="ilha" aria-hidden="true"></span>
+            <div class="app-cabeca">
+              <div>
+                <p class="tela-dia">Domingo · Casa do 302</p>
+                <p class="app-titulo" data-app-titulo>Hoje</p>
+              </div>
+              <p class="app-conta"><b data-conta>18</b> de 24</p>
+            </div>
+            <div class="toast" data-toast aria-hidden="true"><span class="avatar" data-toast-av></span><span data-toast-texto></span></div>
+
+            <div class="painel" id="painel-hoje" role="tabpanel" aria-labelledby="aba-hoje" tabindex="-1">
+              <p class="grupo">Suas</p>
+              <ul class="lista">
+                <li><button class="tarefa" type="button" role="checkbox" aria-checked="false" data-sua="louca"><span class="marcar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span><span class="tarefa-nome">Lavar a louça<small>Depois do almoço</small></span></button></li>
+                <li><button class="tarefa" type="button" role="checkbox" aria-checked="false" data-sua="plantas"><span class="marcar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span><span class="tarefa-nome">Regar as plantas<small>As da varanda</small></span></button></li>
+                <li><button class="tarefa" type="button" role="checkbox" aria-checked="false" data-sua="reciclavel"><span class="marcar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span><span class="tarefa-nome">Separar o reciclável<small>Antes das 20h</small></span></button></li>
+              </ul>
+              <p class="grupo">Da casa</p>
+              <ul class="lista">
+                <li class="tarefa tarefa-outro" data-outro="lia"><span class="avatar av-lia" aria-hidden="true">L</span><span class="tarefa-nome">Tirar o lixo<small>Lia · <span data-estado>falta</span></small></span></li>
+                <li class="tarefa tarefa-outro" data-outro="davi"><span class="avatar av-davi" aria-hidden="true">D</span><span class="tarefa-nome">Varrer a sala<small>Davi · <span data-estado>falta</span></small></span></li>
+                <li class="tarefa tarefa-outro" data-outro="nina"><span class="avatar av-nina" aria-hidden="true">N</span><span class="tarefa-nome">Trocar as toalhas<small>Nina · <span data-estado>falta</span></small></span></li>
+              </ul>
+            </div>
+
+            <div class="painel" id="painel-semana" role="tabpanel" aria-labelledby="aba-semana" tabindex="-1" hidden>
+              <div class="anel">
+                <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="anel-trilho" cx="60" cy="60" r="50"/><circle class="anel-cheio" data-anel cx="60" cy="60" r="50" pathLength="100"/></svg>
+                <p><b data-conta>18</b><span>de 24 tarefas</span></p>
+              </div>
+              <ol class="dias" aria-label="Dias da semana">
+                <li class="dia-feito">Seg</li><li class="dia-feito">Ter</li><li class="dia-feito">Qua</li><li class="dia-feito">Qui</li><li class="dia-feito">Sex</li><li class="dia-feito">Sáb</li><li data-domingo>Dom</li>
+              </ol>
+              <ul class="pessoas">
+                <li data-pessoa="voce"><span class="avatar av-voce" aria-hidden="true">V</span><span class="pessoa-nome">Você</span><span class="barra"><i></i></span><span class="pessoa-conta" data-pessoa-conta>3 de 6</span></li>
+                <li data-pessoa="lia"><span class="avatar av-lia" aria-hidden="true">L</span><span class="pessoa-nome">Lia</span><span class="barra"><i></i></span><span class="pessoa-conta" data-pessoa-conta>5 de 6</span></li>
+                <li data-pessoa="davi"><span class="avatar av-davi" aria-hidden="true">D</span><span class="pessoa-nome">Davi</span><span class="barra"><i></i></span><span class="pessoa-conta" data-pessoa-conta>5 de 6</span></li>
+                <li data-pessoa="nina"><span class="avatar av-nina" aria-hidden="true">N</span><span class="pessoa-nome">Nina</span><span class="barra"><i></i></span><span class="pessoa-conta" data-pessoa-conta>5 de 6</span></li>
+              </ul>
+            </div>
+
+            <div class="painel" id="painel-casa" role="tabpanel" aria-labelledby="aba-casa" tabindex="-1" hidden>
+              <p class="grupo">Quem mora aqui</p>
+              <ul class="moradores">
+                <li><span class="avatar av-voce" aria-hidden="true">V</span><span class="morador-nome">Você</span><span class="vez"><span class="chip">Louça</span><svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 7l5 5-5 5"/></svg><span class="chip chip-proxima">Lixo</span></span></li>
+                <li><span class="avatar av-lia" aria-hidden="true">L</span><span class="morador-nome">Lia</span><span class="vez"><span class="chip">Lixo</span><svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 7l5 5-5 5"/></svg><span class="chip chip-proxima">Sala</span></span></li>
+                <li><span class="avatar av-davi" aria-hidden="true">D</span><span class="morador-nome">Davi</span><span class="vez"><span class="chip">Sala</span><svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 7l5 5-5 5"/></svg><span class="chip chip-proxima">Toalhas</span></span></li>
+                <li><span class="avatar av-nina" aria-hidden="true">N</span><span class="morador-nome">Nina</span><span class="vez"><span class="chip">Toalhas</span><svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 7l5 5-5 5"/></svg><span class="chip chip-proxima">Louça</span></span></li>
+              </ul>
+              <p class="casa-nota">Na segunda, a vez gira: cada um passa a tarefa para o próximo, sem ninguém precisar lembrar.</p>
+            </div>
+
+            <div class="festa" data-festa hidden>
+              <div class="festa-miolo">
+                <p class="fechada-titulo">Semana fechada!</p>
+                <p class="fechada-texto">24 de 24 tarefas. Na segunda, a vez de cada um gira sozinha.</p>
+                <button class="festa-botao" type="button" data-recomecar>Recomeçar o exemplo</button>
+              </div>
+            </div>
+            <div class="festa-confete" data-confete aria-hidden="true"></div>
+
+            <div class="abas" role="tablist" aria-label="Telas do Revezo">
+              <button class="aba" id="aba-hoje" type="button" role="tab" aria-selected="true" aria-controls="painel-hoje" data-aba="hoje"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hoje"/></svg>Hoje</button>
+              <button class="aba" id="aba-semana" type="button" role="tab" aria-selected="false" aria-controls="painel-semana" data-aba="semana" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-semana"/></svg>Semana</button>
+              <button class="aba" id="aba-casa" type="button" role="tab" aria-selected="false" aria-controls="painel-casa" data-aba="casa" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-casa"/></svg>Casa</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fecho" id="baixar" aria-labelledby="fecho-titulo">
+    <div class="miolo fecho-miolo">
+      <h2 id="fecho-titulo">Domingo à noite, a casa em dia e <span class="grifo">ninguém cobrando ninguém.</span></h2>
+      <div class="acoes acoes-fecho">
+        <button class="botao" type="button" data-aviso>
+          <span class="botao-rotulo"><svg class="icone" aria-hidden="true"><use href="#i-baixar"/></svg>Baixar para iPhone</span>
+          <span class="botao-aviso" aria-hidden="true">Exemplo: aqui abriria a loja de aplicativos</span>
+        </button>
+        <button class="botao botao-agua" type="button" data-aviso>
+          <span class="botao-rotulo"><svg class="icone" aria-hidden="true"><use href="#i-baixar"/></svg>Baixar para Android</span>
+          <span class="botao-aviso" aria-hidden="true">Exemplo: aqui abriria a loja de aplicativos</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="miolo rodape-grade">
+    <div>
+      <p class="rodape-marca">Revezo</p>
+      <p>Aplicativo fictício para iPhone e Android</p>
+    </div>
+    <div class="rodape-exemplo">
+      <p>Página de exemplo · negócio fictício · feita por Rafael Garlant</p>
+      <p><a href="../../index.html" data-umami-event="Exemplo aplicativo: voltou ao portfólio">Voltar ao portfólio</a>
+        <a href="../../index.html#contato" data-umami-event="Exemplo aplicativo: quero uma assim (rodapé)">Quero uma assim</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="fixo" inert>
+  <button class="botao" type="button" data-aviso>
+    <span class="botao-rotulo"><svg class="icone" aria-hidden="true"><use href="#i-baixar"/></svg>Baixar o Revezo</span>
+    <span class="botao-aviso" aria-hidden="true">Exemplo: aqui abriria a loja de aplicativos</span>
+  </button>
+</div>
+
+<p class="so-leitor" id="fala" role="status"></p>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-baixar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></symbol>
+  <symbol id="i-sino" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="i-estrela" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.4l-5.1 2.8L8 13.5l-4.3-4 5.8-.7z"/></symbol>
+  <symbol id="i-hoje" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></symbol>
+  <symbol id="i-semana" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 1 1-8.5 8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-casa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M9.5 20.5V15h5v5.5"/></symbol>
+</svg>
+</body>
+</html>

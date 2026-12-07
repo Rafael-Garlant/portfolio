@@ -1,0 +1,431 @@
+:root {
+  --ardosia: #1E2B37;
+  --ardosia-2: #3A4B5B;
+  --apoio: #44566A;
+  --ceu-alto: #A6D6F5;
+  --ceu: #CFEAFB;
+  --ceu-baixo: #EEF8FE;
+  --azul: #2F86C8;
+  --azul-texto: #1D6AA6;
+  --sol: #FFC524;
+  --sol-claro: #FFE48A;
+  --sol-forte: #F5A800;
+  --branco: #FFFFFF;
+  --fio: rgba(30, 43, 55, .12);
+  --titulo: "Sora", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --texto: "Public Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --saida: cubic-bezier(.22, 1, .36, 1);
+  --mola: cubic-bezier(.34, 1.45, .64, 1);
+  --entrada: cubic-bezier(.55, 0, .75, .2);
+  --faixa: 36px;
+  --topo: 84px;
+  /* Um dia inteiro na abertura: o sol, o céu quente, os reflexos e a energia andam juntos neste tempo. */
+  --dia: 30s;
+  --inicio: -10s; /* a página abre no meio da manhã */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html { background: var(--ceu-baixo); -webkit-text-size-adjust: 100%; color-scheme: light; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  min-height: 100vh; overflow-x: clip;
+  font-family: var(--texto); font-size: 18px; line-height: 1.6; color: var(--ardosia);
+  background: var(--branco);
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 600; text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--sol); color: var(--ardosia); }
+:focus-visible { outline: 3px solid var(--azul-texto); outline-offset: 4px; border-radius: 8px; }
+[id] { scroll-margin-top: calc(var(--faixa) + 16px); }
+main:focus { outline: none; }
+
+.miolo { width: min(1240px, 100% - 64px); margin-inline: auto; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pular {
+  position: fixed; left: 16px; top: 8px; z-index: 60; padding: 10px 16px; border-radius: 10px;
+  background: var(--ardosia); color: var(--branco); font-weight: 700; text-decoration: none;
+  transform: translateY(-160%);
+}
+.pular:focus { transform: none; }
+
+/* Grifo amarelo atrás da palavra, como marca-texto ao sol. */
+.grifo {
+  background: linear-gradient(100deg, transparent .2em, rgba(255, 197, 36, .75) .2em, rgba(255, 210, 80, .75) calc(100% - .2em), transparent calc(100% - .2em)) 0 88% / 100% .36em no-repeat;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
+/* ---------- Faixa de exemplo (do portfólio, não da empresa) ---------- */
+.faixa-exemplo {
+  position: sticky; top: 0; z-index: 50;
+  min-height: var(--faixa); display: flex; align-items: center; justify-content: center;
+  padding: 6px 16px; background: var(--ardosia); color: #CBD7E2;
+  font-size: 13.5px; line-height: 1.35; text-align: center;
+}
+.faixa-exemplo p { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 14px; }
+.faixa-exemplo a {
+  color: var(--sol); font-weight: 700; text-decoration: underline; text-underline-offset: .25em;
+  text-decoration-color: rgba(255, 197, 36, .5);
+}
+.faixa-exemplo a:hover { text-decoration-color: var(--sol); }
+.faixa-exemplo a:focus-visible { outline-color: var(--sol); }
+
+/* ---------- Topo: flutua sobre o céu da abertura ---------- */
+.topo { position: absolute; top: var(--faixa); left: 0; right: 0; z-index: 10; }
+.topo-linha { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: var(--topo); }
+.marca { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+.marca svg { width: 34px; height: 34px; flex: none; }
+.marca-sol { fill: var(--sol); }
+.marca-telhado { fill: var(--ardosia); }
+.marca-linhas { fill: none; stroke: #6F87A0; stroke-width: 1.2; }
+.marca span { font-family: var(--titulo); font-size: 22px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+.marca small { display: block; font-family: var(--texto); font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--apoio); }
+
+/* ---------- Botões: o aviso de exemplo aparece no próprio botão ---------- */
+.botao {
+  --mx: 50%; --my: 50%;
+  display: inline-grid; grid-template-columns: minmax(0, 1fr); align-items: center; position: relative; isolation: isolate; overflow: hidden;
+  min-height: 58px; padding: 10px 30px; border-radius: 999px;
+  background: var(--sol); color: var(--ardosia); font-weight: 700; font-size: 17px; line-height: 1.25;
+  box-shadow: 0 14px 34px -14px rgba(245, 168, 0, .8), inset 0 -3px 0 rgba(30, 43, 55, .12);
+  transition: transform .45s var(--mola), box-shadow .45s var(--saida), background-color .3s, width .4s var(--saida);
+}
+/* Luz que acompanha o mouse por dentro do botão. */
+.botao::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: radial-gradient(150px circle at var(--mx) var(--my), rgba(255, 250, 225, .9), transparent 70%);
+  opacity: 0; transition: opacity .3s;
+}
+.botao:hover { transform: translate3d(0, -2px, 0); box-shadow: 0 20px 44px -14px rgba(245, 168, 0, .95), inset 0 -3px 0 rgba(30, 43, 55, .12); }
+.botao:hover::before { opacity: 1; }
+.botao:active { transform: scale(.98); transition-duration: .1s; }
+.botao > span { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 10px; transition: opacity .3s var(--saida), transform .45s var(--saida); }
+/* width 0 + min-width 100%: parado, o botão tem a largura do rótulo. Ao avisar, pagina.js o alarga até o aviso caber em uma linha, se a fileira tiver espaço. */
+/* Em uma linha, o aviso escondido não muda a altura do botão parado; sem espaço para alargar, pagina.js deixa quebrar. */
+.botao-aviso { width: 0; min-width: 100%; white-space: nowrap; font-size: 14.5px; font-weight: 600; text-align: center; opacity: 0; transform: translate3d(0, 70%, 0); }
+.botao.avisando .botao-rotulo { opacity: 0; transform: translate3d(0, -70%, 0); }
+.botao.avisando .botao-aviso { opacity: 1; transform: none; transition-delay: .06s; }
+.botao.avisando { background: var(--branco); box-shadow: 0 0 0 2px var(--sol), 0 14px 34px -16px rgba(30, 43, 55, .4); }
+.botao-topo { min-height: 48px; padding: 8px 22px; font-size: 15.5px; }
+.botao-topo .botao-aviso { font-size: 13px; }
+.botao-grande { min-height: 66px; padding: 12px 42px; font-size: 18.5px; }
+.botao-grande .botao-aviso { font-size: 15.5px; }
+
+.sobretitulo {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--azul-texto);
+}
+.sobretitulo svg { width: 20px; height: 20px; color: var(--sol-forte); }
+
+/* ---------- Abertura: um dia passando sobre a casa ---------- */
+.abertura {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: max(640px, calc(100svh - var(--faixa)));
+  padding-top: var(--topo);
+  display: flex; align-items: stretch;
+  background: linear-gradient(180deg, var(--ceu-alto) 0%, var(--ceu) 48%, var(--ceu-baixo) 100%);
+}
+/* Céu de manhã cedo e de fim de tarde: só a opacidade muda. */
+.ceu-quente {
+  position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background: linear-gradient(180deg, rgba(190, 200, 240, 0) 0%, rgba(255, 214, 170, .55) 62%, rgba(255, 226, 180, .8) 100%);
+  opacity: .25;
+  animation: ceu-quente var(--dia) linear var(--inicio) infinite;
+}
+@keyframes ceu-quente { 0% { opacity: .95; } 18% { opacity: 0; } 82% { opacity: 0; } 100% { opacity: .95; } }
+
+.nuvens { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+/* As nuvens somem ao passar atrás do texto. */
+@media (min-width: 821px) { .nuvens { -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 34%, #000 52%); mask-image: linear-gradient(90deg, transparent 0, transparent 34%, #000 52%); } }
+.nuvem {
+  position: absolute; left: 0; top: var(--y); width: var(--l); height: auto; aspect-ratio: 160 / 70;
+  opacity: .92; will-change: transform;
+  transform: translate3d(var(--x), 0, 0);
+  animation: nuvem var(--d) linear var(--a) infinite;
+}
+@keyframes nuvem { from { transform: translate3d(-260px, 0, 0); } to { transform: translate3d(100vw, 0, 0); } }
+
+.abertura-grade {
+  position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: end;
+}
+.abertura-texto { position: relative; z-index: 2; align-self: center; padding: 24px 0 120px; }
+.abertura h1 {
+  margin-top: 18px; font-size: clamp(48px, 5.4vw, 80px); line-height: 1.02; letter-spacing: -.035em; font-weight: 700;
+}
+.abertura-apoio { margin-top: 24px; max-width: 30em; font-size: clamp(17px, 1.3vw, 19px); color: var(--apoio); }
+.abertura-acoes { margin-top: 34px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+.ficha { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 14px 30px; }
+.ficha div { padding-left: 14px; border-left: 2px solid rgba(30, 43, 55, .14); }
+.ficha dt { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--apoio); }
+.ficha dd { font-size: 16px; font-weight: 600; }
+
+.cena { position: relative; container-type: inline-size; margin-right: -40px; }
+.casa { position: relative; z-index: 1; width: 100%; height: auto; overflow: visible; }
+
+/* O sol gira num braço preso abaixo da casa: atravessa o céu sem sair do arco. */
+.sol-orbita { position: absolute; left: 50%; top: 91%; width: 0; height: 0; z-index: 0; }
+.sol-braco { position: absolute; left: 0; top: 0; transform: rotate(-26deg); will-change: transform; animation: arco var(--dia) cubic-bezier(.42, 0, .58, 1) var(--inicio) infinite; }
+.sol { position: absolute; left: -70px; top: calc(-70cqw - 70px); width: 140px; height: 140px; animation: sol-some var(--dia) linear var(--inicio) infinite; }
+@keyframes arco { from { transform: rotate(-52deg); } to { transform: rotate(52deg); } }
+@keyframes sol-some { 0% { opacity: 0; } 7% { opacity: 1; } 93% { opacity: 1; } 100% { opacity: 0; } }
+.sol-halo, .sol-disco { position: absolute; border-radius: 50%; }
+.sol-halo { inset: -70%; background: radial-gradient(circle, rgba(255, 228, 138, .7) 0%, rgba(255, 228, 138, .25) 32%, rgba(255, 228, 138, 0) 66%); }
+.sol-raios { position: absolute; inset: -12%; width: 124%; height: 124%; max-width: none; animation: gira 60s linear infinite; }
+.sol-disco { inset: 22%; background: radial-gradient(circle at 38% 36%, #FFF4C0 0%, #FFD447 45%, #FFB300 100%); box-shadow: 0 0 40px 8px rgba(255, 205, 60, .45); }
+@keyframes gira { to { transform: rotate(360deg); } }
+
+.nuvem-perto { --y: 14%; --l: 170px; --x: 300%; position: absolute; z-index: 0; opacity: .95; animation: nuvem-perto 46s linear -14s infinite; }
+@keyframes nuvem-perto { from { transform: translate3d(-240px, 0, 0); } to { transform: translate3d(calc(100cqw + 60px), 0, 0); } }
+
+/* Reflexo: cada coluna de painéis acende no meio do dia, da esquerda para a direita. */
+.reflexos polygon { opacity: 0; animation: reflexo var(--dia) linear infinite; animation-delay: calc(var(--inicio) + (var(--c) - 2) * 1.2s); }
+@keyframes reflexo { 0%, 36% { opacity: 0; } 50% { opacity: .75; } 64%, 100% { opacity: 0; } }
+.varredura { transform: translate3d(-120px, 0, 0); animation: varredura var(--dia) linear var(--inicio) infinite; }
+@keyframes varredura { 0%, 38% { transform: translate3d(-120px, 0, 0); } 62%, 100% { transform: translate3d(520px, 0, 0); } }
+/* Energia: pontinhos que correm pelo fio enquanto há sol. */
+.pontinhos { stroke-dasharray: .1 15; animation: corre 1s linear infinite; }
+@keyframes corre { to { stroke-dashoffset: -15.1; } }
+.fluxo { animation: fluxo var(--dia) linear var(--inicio) infinite; }
+@keyframes fluxo { 0%, 6% { opacity: 0; } 14%, 86% { opacity: 1; } 94%, 100% { opacity: 0; } }
+.led { animation: led 1.6s ease-in-out infinite alternate; }
+@keyframes led { from { opacity: .35; } to { opacity: 1; } }
+.janela-luz { opacity: .2; animation: janela var(--dia) linear var(--inicio) infinite; }
+@keyframes janela { 0%, 100% { opacity: .7; } 20%, 80% { opacity: .1; } }
+
+/* ---------- Do telhado à tomada ---------- */
+.tomada { padding: 96px 0 120px; background: linear-gradient(180deg, var(--ceu-baixo), var(--branco) 30%); }
+.cabeca { max-width: 46rem; }
+.cabeca h2 { margin-top: 16px; font-size: clamp(32px, 3.4vw, 50px); line-height: 1.1; letter-spacing: -.03em; }
+.tomada-grade { margin-top: 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); gap: 28px; align-items: start; }
+
+.palco-moldura { border-radius: 28px; background: var(--branco); box-shadow: 0 1px 0 var(--fio), 0 30px 70px -40px rgba(30, 60, 90, .45); border: 1px solid var(--fio); overflow: hidden; }
+.palco { position: relative; isolation: isolate; aspect-ratio: 800 / 500; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.palco.arrastando { cursor: grabbing; }
+.p-ceu { position: absolute; inset: 0; }
+.p-ceu-dia { background: linear-gradient(180deg, #96CDF2 0%, #C6E6FA 55%, #EAF6FD 90%); }
+.p-ceu-quente { background: linear-gradient(180deg, rgba(160, 180, 225, .5) 0%, rgba(250, 200, 160, .9) 60%, #FFE2B4 92%); opacity: 0; }
+.p-ceu-noite { background: linear-gradient(180deg, #0D1A2E 0%, #1A2C48 60%, #2B3F62 92%); opacity: 0; }
+.p-estrelas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.p-estrelas .brilha { animation: pisca 2.6s ease-in-out infinite alternate; }
+@keyframes pisca { from { opacity: .2; } to { opacity: 1; } }
+.p-lua {
+  position: absolute; left: 70%; top: 9%; width: 6.5%; aspect-ratio: 1; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle at 62% 40%, #FFFBEA 0 44%, #F1E9CF 70%, #E2D7B5 100%);
+  box-shadow: 0 0 40px 10px rgba(255, 246, 210, .25);
+}
+.p-nuvem { opacity: .9; animation-name: p-nuvem; }
+@keyframes p-nuvem { from { transform: translate3d(-30cqw, 0, 0); } to { transform: translate3d(105cqw, 0, 0); } }
+.palco { container-type: inline-size; }
+.p-nuvem { width: var(--l); }
+
+.p-sol { position: absolute; left: 0; top: 0; width: 9%; aspect-ratio: 1; will-change: transform; touch-action: none; cursor: grab; z-index: 1; }
+.p-sol .sol-halo { inset: -80%; }
+.p-sol .sol-disco { inset: 6%; }
+.p-sol .sol-raios { inset: -45%; width: 190%; height: 190%; }
+.p-dica {
+  position: absolute; left: calc(100% + 12px); top: 50%; transform: translateY(-50%);
+  padding: 6px 12px; border-radius: 999px; white-space: nowrap;
+  background: var(--ardosia); color: var(--branco); font-size: 13.5px; font-weight: 700;
+  box-shadow: 0 10px 24px -10px rgba(30, 43, 55, .6);
+  transition: opacity .4s var(--saida);
+  animation: dica 1.8s ease-in-out infinite alternate;
+}
+.p-dica::before { content: ""; position: absolute; left: -4px; top: 50%; width: 10px; height: 10px; background: inherit; transform: translateY(-50%) rotate(45deg); border-radius: 2px; }
+@keyframes dica { from { transform: translate(0, -50%); } to { transform: translate(5px, -50%); } }
+.palco.mexeu .p-dica { opacity: 0; }
+/* Da noite para a manhã seguinte, o céu troca devagar. */
+.palco.virando .p-ceu, .palco.virando .p-estrelas, .palco.virando .p-lua, .palco.virando .p-sol, .palco.virando [data-tinta] { transition: opacity 1.2s ease; }
+
+.p-casa { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+[data-luzes], [data-ap-geladeira], [data-ap-chuveiro], .p-pontinhos path { transition: opacity .5s var(--saida); }
+.p-pontinhos path { stroke-dasharray: .1 14; animation: corre-p 1s linear infinite; }
+@keyframes corre-p { to { stroke-dashoffset: -14.1; } }
+.p-pontinhos .p-rua.sai { animation-direction: reverse; }
+.p-frio { animation: frio 2.4s ease-in-out infinite alternate; }
+@keyframes frio { from { opacity: .45; } to { opacity: 1; } }
+.p-led { animation: led 1.4s ease-in-out infinite alternate; }
+.agua { stroke-dasharray: 7 13; animation: agua .55s linear infinite; animation-delay: var(--a, 0s); }
+@keyframes agua { to { stroke-dashoffset: -20; } }
+[data-varredura] .varredura { animation: varredura-p 5s ease-in-out infinite; }
+@keyframes varredura-p { 0% { transform: translate3d(-100px, 0, 0); } 60%, 100% { transform: translate3d(620px, 0, 0); } }
+
+.p-rotulos { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.rotulo {
+  position: absolute; left: var(--x); top: var(--y); max-width: 22%;
+  padding: 6px 10px 7px; border-radius: 10px; background: rgba(255, 255, 255, .94);
+  font-size: 12.5px; line-height: 1.3; color: var(--apoio);
+  box-shadow: 0 8px 20px -12px rgba(30, 43, 55, .5);
+}
+.rotulo b { display: block; font-size: 13px; color: var(--ardosia); }
+.rotulo-dir { left: auto; right: var(--x); }
+.rotulo-curto { transform: translateX(-50%); max-width: none; white-space: nowrap; padding: 4px 9px; }
+.rotulo-curto b { font-size: 12px; }
+
+.linha-do-dia { position: relative; padding: 22px 28px 16px; border-top: 1px solid var(--fio); }
+.linha-do-dia input {
+  -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 40px; background: transparent; cursor: pointer;
+}
+.linha-do-dia input::-webkit-slider-runnable-track {
+  height: 10px; border-radius: 999px;
+  background: linear-gradient(90deg, #FFD9A8 0%, #9FD3F4 22%, #8CCBF2 50%, #FFCFA0 80%, #22355A 90%, #13213A 100%);
+}
+.linha-do-dia input::-moz-range-track {
+  height: 10px; border-radius: 999px;
+  background: linear-gradient(90deg, #FFD9A8 0%, #9FD3F4 22%, #8CCBF2 50%, #FFCFA0 80%, #22355A 90%, #13213A 100%);
+}
+.linha-do-dia input::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 30px; height: 30px; margin-top: -10px; border-radius: 50%;
+  background: var(--sol); border: 4px solid var(--branco); box-shadow: 0 0 0 1.5px var(--ardosia), 0 6px 14px -4px rgba(30, 43, 55, .5);
+}
+.linha-do-dia input::-moz-range-thumb {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--sol); border: 4px solid var(--branco); box-shadow: 0 0 0 1.5px var(--ardosia);
+}
+.linha-do-dia input:focus-visible { outline-offset: 2px; }
+.marcas-do-dia { position: relative; height: 22px; margin: 2px 15px 0; font-size: 13.5px; font-weight: 600; color: var(--apoio); }
+.marcas-do-dia li { position: absolute; left: var(--p); transform: translateX(-50%); white-space: nowrap; transition: color .3s; }
+.marcas-do-dia li.atual { color: var(--ardosia); font-weight: 700; }
+
+.painel {
+  padding: 28px 28px 26px; border-radius: 28px; background: var(--branco);
+  border: 1px solid var(--fio); box-shadow: 0 30px 70px -44px rgba(30, 60, 90, .45);
+}
+.painel-rotulo { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--apoio); }
+.painel-momento { margin-top: 4px; font-family: var(--titulo); font-size: 34px; font-weight: 700; letter-spacing: -.03em; line-height: 1.15; }
+.painel-texto { margin-top: 12px; font-size: 16.5px; line-height: 1.55; color: var(--apoio); min-height: 7.75em; }
+
+.origem { margin-top: 20px; padding: 16px 18px; border-radius: 18px; background: #FFF6D6; transition: background-color .5s; }
+.origem[data-origem="misto"] { background: linear-gradient(100deg, #FFF6D6 0%, #FFF6D6 45%, #E6EDF3 75%); }
+.origem[data-origem="rua"] { background: #E6EDF3; }
+.origem-valor { margin-top: 6px; display: flex; align-items: center; gap: 12px; font-family: var(--titulo); font-size: 21px; font-weight: 700; letter-spacing: -.02em; }
+.origem-icone { display: inline-flex; gap: 4px; }
+.origem-icone svg { width: 34px; height: 34px; padding: 6px; border-radius: 50%; transition: opacity .4s, transform .5s var(--mola); }
+.so-sol { background: var(--sol); color: var(--ardosia); }
+.so-rua { background: var(--ardosia); color: var(--branco); }
+.origem[data-origem="telhado"] .so-rua, .origem[data-origem="rua"] .so-sol { display: none; }
+
+.aparelhos { margin-top: 18px; display: grid; gap: 4px; }
+.aparelhos li { display: flex; align-items: center; gap: 12px; padding: 8px 0; font-weight: 600; border-bottom: 1px solid var(--fio); }
+.aparelhos li:last-child { border-bottom: 0; }
+.ap-icone { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: #EEF2F6; color: #7D8E9F; transition: background-color .4s, color .4s, transform .5s var(--mola); }
+.ap-icone svg { width: 20px; height: 20px; }
+.ap-estado { margin-left: auto; font-size: 14.5px; font-weight: 600; color: var(--apoio); }
+.aparelhos li.ligado .ap-icone { background: var(--sol); color: var(--ardosia); transform: scale(1.06); }
+.aparelhos li.ligado .ap-estado { color: var(--ardosia); font-weight: 700; }
+.glossario { display: none; }
+
+/* ---------- Fechamento ---------- */
+.fechamento {
+  position: relative; isolation: isolate; overflow: hidden; padding: 80px 0 250px; text-align: center;
+  background: linear-gradient(180deg, var(--branco) 0%, var(--ceu) 60%, #FFF1CC 100%);
+}
+.fechamento-sol { position: absolute; left: 50%; bottom: -240px; width: 420px; height: 420px; margin-left: -210px; z-index: -1; }
+.fechamento-sol .sol-disco { inset: 18%; }
+.fechamento-sol .sol-raios { inset: -8%; width: 116%; height: 116%; animation-duration: 90s; }
+.fechamento-miolo { display: flex; flex-direction: column; align-items: center; }
+.fechamento h2 { font-size: clamp(36px, 4.4vw, 64px); line-height: 1.05; letter-spacing: -.035em; font-weight: 700; }
+.fechamento p { margin-top: 20px; max-width: 32em; font-size: clamp(17px, 1.4vw, 20px); color: var(--apoio); }
+.fechamento .botao { margin-top: 36px; }
+
+/* ---------- Rodapé ---------- */
+.rodape { padding: 48px 0 56px; background: var(--ardosia); color: #CBD7E2; font-size: 15.5px; }
+.rodape-grade { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px 48px; }
+.rodape-marca { font-family: var(--titulo); font-size: 22px; font-weight: 700; color: var(--branco); margin-bottom: 8px; }
+.rodape-exemplo { text-align: right; }
+.rodape-exemplo p + p { margin-top: 6px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 20px; }
+.rodape a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sol); font-weight: 700; text-underline-offset: .3em; text-decoration-color: rgba(255, 197, 36, .5); }
+.rodape a:hover { text-decoration-color: var(--sol); }
+.rodape a:focus-visible { outline-color: var(--sol); }
+
+/* ---------- Ação sempre à mão no celular ---------- */
+.fixo { display: none; }
+
+/* ---------- Pausa: fora da tela ou com a aba escondida ---------- */
+.parado *, .parado *::before, .parado *::after,
+.aba-escondida *, .aba-escondida *::before, .aba-escondida *::after { animation-play-state: paused !important; }
+
+@media (max-width: 1080px) {
+  .abertura-grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  .tomada-grade { grid-template-columns: 1fr; }
+  .painel { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+  .painel > .painel-rotulo, .painel-momento, .painel-texto { grid-column: 1; }
+  .origem, .aparelhos { grid-column: 2; }
+  .origem { grid-row: 1 / span 3; align-self: start; margin-top: 0; }
+  .aparelhos { grid-row: 4; }
+}
+
+@media (max-width: 820px) {
+  :root { --faixa: 46px; --topo: 72px; }
+  body { font-size: 17px; padding-bottom: 96px; }
+  .miolo { width: calc(100% - 40px); }
+  .faixa-exemplo { padding: 6px 20px; font-size: 12.5px; text-align: left; }
+  .faixa-exemplo p { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .faixa-exemplo a { display: inline-flex; align-items: center; min-height: 32px; }
+  .botao-topo { display: none; }
+  .marca span { font-size: 20px; }
+  .abertura { min-height: 0; }
+  .abertura-grade { grid-template-columns: 1fr; gap: 0; }
+  .abertura-texto { padding: 0 0 48px; }
+  .abertura h1 { font-size: clamp(42px, 12vw, 60px); margin-top: 14px; }
+  .abertura-acoes { margin-top: 28px; }
+  .abertura-acoes .botao { width: 100%; }
+  .ficha { margin-top: 26px; gap: 12px 22px; }
+  /* No celular a casa vem primeiro: o dia passando é a primeira coisa que se vê. */
+  .cena { order: -1; margin: 0 -20px; padding-top: 24cqw; }
+  .sol { left: -46px; top: calc(-80cqw - 46px); width: 92px; height: 92px; }
+  .nuvem-perto { --l: 120px; }
+  /* A grande passaria atrás da parede branca da casa e pareceria parte dela, cortada reta. */
+  .nuvens .nuvem:nth-child(-n+2) { display: none; }
+
+  .tomada { padding: 80px 0 90px; }
+  .tomada-grade { margin-top: 32px; gap: 20px; }
+  .palco-moldura { margin-inline: -20px; border-radius: 0; border-width: 1px 0; }
+  .p-rotulos { display: none; }
+  .p-sol { width: 13%; }
+  .linha-do-dia { padding: 18px 20px 12px; }
+  .marcas-do-dia { font-size: 12.5px; }
+  .painel { display: block; padding: 22px 20px; }
+  .origem { margin-top: 18px; }
+  .painel-texto { min-height: 0; }
+  .glossario { display: grid; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--fio); font-size: 15px; color: var(--apoio); }
+  .glossario dt { display: inline; font-weight: 700; color: var(--ardosia); }
+  .glossario dt::after { content: ": "; }
+  .glossario dd { display: inline; }
+
+  .fechamento { padding: 72px 0 210px; }
+  .fechamento-sol { width: 340px; height: 340px; margin-left: -170px; bottom: -180px; }
+  .fechamento .botao { width: 100%; }
+  .rodape-exemplo { text-align: left; }
+  .rodape-exemplo p + p { justify-content: flex-start; }
+
+  .fixo {
+    display: block; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 40;
+    padding: 8px; border-radius: 999px; background: rgba(255, 255, 255, .88); border: 1px solid var(--fio);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    box-shadow: 0 18px 40px -12px rgba(30, 43, 55, .45);
+    transform: translate3d(0, 140%, 0); transition: transform .3s var(--entrada);
+  }
+  .fixo.visivel { transform: none; transition: transform .55s var(--saida); }
+  .fixo .botao { width: 100%; min-height: 54px; }
+}
+
+@media (max-width: 380px) {
+  .miolo { width: calc(100% - 32px); }
+  .cena, .palco-moldura { margin-inline: -16px; }
+  .marca small { font-size: 12px; }
+}
+
+/* ---------- Movimento reduzido: um quadro parado de meio da manhã ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .ceu-quente { opacity: .25; }
+  .reflexos polygon:nth-child(-n+3) { opacity: .4; }
+  .reflexos polygon:nth-child(n+6):nth-child(-n+8) { opacity: .3; }
+  .janela-luz { opacity: .25; }
+  .p-dica { display: none; }
+}

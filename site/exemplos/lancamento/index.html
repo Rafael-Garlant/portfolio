@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Edifício Arrebol · Marcotela Construtora · Página de exemplo</title>
+<meta name="description" content="Página de exemplo do lançamento de um prédio fictício, feita por Rafael Garlant. Apartamentos de 2 e 3 quartos com varanda, dezesseis andares e piscina no último andar.">
+<meta name="theme-color" content="#151A33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23151A33'/%3E%3Cpath d='M7 21a9 9 0 0 1 18 0z' fill='%23F3A66F'/%3E%3Cpath d='M5 23h22' stroke='%23F6EEE4' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Jost:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="pagina.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="faixa-exemplo">
+  <p><span>Página de exemplo · negócio fictício · feita por Rafael Garlant</span>
+    <a href="../../index.html#contato" data-umami-event="Exemplo lançamento: quero uma assim (topo)">Quero uma assim</a></p>
+</div>
+
+<header class="topo">
+  <div class="miolo topo-linha">
+    <a class="marca" href="#inicio" aria-label="Edifício Arrebol, início">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 21a10 10 0 0 1 20 0z" class="marca-sol"/><path d="M3 23.5h26" class="marca-linha"/></svg>
+      <span>Arrebol <small>por Marcotela</small></span>
+    </a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#apartamentos">Apartamentos</a></li>
+        <li><a href="#vista">A vista</a></li>
+        <li><a href="#o-predio">O prédio</a></li>
+        <li><a href="#onde-fica">Onde fica</a></li>
+        <li><a href="#perguntas">Perguntas</a></li>
+      </ul>
+    </nav>
+    <button class="botao botao-topo" type="button" data-aviso>
+      <span class="botao-rotulo">Agendar visita</span>
+      <span class="botao-aviso" aria-hidden="true">Exemplo: aqui abriria a agenda</span>
+    </button>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+
+  <section class="abertura" id="inicio" aria-labelledby="abertura-titulo">
+    <div class="estrelas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="miolo abertura-grade">
+      <div class="abertura-texto">
+        <p class="sobretitulo">Lançamento · Edifício Arrebol</p>
+        <h1 id="abertura-titulo"><span class="linha">Todo fim de tarde,</span> <span class="linha"><em>da sua varanda.</em></span></h1>
+        <p class="abertura-apoio">Apartamentos de 2 e 3 quartos com varanda de ponta a ponta, num prédio de 16 andares a duas quadras de um parque. No último andar, a piscina olha para o horizonte.</p>
+        <div class="abertura-acoes">
+          <button class="botao" type="button" data-aviso>
+            <span class="botao-rotulo">Agendar visita ao decorado</span>
+            <span class="botao-aviso" aria-hidden="true">Exemplo: aqui abriria a agenda de visitas</span>
+          </button>
+          <a class="link-seco" href="#apartamentos">Ver as plantas<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-desce"/></svg></a>
+        </div>
+        <dl class="ficha">
+          <div><dt>Andares</dt><dd>16</dd></div>
+          <div><dt>Quartos</dt><dd>2 ou 3</dd></div>
+          <div><dt>Tamanho</dt><dd>64 ou 86 m²</dd></div>
+          <div><dt>Garagem</dt><dd>1 ou 2 vagas</dd></div>
+        </dl>
+      </div>
+
+      <figure class="torre">
+        <svg viewBox="0 0 520 760" role="img" aria-labelledby="torre-desc">
+          <desc id="torre-desc">Ilustração do Edifício Arrebol no fim da tarde: uma torre alta de vidro e concreto claro, com varandas de vidro em todos os andares, as janelas acendendo uma a uma, a piscina iluminada no alto e árvores na calçada.</desc>
+          <defs>
+            <linearGradient id="t-vidro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C2246"/><stop offset=".55" stop-color="#2E2D58"/><stop offset="1" stop-color="#5A3F66"/></linearGradient>
+            <linearGradient id="t-vidro-lado" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141935"/><stop offset="1" stop-color="#2E2447"/></linearGradient>
+            <linearGradient id="t-luz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7C2"/><stop offset="1" stop-color="#F6B279"/></linearGradient>
+            <pattern id="t-frente" x="96" y="132" width="44" height="34" patternUnits="userSpaceOnUse">
+              <rect x="0" y="0" width="2" height="34" fill="#D9C3B6" opacity=".85"/>
+              <rect x="22" y="0" width="1" height="20" fill="#0F1330" opacity=".55"/>
+              <rect x="0" y="20" width="44" height="10" fill="#C9D4EA" opacity=".13"/>
+              <rect x="0" y="19.5" width="44" height="1.2" fill="#F4DCC8" opacity=".75"/>
+              <rect x="0" y="30" width="44" height="4" fill="#EBCDB8"/>
+            </pattern>
+            <pattern id="t-lado" x="316" y="0" width="52" height="34" patternUnits="userSpaceOnUse">
+              <rect x="0" y="30" width="52" height="3" fill="#9C7F86" opacity=".55"/>
+              <rect x="0" y="20" width="52" height="10" fill="#C9D4EA" opacity=".07"/>
+            </pattern>
+            <linearGradient id="t-reflexo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".14"/><stop offset=".4" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".75" stop-color="#F3A66F" stop-opacity="0"/><stop offset="1" stop-color="#F3A66F" stop-opacity=".22"/></linearGradient>
+            <radialGradient id="t-piscina" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8FE3E3" stop-opacity=".75"/><stop offset="1" stop-color="#8FE3E3" stop-opacity="0"/></radialGradient>
+          </defs>
+
+          <!-- Lado, em leve perspectiva -->
+          <clipPath id="t-recorte-lado"><polygon points="316,84 368,72 368,724 316,736"/></clipPath>
+          <polygon points="316,84 368,72 368,724 316,736" fill="url(#t-vidro-lado)"/>
+          <g clip-path="url(#t-recorte-lado)"><g transform="translate(316 0) skewY(-13) translate(-316 0)">
+            <rect x="316" y="132" width="52" height="560" fill="url(#t-lado)"/>
+          </g></g>
+          <rect x="314" y="84" width="4" height="652" fill="#EBCDB8" opacity=".9"/>
+
+          <!-- Frente: vidro, luzes, varandas -->
+          <rect x="96" y="132" width="220" height="544" fill="url(#t-vidro)"/>
+          <g class="torre-luzes" data-luzes></g>
+          <rect x="96" y="132" width="220" height="544" fill="url(#t-frente)"/>
+          <rect x="96" y="132" width="220" height="544" fill="url(#t-reflexo)"/>
+          <rect x="92" y="84" width="6" height="652" fill="#EBCDB8"/>
+
+          <!-- Último andar: vidro, pérgola e a borda da piscina -->
+          <rect x="96" y="96" width="220" height="36" fill="#262B52"/>
+          <rect x="104" y="102" width="100" height="26" fill="url(#t-luz)" opacity=".55" class="coroa-luz"/>
+          <g stroke="#EBCDB8" stroke-width="2"><path d="M92 96H320"/><path d="M104 82V96M124 82V96M144 82V96M164 82V96M184 82V96M204 82V96"/><path d="M98 82H212"/></g>
+          <ellipse cx="262" cy="126" rx="78" ry="18" fill="url(#t-piscina)" class="piscina-brilho"/>
+          <rect x="214" y="120" width="98" height="6" fill="#9BE7E5"/>
+          <rect x="90" y="128" width="232" height="4" fill="#EBCDB8"/>
+
+          <!-- Térreo: vidro alto e a marquise -->
+          <rect x="96" y="676" width="220" height="60" fill="#3A2F45"/>
+          <rect x="106" y="686" width="200" height="50" fill="url(#t-luz)" opacity=".85"/>
+          <g fill="#3A2F45"><rect x="146" y="686" width="3" height="50"/><rect x="196" y="686" width="3" height="50"/><rect x="246" y="686" width="3" height="50"/></g>
+          <rect x="70" y="672" width="272" height="7" fill="#EBCDB8"/>
+
+          <!-- Calçada e árvores -->
+          <rect x="0" y="736" width="520" height="24" fill="#1E1A36"/>
+          <rect x="316" y="716" width="56" height="22" fill="#1E1A36"/>
+          <g class="arvores">
+            <rect x="58" y="690" width="5" height="48" fill="#1B1730"/>
+            <circle cx="44" cy="676" r="34" fill="#2C2547"/><circle cx="80" cy="696" r="32" fill="#352C52"/><circle cx="60" cy="650" r="26" fill="#3B315A"/>
+            <rect x="436" y="690" width="5" height="48" fill="#1B1730"/>
+            <circle cx="404" cy="694" r="34" fill="#2C2547"/><circle cx="440" cy="664" r="44" fill="#352C52"/><circle cx="480" cy="700" r="34" fill="#2C2547"/>
+            <circle cx="66" cy="642" r="10" fill="#4D4170" opacity=".8"/><circle cx="454" cy="638" r="13" fill="#4D4170" opacity=".8"/>
+          </g>
+        </svg>
+      </figure>
+    </div>
+    <svg class="horizonte" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 120V84h40v-18h30v10h26V54h34v22h22v-8h40v18h30V60h22v-12h18v12h20v28h40V70h30v8h44V58h30v26h26V72h40v12h22V64h28v-10h24v24h36v-8h30v18h40V62h22v-14h26v20h40v16h30V70h24v12h40V56h30v22h22v-6h44v16h26V64h34v-8h22v20h30v12h40V66h26v10h30V58h40v24h24v-8h30v20h36V70h30v12h40V60h24v18h30v-6h40v24h30V74h40v10h22v36z" fill="#1E1A36"/>
+    </svg>
+  </section>
+
+  <section class="secao apartamentos" id="apartamentos" aria-labelledby="apartamentos-titulo">
+    <div class="miolo">
+      <div class="cabeca">
+        <p class="sobretitulo">Os apartamentos</p>
+        <h2 id="apartamentos-titulo">Dois tamanhos, <em>a mesma varanda de ponta a ponta.</em></h2>
+        <p>A varanda vai da sala até o quarto de casal, e a cozinha é aberta para a sala. Passe o mouse ou toque na planta para ver o tamanho de cada cômodo.</p>
+      </div>
+
+      <div class="plantas" data-plantas>
+        <div class="abas" role="tablist" aria-label="Escolha o apartamento">
+          <button class="aba" role="tab" type="button" id="aba-2q" aria-controls="planta-2q" aria-selected="true">
+            <span class="aba-nome">2 quartos</span><span class="aba-medida">64 m²</span>
+          </button>
+          <button class="aba" role="tab" type="button" id="aba-3q" aria-controls="planta-3q" aria-selected="false" tabindex="-1">
+            <span class="aba-nome">3 quartos</span><span class="aba-medida">86 m²</span>
+          </button>
+        </div>
+
+        <div class="planta" role="tabpanel" id="planta-2q" aria-labelledby="aba-2q" tabindex="0">
+          <figure class="planta-desenho">
+            <svg viewBox="0 0 560 440" role="img" aria-labelledby="p2-desc">
+              <desc id="p2-desc">Planta ilustrada do apartamento de 2 quartos, vista de cima. À esquerda, a cozinha aberta e a sala; à direita, os dois quartos e os banheiros; embaixo, a varanda que vai da sala até a suíte.</desc>
+              <g transform="translate(50 36)">
+                <g class="comodos">
+                  <rect data-comodo="servico" x="0" y="0" width="70" height="120"/>
+                  <rect data-comodo="cozinha" x="70" y="0" width="160" height="120"/>
+                  <rect data-comodo="sala" x="0" y="120" width="230" height="180"/>
+                  <rect data-comodo="banho" x="230" y="0" width="80" height="90"/>
+                  <rect data-comodo="quarto" x="310" y="0" width="150" height="140"/>
+                  <rect data-comodo="corredor" x="230" y="90" width="80" height="120"/>
+                  <rect data-comodo="banho-suite" x="230" y="210" width="80" height="90"/>
+                  <rect data-comodo="suite" x="310" y="140" width="150" height="160"/>
+                  <rect data-comodo="varanda" class="comodo-varanda" x="0" y="300" width="460" height="56"/>
+                </g>
+                <g class="moveis">
+                  <rect x="80" y="10" width="140" height="22" rx="3"/><circle cx="110" cy="21" r="6"/><circle cx="134" cy="21" r="6"/>
+                  <rect x="88" y="70" width="124" height="22" rx="3"/>
+                  <rect x="20" y="230" width="120" height="44" rx="10"/><rect x="40" y="192" width="80" height="22" rx="4"/>
+                  <rect x="150" y="150" width="60" height="70" rx="6"/><circle cx="160" cy="185" r="7"/><circle cx="200" cy="185" r="7"/>
+                  <rect x="10" y="12" width="44" height="44" rx="4"/>
+                  <rect x="340" y="14" width="96" height="70" rx="5"/><rect x="340" y="14" width="96" height="16" rx="5"/>
+                  <rect x="330" y="200" width="110" height="80" rx="5"/><rect x="330" y="264" width="110" height="16" rx="5"/>
+                  <rect x="240" y="10" width="24" height="32" rx="10"/><rect x="276" y="10" width="26" height="20" rx="3"/>
+                  <rect x="240" y="258" width="24" height="32" rx="10"/><rect x="276" y="266" width="26" height="20" rx="3"/>
+                  <rect x="20" y="314" width="70" height="28" rx="6"/><circle cx="360" cy="328" r="14"/><circle cx="392" cy="328" r="9"/>
+                </g>
+                <g class="paredes">
+                  <path d="M0 0H460V300H0Z"/>
+                  <path d="M70 0V72M70 108V120M0 120H70M230 0V128M230 172V300M230 90H250M290 90H310M230 210H310M310 0V100M310 136V150M310 186V250M310 286V300M310 140H460"/>
+                </g>
+                <path class="bancada" d="M70 120H230"/>
+                <g class="janelas-planta"><path d="M20 300H210M330 300H440M460 30V110M360 0H420"/></g>
+                <path class="guarda-corpo" d="M0 356H460"/>
+                <g class="rotulos">
+                  <text x="35" y="72">Serviço</text>
+                  <text x="150" y="58">Cozinha</text>
+                  <text x="115" y="160">Sala</text>
+                  <text x="270" y="72">Banho</text>
+                  <text x="385" y="116">Quarto</text>
+                  <text x="270" y="240" class="rotulo-menor">Banho</text>
+                  <text x="385" y="174">Suíte</text>
+                  <text x="230" y="332">Varanda</text>
+                </g>
+              </g>
+              <g class="norte" transform="translate(520 400)"><circle r="16"/><path d="M0 -10L6 6L0 2L-6 6Z"/><text y="-22">N</text></g>
+            </svg>
+          </figure>
+          <div class="planta-lado">
+            <p class="planta-titulo"><strong>2 quartos</strong>, sendo 1 suíte</p>
+            <p class="planta-sub">64 m² · varanda de 9 m² · 1 vaga</p>
+            <ul class="lista-comodos">
+              <li data-comodo="sala"><span>Sala de estar e jantar</span><span>16,5 m²</span></li>
+              <li data-comodo="cozinha"><span>Cozinha aberta</span><span>7,5 m²</span></li>
+              <li data-comodo="servico"><span>Área de serviço</span><span>3 m²</span></li>
+              <li data-comodo="suite"><span>Suíte (quarto com banheiro)</span><span>9,5 m²</span></li>
+              <li data-comodo="banho-suite"><span>Banheiro da suíte</span><span>3 m²</span></li>
+              <li data-comodo="quarto"><span>Quarto</span><span>8,5 m²</span></li>
+              <li data-comodo="banho"><span>Banheiro</span><span>3 m²</span></li>
+              <li data-comodo="varanda"><span>Varanda</span><span>9 m²</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="planta" role="tabpanel" id="planta-3q" aria-labelledby="aba-3q" tabindex="0" hidden>
+          <figure class="planta-desenho">
+            <svg viewBox="0 0 560 440" role="img" aria-labelledby="p3-desc">
+              <desc id="p3-desc">Planta ilustrada do apartamento de 3 quartos, vista de cima. À esquerda, a cozinha aberta e a sala; à direita, dois quartos em cima e a suíte embaixo, com um corredor entre eles; embaixo, a varanda com churrasqueira.</desc>
+              <g transform="translate(26 36)">
+                <g class="comodos">
+                  <rect data-comodo="servico" x="0" y="0" width="64" height="112"/>
+                  <rect data-comodo="cozinha" x="64" y="0" width="152" height="112"/>
+                  <rect data-comodo="sala" x="0" y="112" width="216" height="168"/>
+                  <rect data-comodo="quarto-3" x="216" y="0" width="104" height="112"/>
+                  <rect data-comodo="quarto-2" x="320" y="0" width="104" height="112"/>
+                  <rect data-comodo="corredor" x="216" y="112" width="208" height="40"/>
+                  <rect data-comodo="banho" x="216" y="152" width="58" height="128"/>
+                  <rect data-comodo="suite" x="274" y="152" width="150" height="128"/>
+                  <rect data-comodo="banho-suite" x="360" y="152" width="64" height="72"/>
+                  <rect data-comodo="varanda" class="comodo-varanda" x="0" y="280" width="300" height="64"/>
+                </g>
+                <g class="moveis">
+                  <rect x="74" y="10" width="132" height="22" rx="3"/><circle cx="104" cy="21" r="6"/><circle cx="128" cy="21" r="6"/>
+                  <rect x="82" y="66" width="116" height="22" rx="3"/>
+                  <rect x="8" y="12" width="40" height="40" rx="4"/>
+                  <rect x="16" y="214" width="116" height="44" rx="10"/><rect x="36" y="178" width="76" height="22" rx="4"/>
+                  <rect x="142" y="140" width="60" height="70" rx="6"/><circle cx="152" cy="175" r="7"/><circle cx="192" cy="175" r="7"/>
+                  <rect x="234" y="14" width="68" height="56" rx="5"/><rect x="234" y="14" width="68" height="13" rx="5"/>
+                  <rect x="338" y="14" width="68" height="56" rx="5"/><rect x="338" y="14" width="68" height="13" rx="5"/>
+                  <rect x="286" y="196" width="68" height="74" rx="5"/><rect x="286" y="256" width="68" height="14" rx="5"/>
+                  <rect x="226" y="164" width="38" height="26" rx="3"/><rect x="230" y="236" width="30" height="34" rx="10"/>
+                  <rect x="366" y="160" width="22" height="20" rx="3"/><rect x="396" y="160" width="22" height="30" rx="9"/>
+                  <rect x="240" y="288" width="48" height="30" rx="3"/><path d="M246 296h36M246 303h36M246 310h36"/>
+                  <rect x="14" y="288" width="58" height="22" rx="6"/><circle cx="150" cy="300" r="12"/><circle cx="128" cy="300" r="6"/><circle cx="172" cy="300" r="6"/>
+                </g>
+                <g class="paredes">
+                  <path d="M0 0H424V280H0Z"/>
+                  <path d="M64 0V60M64 96V112M0 112H64M216 0V112M320 0V112M216 152V280M274 152V280M216 112H232M268 112H336M372 112H424M216 152H228M262 152H290M326 152H424M360 152V224H372M408 224H424"/>
+                </g>
+                <path class="bancada" d="M64 112H216"/>
+                <g class="janelas-planta"><path d="M20 280H196M300 280H404M240 0H300M344 0H404M424 170V260"/></g>
+                <path class="guarda-corpo" d="M0 344H300V280"/>
+                <g class="rotulos">
+                  <text x="32" y="66">Serviço</text>
+                  <text x="140" y="56">Cozinha</text>
+                  <text x="108" y="150">Sala</text>
+                  <text x="268" y="96">Quarto</text>
+                  <text x="372" y="96">Quarto</text>
+                  <text x="245" y="214" class="rotulo-menor">Banho</text>
+                  <text x="316" y="182">Suíte</text>
+                  <text x="392" y="210" class="rotulo-menor">Banho</text>
+                  <text x="140" y="334" class="rotulo-varanda">Varanda com churrasqueira</text>
+                </g>
+              </g>
+              <g class="norte" transform="translate(520 400)"><circle r="16"/><path d="M0 -10L6 6L0 2L-6 6Z"/><text y="-22">N</text></g>
+            </svg>
+          </figure>
+          <div class="planta-lado">
+            <p class="planta-titulo"><strong>3 quartos</strong>, sendo 1 suíte</p>
+            <p class="planta-sub">86 m² · varanda de 12 m² · 2 vagas</p>
+            <ul class="lista-comodos">
+              <li data-comodo="sala"><span>Sala de estar e jantar</span><span>22,5 m²</span></li>
+              <li data-comodo="cozinha"><span>Cozinha aberta</span><span>10 m²</span></li>
+              <li data-comodo="servico"><span>Área de serviço</span><span>4 m²</span></li>
+              <li data-comodo="suite"><span>Suíte (quarto com banheiro)</span><span>9 m²</span></li>
+              <li data-comodo="banho-suite"><span>Banheiro da suíte</span><span>3 m²</span></li>
+              <li data-comodo="quarto-2"><span>Quarto</span><span>7 m²</span></li>
+              <li data-comodo="quarto-3"><span>Quarto</span><span>7 m²</span></li>
+              <li data-comodo="banho"><span>Banheiro</span><span>4,5 m²</span></li>
+              <li data-comodo="varanda"><span>Varanda com churrasqueira</span><span>12 m²</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="nota-planta">Os metros quadrados contam o que fica dentro do apartamento, varanda incluída. Os móveis são só sugestão.</p>
+    </div>
+  </section>
+
+  <section class="secao vista" id="vista" aria-labelledby="vista-titulo">
+    <div class="miolo">
+      <div class="cabeca">
+        <p class="sobretitulo">A vista de cada andar</p>
+        <h2 id="vista-titulo">O que você vê <em>da sua janela?</em></h2>
+        <p>Arraste a barra<span class="com-fachada"> ou passe o mouse pela fachada</span> e suba andar por andar.</p>
+      </div>
+
+      <div class="vista-grade" data-vista>
+        <div class="fachada">
+          <svg viewBox="0 0 200 620" data-fachada aria-hidden="true">
+            <defs>
+              <pattern id="f-andar" x="40" y="70" width="30" height="30" patternUnits="userSpaceOnUse">
+                <rect width="30" height="30" fill="#2A3157"/>
+                <rect x="0" y="0" width="2" height="30" fill="#D9CBBE"/>
+                <rect x="0" y="27" width="30" height="3" fill="#E8D8CA"/>
+                <rect x="2" y="17" width="28" height="10" fill="#B9C7E0" opacity=".22"/>
+              </pattern>
+            </defs>
+            <rect x="0" y="0" width="200" height="620" fill="transparent"/>
+            <rect x="40" y="70" width="120" height="480" fill="url(#f-andar)"/>
+            <rect x="40" y="40" width="120" height="30" fill="#2A3157"/>
+            <g stroke="#E8D8CA" stroke-width="2"><path d="M36 40H164"/><path d="M46 30V40M60 30V40M74 30V40M88 30V40M44 30H96"/></g>
+            <rect x="110" y="62" width="48" height="5" fill="#8FE3E3"/>
+            <rect x="38" y="67" width="124" height="3" fill="#E8D8CA"/>
+            <rect x="40" y="550" width="120" height="40" fill="#3A2F45"/>
+            <rect x="48" y="556" width="104" height="34" fill="#FFCF94" opacity=".75"/>
+            <rect x="28" y="547" width="144" height="5" fill="#E8D8CA"/>
+            <rect x="0" y="590" width="200" height="30" fill="#CFC3B6"/>
+            <circle cx="20" cy="566" r="22" fill="#5E7F55"/><circle cx="184" cy="560" r="26" fill="#557F4E"/>
+            <rect class="fachada-andar" data-andar-faixa x="30" y="250" width="140" height="30" rx="3"/>
+            <path class="fachada-seta" data-andar-seta d="M6 265l12-8v16z"/>
+          </svg>
+        </div>
+
+        <div class="janela-coluna">
+          <figure class="janela">
+            <svg viewBox="0 0 800 560" role="img" aria-labelledby="janela-desc" preserveAspectRatio="xMidYMid slice">
+              <desc id="janela-desc">Ilustração da vista pela janela da varanda. Nos andares baixos, a janela fica na altura das copas das árvores; no meio do prédio, aparecem os telhados das casas e o parque; no alto, a cidade inteira até os morros e o céu do fim da tarde.</desc>
+              <defs>
+                <linearGradient id="v-ceu" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#8FB4D3" data-ceu="0"/>
+                  <stop offset=".5" stop-color="#BFD3DF" data-ceu="1"/>
+                  <stop offset=".86" stop-color="#EEE3CF" data-ceu="2"/>
+                </linearGradient>
+                <linearGradient id="v-chao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E7E98"/><stop offset=".5" stop-color="#A3929A"/><stop offset="1" stop-color="#B39F98"/></linearGradient>
+                <radialGradient id="v-sol" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE6B8" stop-opacity=".95"/><stop offset=".35" stop-color="#FFC98C" stop-opacity=".45"/><stop offset="1" stop-color="#FFC98C" stop-opacity="0"/></radialGradient>
+                <linearGradient id="v-vidro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".18"/><stop offset=".4" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".62" stop-color="#FFFFFF" stop-opacity=".07"/><stop offset=".7" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+              </defs>
+              <rect width="800" height="560" fill="url(#v-ceu)"/>
+
+              <g data-camada="sol" data-fator="8">
+                <circle cx="590" cy="250" r="150" fill="url(#v-sol)" data-sol-brilho opacity=".35"/>
+                <circle cx="590" cy="250" r="26" fill="#FFF1D6" data-sol opacity=".5"/>
+              </g>
+              <g data-camada="nuvens" data-fator="4" fill="#FFFFFF" data-nuvens opacity=".45">
+                <ellipse cx="180" cy="120" rx="120" ry="9"/><ellipse cx="250" cy="134" rx="80" ry="6"/><ellipse cx="560" cy="80" rx="140" ry="8"/><ellipse cx="700" cy="168" rx="90" ry="6"/>
+              </g>
+              <g data-camada="morros" data-fator="14">
+                <path d="M0 262C90 222 160 232 240 248S400 214 470 230S620 252 700 236S780 226 800 232V340H0Z" fill="#26294F" fill-opacity=".28"/>
+                <path d="M0 276C120 256 200 268 300 262S470 244 560 258S720 272 800 262V340H0Z" fill="#26294F" fill-opacity=".38"/>
+              </g>
+              <g data-camada="cidade" data-fator="70">
+                <rect x="0" y="296" width="800" height="400" fill="url(#v-chao)"/>
+                <path d="M0 340V292h28v-16h22v10h30v-24h18v30h26v-12h34v18h20v-30h16v-8h14v38h30v-14h26v20h40v-26h18v16h24v-32h12v-6h12v38h34v-10h26v18h30v-24h22v14h40v-30h16v20h30v-12h26v22h34v-18h20v10h30v-26h18v34h28v-14h24v16H800V340Z" fill="#3C3A62" fill-opacity=".7"/>
+                <g fill="#FFD9A6" data-acesas opacity="0">
+                  <rect x="56" y="270" width="3" height="4"/><rect x="104" y="284" width="3" height="4"/><rect x="186" y="266" width="3" height="4"/><rect x="246" y="290" width="3" height="4"/><rect x="306" y="256" width="3" height="4"/><rect x="318" y="270" width="3" height="4"/><rect x="392" y="276" width="3" height="4"/><rect x="460" y="268" width="3" height="4"/><rect x="530" y="284" width="3" height="4"/><rect x="606" y="276" width="3" height="4"/><rect x="668" y="268" width="3" height="4"/><rect x="742" y="282" width="3" height="4"/>
+                </g>
+              </g>
+              <g data-camada="quadras" data-fator="120" data-quadras></g>
+              <g data-camada="bairro" data-fator="260" data-base="-40">
+                <rect x="0" y="318" width="800" height="200" fill="#C9B49C"/>
+                <path d="M470 316C540 300 690 302 800 312V420H470Z" fill="#6E8F5E"/>
+                <g fill="#557A4D"><circle cx="500" cy="324" r="16"/><circle cx="530" cy="318" r="18"/><circle cx="566" cy="322" r="15"/><circle cx="604" cy="316" r="19"/><circle cx="642" cy="322" r="16"/><circle cx="680" cy="316" r="18"/><circle cx="720" cy="322" r="16"/><circle cx="760" cy="316" r="19"/><circle cx="796" cy="322" r="15"/></g>
+                <g fill="#46693F"><circle cx="520" cy="350" r="14"/><circle cx="590" cy="346" r="17"/><circle cx="660" cy="352" r="14"/><circle cx="736" cy="346" r="17"/></g>
+                <ellipse cx="640" cy="378" rx="56" ry="10" fill="#9CC3C7"/>
+                <g class="casas">
+                  <path d="M0 340l36-22 36 22z" fill="#A65639"/><rect x="4" y="340" width="64" height="30" fill="#EADCCB"/>
+                  <path d="M66 334l44-24 44 24z" fill="#B9673F"/><rect x="72" y="334" width="76" height="36" fill="#F2E7D8"/>
+                  <rect x="96" y="300" width="16" height="12" rx="2" fill="#7A9BBE"/>
+                  <path d="M150 342l34-20 34 20z" fill="#9A4E34"/><rect x="154" y="342" width="60" height="28" fill="#E2D2BF"/>
+                  <path d="M214 330l46-26 46 26z" fill="#B0603B"/><rect x="220" y="330" width="80" height="40" fill="#EFE2D2"/>
+                  <rect x="262" y="296" width="16" height="12" rx="2" fill="#7A9BBE"/>
+                  <path d="M304 340l38-22 38 22z" fill="#A65639"/><rect x="308" y="340" width="68" height="30" fill="#E8D9C6"/>
+                  <path d="M376 334l44-24 44 24z" fill="#B9673F"/><rect x="382" y="334" width="76" height="36" fill="#F2E7D8"/>
+                  <rect x="0" y="370" width="470" height="10" fill="#8C7B6C"/>
+                  <path d="M-10 400l40-24 40 24z" fill="#B0603B"/><rect x="-6" y="400" width="72" height="40" fill="#EFE2D2"/>
+                  <path d="M70 396l46-26 46 26z" fill="#9A4E34"/><rect x="76" y="396" width="80" height="44" fill="#E2D2BF"/>
+                  <rect x="122" y="360" width="16" height="12" rx="2" fill="#7A9BBE"/>
+                  <path d="M160 402l38-22 38 22z" fill="#A65639"/><rect x="164" y="402" width="68" height="38" fill="#EADCCB"/>
+                  <path d="M236 394l48-28 48 28z" fill="#B9673F"/><rect x="242" y="394" width="84" height="46" fill="#F2E7D8"/>
+                  <path d="M330 400l40-24 40 24z" fill="#B0603B"/><rect x="334" y="400" width="72" height="40" fill="#E8D9C6"/>
+                  <path d="M408 396l38-22 38 22z" fill="#9A4E34"/><rect x="412" y="396" width="64" height="44" fill="#EFE2D2"/>
+                  <rect x="430" y="362" width="16" height="12" rx="2" fill="#7A9BBE"/>
+                </g>
+              </g>
+              <g data-camada="copas" data-fator="900">
+                <g fill="#3E6A45"><circle cx="40" cy="250" r="120"/><circle cx="200" cy="200" r="110"/><circle cx="360" cy="236" r="120"/><circle cx="530" cy="196" r="116"/><circle cx="700" cy="230" r="124"/><circle cx="820" cy="190" r="100"/></g>
+                <g fill="#527E4C"><circle cx="110" cy="300" r="110"/><circle cx="280" cy="290" r="104"/><circle cx="450" cy="300" r="118"/><circle cx="620" cy="286" r="110"/><circle cx="780" cy="300" r="104"/></g>
+                <g fill="#6B9460"><circle cx="150" cy="186" r="40"/><circle cx="300" cy="166" r="34"/><circle cx="480" cy="178" r="42"/><circle cx="640" cy="160" r="36"/><circle cx="60" cy="260" r="30"/><circle cx="410" cy="252" r="32"/><circle cx="740" cy="240" r="38"/></g>
+                <g fill="#82A974" opacity=".8"><circle cx="160" cy="170" r="14"/><circle cx="472" cy="160" r="16"/><circle cx="630" cy="146" r="13"/><circle cx="300" cy="152" r="12"/></g>
+                <rect x="0" y="380" width="800" height="400" fill="#3E6A45"/>
+              </g>
+
+              <!-- A própria varanda: vidro do guarda-corpo, corrimão e o caixilho da porta -->
+              <rect x="0" y="0" width="800" height="560" fill="url(#v-vidro)"/>
+              <rect x="0" y="438" width="800" height="122" fill="#E9F0F5" opacity=".2"/>
+              <rect x="0" y="430" width="800" height="9" fill="#2A2E3C"/>
+              <g fill="#2A2E3C"><rect x="196" y="438" width="5" height="122"/><rect x="398" y="438" width="5" height="122"/><rect x="600" y="438" width="5" height="122"/></g>
+              <rect x="538" y="0" width="12" height="560" fill="#2A2E3C"/>
+            </svg>
+            <figcaption class="janela-placa"><span data-andar-nome>1º andar</span></figcaption>
+          </figure>
+
+          <div class="vista-painel">
+            <div class="vista-texto" aria-live="polite">
+              <p class="vista-faixa" data-vista-titulo>Na altura das copas</p>
+              <p class="vista-desc" data-vista-desc>Do 1º ao 3º andar, a janela fica entre as copas das árvores da calçada: verde na frente e sombra na varanda à tarde.</p>
+            </div>
+            <div class="elevador">
+              <label for="andar">Andar</label>
+              <input id="andar" type="range" min="1" max="17" step="1" value="1" aria-valuetext="1º andar" data-andar>
+              <div class="elevador-escala" aria-hidden="true"><span style="--p:0">1º</span><span style="--p:.3125">6º</span><span style="--p:.625">11º</span><span style="--p:1">Último</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="nota-planta">Ilustração: a vista real muda com o lado do apartamento e com o tempo.</p>
+    </div>
+  </section>
+
+  <section class="secao predio" id="o-predio" aria-labelledby="predio-titulo">
+    <div class="miolo">
+      <div class="cabeca">
+        <p class="sobretitulo">O que o prédio tem</p>
+        <h2 id="predio-titulo">Do subsolo ao último andar, <em>tudo pensado para ficar.</em></h2>
+      </div>
+      <div class="predio-grade" data-predio>
+        <figure class="corte" aria-hidden="true">
+          <svg viewBox="0 0 420 520">
+            <rect x="70" y="20" width="160" height="8" class="corte-laje"/>
+            <g data-zona="topo" class="zona">
+              <rect class="zona-fundo" x="50" y="28" width="200" height="62"/>
+              <rect x="150" y="70" width="88" height="14" rx="2" class="corte-agua"/>
+              <path d="M82 28v12M100 28v12M118 28v12M136 28v12M76 40H142" class="corte-traco"/>
+              <circle cx="96" cy="70" r="8" class="corte-traco"/><rect x="108" y="62" width="22" height="22" rx="2" class="corte-traco"/>
+            </g>
+            <g class="zona-andares">
+              <rect x="70" y="90" width="160" height="300" class="corte-corpo"/>
+              <path d="M70 120H230M70 150H230M70 180H230M70 210H230M70 240H230M70 270H230M70 300H230M70 330H230M70 360H230" class="corte-andar"/>
+              <rect x="138" y="90" width="24" height="300" class="corte-elevador"/>
+            </g>
+            <g data-zona="terreo" class="zona">
+              <rect class="zona-fundo" x="30" y="390" width="240" height="56"/>
+              <rect x="30" y="384" width="240" height="6" class="corte-laje"/>
+              <path d="M80 446v-40h50v40M200 446c0-22 30-22 30 0" class="corte-traco"/>
+              <circle cx="46" cy="420" r="14" class="corte-arvore"/><circle cx="256" cy="420" r="14" class="corte-arvore"/>
+            </g>
+            <rect x="10" y="446" width="280" height="6" class="corte-chao"/>
+            <g data-zona="garagem" class="zona">
+              <rect class="zona-fundo" x="50" y="452" width="200" height="56"/>
+              <rect x="72" y="478" width="44" height="18" rx="6" class="corte-traco"/><rect x="132" y="478" width="44" height="18" rx="6" class="corte-traco"/><rect x="192" y="478" width="44" height="18" rx="6" class="corte-traco"/>
+            </g>
+            <g class="corte-legendas">
+              <path d="M254 58H286M274 240H286M274 418H286M254 480H286" class="corte-guia"/><text x="292" y="62">último andar</text>
+              <text x="292" y="244">16 andares</text>
+              <text x="292" y="422">térreo</text>
+              <text x="292" y="484">garagem</text>
+            </g>
+          </svg>
+        </figure>
+
+        <div class="grupos">
+          <article class="grupo" data-zona-alvo="topo">
+            <h3><span class="grupo-onde">No último andar</span>A piscina e a vista</h3>
+            <ul>
+              <li>Piscina com borda de vidro, virada para o horizonte</li>
+              <li>Deck com espreguiçadeiras</li>
+              <li>Espaço gourmet com churrasqueira</li>
+              <li>Academia envidraçada</li>
+            </ul>
+          </article>
+          <article class="grupo" data-zona-alvo="terreo">
+            <h3><span class="grupo-onde">No térreo</span>A entrada e o dia a dia</h3>
+            <ul>
+              <li>Portaria com porteiro de dia e de noite</li>
+              <li>Salão de festas com cozinha</li>
+              <li>Brinquedoteca e parquinho</li>
+              <li>Espaço cercado para cachorro</li>
+              <li>Armários para encomendas</li>
+            </ul>
+          </article>
+          <article class="grupo" data-zona-alvo="garagem">
+            <h3><span class="grupo-onde">Na garagem</span>Vaga coberta</h3>
+            <ul>
+              <li>1 vaga no de 2 quartos, 2 vagas no de 3 quartos</li>
+              <li>Tomada para carro elétrico</li>
+              <li>Bicicletário</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao onde" id="onde-fica" aria-labelledby="onde-titulo">
+    <div class="miolo onde-grade">
+      <div class="onde-texto">
+        <p class="sobretitulo">Onde fica</p>
+        <h2 id="onde-titulo">Uma rua calma, <em>com o parque logo ali.</em></h2>
+        <p class="onde-endereco">Rua Exemplo, 000 · Bairro Exemplo · Cidade Exemplo</p>
+        <ul class="perto">
+          <li><span class="perto-o-que">Parque</span><span class="perto-quanto">a duas quadras</span></li>
+          <li><span class="perto-o-que">Padaria e mercado</span><span class="perto-quanto">na mesma rua</span></li>
+          <li><span class="perto-o-que">Ponto de ônibus</span><span class="perto-quanto">na esquina</span></li>
+          <li><span class="perto-o-que">Escola</span><span class="perto-quanto">no quarteirão de trás</span></li>
+        </ul>
+        <p class="onde-decorado">O decorado, um apartamento montado e mobiliado para você conhecer os espaços antes de o prédio ficar pronto, fica na mesma rua, em frente à obra.</p>
+      </div>
+      <figure class="mapa">
+        <svg viewBox="0 0 520 440" role="img" aria-labelledby="mapa-desc">
+          <desc id="mapa-desc">Mapa ilustrado e sem nomes: o prédio marcado numa rua calma, a padaria na mesma rua, o ponto de ônibus na esquina, a escola no quarteirão de trás e um parque a duas quadras.</desc>
+          <rect width="520" height="440" rx="28" class="mapa-fundo"/>
+          <g class="mapa-quadras">
+            <rect x="24" y="24" width="140" height="110" rx="10"/><rect x="190" y="24" width="140" height="110" rx="10"/>
+            <rect x="24" y="160" width="140" height="110" rx="10"/><rect x="190" y="160" width="140" height="110" rx="10"/>
+            <rect x="24" y="296" width="140" height="120" rx="10"/><rect x="190" y="296" width="140" height="120" rx="10"/>
+            <rect x="356" y="296" width="140" height="120" rx="10"/>
+          </g>
+          <rect x="356" y="24" width="140" height="246" rx="10" class="mapa-parque"/>
+          <g class="mapa-arvores"><circle cx="392" cy="64" r="14"/><circle cx="452" cy="88" r="18"/><circle cx="400" cy="140" r="16"/><circle cx="462" cy="170" r="13"/><circle cx="394" cy="220" r="15"/><circle cx="456" cy="236" r="17"/></g>
+          <path d="M374 112c40 10 70 50 100 70" class="mapa-trilha"/>
+          <text x="426" y="262" text-anchor="middle" class="mapa-nome">parque</text>
+          <path d="M100 284H344V174" class="mapa-caminho"/>
+          <g transform="translate(176 340)" class="mapa-ponto"><rect x="-14" y="-14" width="28" height="28" rx="8"/><path d="M-6 -4h12v10h-12zM-4 6v3M4 6v3M-6 0h12"/></g>
+          <g transform="translate(260 240)" class="mapa-ponto"><rect x="-14" y="-14" width="28" height="28" rx="8"/><path d="M-7 4c0-8 14-8 14 0zM-8 4h16"/></g>
+          <g transform="translate(94 206)" class="mapa-ponto"><rect x="-14" y="-14" width="28" height="28" rx="8"/><path d="M-7 7V-2l7-5 7 5v9zM-2 7v-5h4v5"/></g>
+          <g transform="translate(100 284)" class="mapa-predio">
+            <circle r="26" class="mapa-onda"/>
+            <circle r="14"/>
+            <path d="M-6 6a6 6 0 0 1 12 0z" class="mapa-sol"/>
+          </g>
+          <text x="100" y="326" text-anchor="middle" class="mapa-nome mapa-nome-forte">Arrebol</text>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <section class="secao perguntas" id="perguntas" aria-labelledby="perguntas-titulo">
+    <div class="miolo perguntas-grade">
+      <div class="cabeca">
+        <p class="sobretitulo">Perguntas</p>
+        <h2 id="perguntas-titulo">Perguntas frequentes</h2>
+      </div>
+      <div class="faq">
+        <details name="faq">
+          <summary>O que é o decorado?<span class="sinal" aria-hidden="true"></span></summary>
+          <div class="resposta"><p>É um apartamento montado em tamanho real, com móveis, para você andar pelos cômodos e sentir o espaço antes de o prédio ficar pronto. O do Arrebol é o de 3 quartos.</p></div>
+        </details>
+        <details name="faq">
+          <summary>Posso escolher o andar?<span class="sinal" aria-hidden="true"></span></summary>
+          <div class="resposta"><p>Pode. Na visita, o corretor mostra os andares e o lado de cada apartamento, e você vê a vista na tela antes de decidir.</p></div>
+        </details>
+        <details name="faq">
+          <summary>A varanda pode ser fechada com vidro?<span class="sinal" aria-hidden="true"></span></summary>
+          <div class="resposta"><p>Pode, com o modelo de vidro escolhido para o prédio. Assim a fachada continua igual em todos os andares.</p></div>
+        </details>
+        <details name="faq">
+          <summary>Quantas vagas de garagem tem?<span class="sinal" aria-hidden="true"></span></summary>
+          <div class="resposta"><p>Uma no apartamento de 2 quartos e duas no de 3 quartos, todas cobertas, na garagem do subsolo. Há tomada para carro elétrico.</p></div>
+        </details>
+        <details name="faq">
+          <summary>Pode ter cachorro e gato?<span class="sinal" aria-hidden="true"></span></summary>
+          <div class="resposta"><p>Pode. O térreo tem um espaço cercado para cachorro brincar solto.</p></div>
+        </details>
+        <details name="faq">
+          <summary>O teto é alto?<span class="sinal" aria-hidden="true"></span></summary>
+          <div class="resposta"><p>Na sala e na varanda, sim: o teto é mais alto que o comum, e as janelas vão do chão ao teto para a luz da tarde entrar inteira.</p></div>
+        </details>
+        <details name="faq">
+          <summary>Como funciona a visita?<span class="sinal" aria-hidden="true"></span></summary>
+          <div class="resposta"><p>Você escolhe o dia e o horário. O corretor recebe você no decorado, mostra as plantas e tira as dúvidas, sem compromisso.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="chamada" id="interesse" aria-labelledby="chamada-titulo">
+    <div class="miolo chamada-grade">
+      <div class="chamada-texto">
+        <h2 id="chamada-titulo">Venha ver o fim da tarde <em>daqui.</em></h2>
+        <p>Deixe o seu contato e diga o que procura. O corretor responde pelo WhatsApp, no horário que for melhor para você.</p>
+        <div class="chamada-acoes">
+          <button class="botao botao-grande" type="button" data-aviso>
+            <span class="botao-rotulo">Agendar visita ao decorado</span>
+            <span class="botao-aviso" aria-hidden="true">Exemplo: aqui abriria a agenda de visitas</span>
+          </button>
+          <button class="botao botao-linha" type="button" data-aviso>
+            <span class="botao-rotulo"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-conversa"/></svg>Falar com o corretor</span>
+            <span class="botao-aviso" aria-hidden="true">Exemplo: aqui abriria o WhatsApp do corretor</span>
+          </button>
+        </div>
+      </div>
+
+      <form class="formulario" data-formulario novalidate>
+        <p class="form-titulo">Quero saber mais</p>
+        <div class="campo">
+          <label for="f-nome">Seu nome</label>
+          <input id="f-nome" name="nome" type="text" autocomplete="name" required aria-describedby="f-nome-erro">
+          <p class="campo-erro" id="f-nome-erro"></p>
+        </div>
+        <div class="campo">
+          <label for="f-whats">WhatsApp, com DDD</label>
+          <input id="f-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required aria-describedby="f-whats-erro">
+          <p class="campo-erro" id="f-whats-erro"></p>
+        </div>
+        <fieldset class="campo">
+          <legend>Quantos quartos você procura?</legend>
+          <div class="opcoes">
+            <label class="opcao"><input type="radio" name="quartos" value="2" aria-describedby="f-quartos-erro"><span>2 quartos</span></label>
+            <label class="opcao"><input type="radio" name="quartos" value="3"><span>3 quartos</span></label>
+            <label class="opcao"><input type="radio" name="quartos" value="ainda-nao-sei"><span>Ainda não sei</span></label>
+          </div>
+          <p class="campo-erro" id="f-quartos-erro"></p>
+        </fieldset>
+        <div class="form-fim">
+          <button class="botao botao-enviar" type="submit">Enviar contato</button>
+          <p class="form-aviso" data-form-aviso role="status"></p>
+        </div>
+        <p class="form-nota">Seus dados vão só para o corretor do Arrebol.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="miolo rodape-grade">
+    <div class="rodape-empresa">
+      <p class="rodape-marca">Edifício Arrebol</p>
+      <p>Lançamento Marcotela Construtora · CNPJ 00.000.000/0000-00</p>
+      <p>Rua Exemplo, 000 · Bairro Exemplo · Cidade Exemplo</p>
+      <p class="rodape-legal">Registro de incorporação: R.I. nº 00.000, Cartório de Registro de Imóveis (a definir) · CRECI 00000-J · Imagens ilustrativas.</p>
+    </div>
+    <div class="rodape-exemplo">
+      <p>Página de exemplo · negócio fictício · feita por Rafael Garlant</p>
+      <p><a href="../../index.html" data-umami-event="Exemplo lançamento: voltou ao portfólio">Voltar ao portfólio</a>
+        <a href="../../index.html#contato" data-umami-event="Exemplo lançamento: quero uma assim (rodapé)">Quero uma assim</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="fixo" inert>
+  <button class="botao" type="button" data-aviso>
+    <span class="botao-rotulo">Agendar visita ao decorado</span>
+    <span class="botao-aviso" aria-hidden="true">Exemplo: aqui abriria a agenda de visitas</span>
+  </button>
+</div>
+
+<p class="so-leitor" id="fala" role="status"></p>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-desce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-conversa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.8a8.2 8.2 0 0 0-7.1 12.3L4 20l4-.9A8.2 8.2 0 1 0 12 3.8Z"/><path d="M9 10.2c.3 1.9 2 3.6 4 4l.9-1.1 1.9.8"/></symbol>
+</svg>
+</body>
+</html>
