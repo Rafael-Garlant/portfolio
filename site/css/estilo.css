@@ -805,6 +805,9 @@ html.js .formulario-fim { grid-area: fim; }
   html.js .formulario { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "campos" "previa" "fim"; }
   .previa { position: static; }
   .botao-form { width: 100%; }
+  /* Duas colunas: uma por linha ocupava quase uma tela; o texto longo quebra dentro do botão. */
+  .opcoes-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .opcao-corpo { width: 100%; gap: 8px; padding: 8px 10px; border-radius: 14px; font-size: 15px; }
   .rodape-linha { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 380px) {
