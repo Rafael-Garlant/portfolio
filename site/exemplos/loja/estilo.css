@@ -229,7 +229,8 @@ html.js .produtos.caiu .objeto svg { animation: cai .8s var(--mola) calc(var(--i
   background: var(--branco); font-size: 18px;
 }
 .cartao-campo input::placeholder { color: #5B6286; }
-.cartao-campo input:focus-visible { outline-offset: 3px; }
+/* Foco numa linha só: a borda engrossa, sem o contorno geral afastado dela. */
+.cartao-campo input:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--tinta); }
 
 .fita { fill: var(--fita, var(--lazuli)); }
 .fita-sombra { fill: var(--tinta); opacity: .18; }

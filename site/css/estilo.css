@@ -6,7 +6,15 @@
   --apoio: #A1A1A8;
   --fraco: #85858D;
   --cromo: #E9EEF2;
-  --borda-campo: #6B6B73;
+  /* Campos do formulário: entrada de texto, seleção e a lista de opções que ela abre. */
+  --campo-fundo: #0C0C0E;
+  --campo-borda: #6B6B73;
+  --campo-borda-hover: #8A8A93;
+  --campo-borda-foco: var(--cromo);
+  --campo-raio: 12px;
+  --campo-lista-fundo: #16161A;
+  --campo-opcao-hover: rgba(255, 255, 255, .08);
+  --campo-opcao-marcada: rgba(233, 238, 242, .14);
   --erro: #FFA9A1;
   --fio: rgba(255, 255, 255, .09);
   --fio-forte: rgba(255, 255, 255, .16);
@@ -447,17 +455,33 @@ html.js .abertura-acoes { animation: aparece .9s var(--saida) .8s both; }
 .campo label { font-weight: 600; font-size: 15.5px; }
 .campo input, .campo select, .campo textarea {
   width: 100%; min-height: 50px; padding: 12px 14px;
-  background: #0C0C0E; border: 1px solid var(--borda-campo); border-radius: 12px;
+  background: var(--campo-fundo); border: 1px solid var(--campo-borda); border-radius: var(--campo-raio);
   font-size: 17px; line-height: 1.4;
-  transition: border-color .2s;
+  transition: border-color .2s, box-shadow .2s;
 }
-.campo input:hover, .campo select:hover, .campo textarea:hover { border-color: #8A8A93; }
-.campo input:focus-visible, .campo select:focus-visible, .campo textarea:focus-visible { outline-offset: 2px; border-color: var(--cromo); }
+.campo input:hover, .campo select:hover, .campo textarea:hover { border-color: var(--campo-borda-hover); }
+/* Foco numa linha só: a borda engrossa e fica cromada, sem o contorno geral afastado dela. */
+.campo input:focus-visible, .campo select:focus-visible, .campo textarea:focus-visible {
+  outline: none; border-color: var(--campo-borda-foco); box-shadow: 0 0 0 1px var(--campo-borda-foco);
+}
 .campo textarea { min-height: 124px; resize: vertical; }
 .campo [aria-invalid="true"] { border-color: var(--erro); }
 .seletor { position: relative; }
 .seletor select { appearance: none; -webkit-appearance: none; padding-right: 44px; cursor: pointer; }
-.seletor select option { background: #16161A; color: var(--tinta); }
+.seletor select option { background: var(--campo-lista-fundo); color: var(--tinta); }
+/* Onde o navegador deixa desenhar a lista (Chrome e Edge recentes), ela segue os tokens; nos outros, fica a lista do sistema. */
+@supports (appearance: base-select) {
+  .seletor select, .seletor select::picker(select) { appearance: base-select; }
+  .seletor select::picker-icon { display: none; }
+  .seletor select::picker(select) {
+    margin: 6px 0; padding: 6px; border: 1px solid var(--campo-borda); border-radius: var(--campo-raio);
+    background: var(--campo-lista-fundo); box-shadow: 0 24px 48px -16px rgba(0, 0, 0, .7);
+  }
+  .seletor select option { padding: 10px 12px; border-radius: 8px; background: transparent; }
+  .seletor select option:hover, .seletor select option:focus-visible { outline: none; background: var(--campo-opcao-hover); }
+  .seletor select option:checked { background: var(--campo-opcao-marcada); font-weight: 600; }
+  .seletor select option::checkmark { color: var(--cromo); }
+}
 .seletor::after {
   content: ""; position: absolute; right: 18px; top: 50%; width: 8px; height: 8px; margin-top: -6px; pointer-events: none;
   border-right: 1.5px solid var(--apoio); border-bottom: 1.5px solid var(--apoio); transform: rotate(45deg);
