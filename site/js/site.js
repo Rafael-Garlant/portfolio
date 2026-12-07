@@ -1,7 +1,7 @@
 /* Troque aqui o número, o perfil e a mensagem. Todos os links do site são montados a partir disto. */
 const CONFIG = {
   WHATSAPP: '55XXXXXXXXXXX', // DDI + DDD + número, só dígitos. Ex.: 55 + 11 + número
-  INSTAGRAM: 'seu_perfil',   // sem o @
+  INSTAGRAM: 'rafaelgarlant',   // sem o @
   MENSAGEM: 'Oi, Rafael! Vim pelo seu site e quero uma página para o meu negócio.',
   UMAMI: '',                 // id do site no Umami (umami.is), para medir visitas e cliques; vazio, nada é medido
   WEB3FORMS: ''              // chave do Web3Forms (web3forms.com), feita para ficar à vista; vazio, o formulário só abre o WhatsApp

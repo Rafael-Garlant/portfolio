@@ -45,6 +45,7 @@ Respostas da entrevista, para montar o site. Começada em 2026-12-04.
 - Nome no topo: Rafael Garlant.
 - Foto: não aparece no site. Quem quiser vê-lo, vê pelo Instagram e pelo WhatsApp.
 - Contato: WhatsApp, Instagram e formulário no site. Sem e-mail.
+- Instagram: @rafaelgarlant, o perfil profissional dele (07/12), no CONFIG de `site\js\site.js`.
 - História: gosta de programar e de entregar o que a pessoa precisa. Um site mostra melhor a empresa do cliente e pode trazer mais clientes, e muita gente não sabe disso.
 - Diferenciais, nas palavras dele: prazo, qualidade, personalização, atendimento, sites modernos e de alto nível, com interações, animações e efeitos ao passar o mouse.
 - Domínio: ainda não tem. Pensa em garlant, o sobrenome dele.
@@ -88,7 +89,6 @@ Respostas da entrevista, para montar o site. Começada em 2026-12-04.
 - Conhecidos com negócio para as páginas reais: ele vai pensar.
 - Domínio: ver se garlant está livre.
 - Número do WhatsApp do site: marcador no objeto CONFIG, no topo de `site\js\site.js`.
-- Instagram: um perfil novo, só de sites, a criar (04/12); até lá fica o marcador no CONFIG.
 - Domínio do portfólio: `SEU-DOMINIO.com.br` em três linhas do cabeçalho de `site\index.html`.
 - Contas a criar por ele, ambas grátis: Umami, para medir visitas e cliques, e Web3Forms, para o formulário chegar também no e-mail. Ele cola o id do Umami e a chave do Web3Forms no CONFIG; sem eles, nada é medido e o formulário só abre o WhatsApp.
 - Git: repositório na pasta, no ramo `dev`, na mesma conta do GitHub da Z4U (`Rafael-Garlant`), com o autor e o e-mail de privacidade dela (07/12). Repositório privado `Rafael-Garlant/portfolio`, com o `dev` enviado em 07/12; a `main` recebe por pull request que ele junta no site, como na Z4U. A pasta entra no GitHub como `Rafael-Garlant` (configurado só nela; o resto da máquina segue na conta da SPBIM).
