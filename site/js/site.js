@@ -279,6 +279,38 @@ const CONFIG = {
     });
   });
 
+  /* ---------- O que entra: blocos que aparecem e luz que segue o mouse ---------- */
+  (() => {
+    const secao = $('.entra');
+    const blocos = $$('.item', secao);
+    const vigia = new IntersectionObserver((ent) => {
+      ent.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visto'); vigia.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    blocos.forEach((b) => vigia.observe(b));
+
+    let pedidoLuz = 0, ex = 0, ey = 0;
+    const luz = () => {
+      pedidoLuz = 0;
+      blocos.forEach((b) => {
+        const r = b.getBoundingClientRect();
+        b.style.setProperty('--mx', (ex - r.left).toFixed(0) + 'px');
+        b.style.setProperty('--my', (ey - r.top).toFixed(0) + 'px');
+      });
+    };
+    secao.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || reduz) return;
+      ex = e.clientX; ey = e.clientY;
+      // Na primeira entrada a luz já nasce no cursor, sem passar pelo centro do bloco.
+      if (!secao.classList.contains('luz-dentro')) { luz(); secao.classList.add('luz-dentro'); }
+      else if (!pedidoLuz) pedidoLuz = requestAnimationFrame(luz);
+    });
+    secao.addEventListener('pointerleave', () => secao.classList.remove('luz-dentro'));
+    // Rolar com o mouse parado move os blocos sob o cursor.
+    addEventListener('scroll', () => {
+      if (secao.classList.contains('luz-dentro') && !pedidoLuz) pedidoLuz = requestAnimationFrame(luz);
+    }, { passive: true });
+  })();
+
   /* ---------- Trabalhos: imagem que acompanha o mouse ---------- */
   const lista = $('.lista-trabalhos');
   const flutuante = $('.previa-flutuante');
@@ -454,7 +486,7 @@ const CONFIG = {
         troca.classList.remove('esperando');
         troca.classList.add('respondeu');
         aviso.textContent = resposta;
-      }, 850);
+      }, 400);
     }
 
     trocas[0].classList.add('ativa');

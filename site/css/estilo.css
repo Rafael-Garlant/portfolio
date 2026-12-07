@@ -22,6 +22,11 @@
   --balao-raio: 22px;
   --balao-canto: 6px;
   --escolha-fundo: rgba(255, 255, 255, .05);
+  /* O que entra: moldura do pacote, blocos e a borda que acende perto do mouse. */
+  --pacote-raio: 28px;
+  --item-raio: 18px;
+  --luz-borda: rgba(233, 238, 242, .7);
+  --tracejado: rgba(255, 255, 255, .3);
   --fio: rgba(255, 255, 255, .09);
   --fio-forte: rgba(255, 255, 255, .16);
   --degrade-cromo: linear-gradient(180deg, #FFFFFF 10%, #D5DCE2 42%, #8E99A4 60%, #E9EEF2 92%);
@@ -365,32 +370,97 @@ html.js .abertura-acoes { animation: aparece .9s var(--saida) .8s both; }
 }
 
 /* ---------- 5. O que entra ---------- */
-.entra-grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px clamp(40px, 6vw, 96px); align-items: start; }
-.itens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
-.item { padding: 28px 0 36px; border-top: 1px solid var(--fio); }
-.item dt { font-size: clamp(22px, 1.9vw, 27px); font-stretch: var(--largo); font-weight: 560; line-height: 1.12; letter-spacing: -0.02em; }
-.item dd { margin-top: 12px; color: var(--apoio); max-width: 36ch; }
-/* Serviço opcional: linha inteira, para não parecer parte do pacote nem sobrar sozinho na grade. */
-.item-a-parte { grid-column: 1 / -1; }
-.item-a-parte dd { max-width: 60ch; }
-.entra-mais { grid-column: 2; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; max-width: 46ch; }
+.entra-cabeca { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 48px; }
+.entra-cabeca p { margin-top: 0; max-width: 36ch; }
+.pacote {
+  position: relative; margin-top: clamp(56px, 6.5vw, 88px);
+  padding: clamp(36px, 3.4vw, 44px) clamp(12px, 1.2vw, 16px) clamp(12px, 1.2vw, 16px);
+  border: 1px solid var(--fio-forte); border-radius: var(--pacote-raio);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, 0) 70%);
+}
+.pacote-rotulo {
+  position: absolute; left: clamp(20px, 2.2vw, 32px); top: 0; transform: translate3d(0, -50%, 0);
+  display: inline-flex; align-items: center; gap: 10px; padding: 7px 18px;
+  background: var(--fundo); border: 1px solid var(--fio-forte); border-radius: 999px;
+  font-size: 15.5px; font-weight: 620; letter-spacing: .01em;
+}
+.itens { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.item {
+  position: relative; isolation: isolate; margin: 0;
+  padding: clamp(22px, 2vw, 28px) clamp(20px, 1.8vw, 26px) clamp(26px, 2.4vw, 32px);
+  background: var(--placa); border: 1px solid var(--fio); border-radius: var(--item-raio);
+}
+/* Luz que segue o mouse pela seção inteira: acende o fundo e a borda de cada bloco perto do cursor. */
+.item::before, .item::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+  opacity: 0; transition: opacity .4s var(--saida);
+}
+.item::before { z-index: -1; background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(233, 238, 242, .08), rgba(233, 238, 242, 0) 65%); }
+.item::after {
+  padding: 1px;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--luz-borda), rgba(233, 238, 242, 0) 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.entra.luz-dentro .item::before, .entra.luz-dentro .item::after { opacity: 1; }
+.item dt {
+  display: flex; flex-direction: column; align-items: flex-start;
+  font-size: clamp(21px, 1.75vw, 25px); font-stretch: var(--largo); font-weight: 560; line-height: 1.12; letter-spacing: -0.02em;
+}
+.item dd { margin-top: 12px; color: var(--apoio); max-width: 40ch; }
+.icone {
+  width: 48px; height: 48px; margin-bottom: clamp(22px, 2.4vw, 32px);
+  fill: none; stroke: url(#g-cromo-48); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform .5s var(--saida);
+}
+.item:hover .icone { transform: translate3d(0, -3px, 0); }
+.extras { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 12px; margin-top: 34px; }
+/* O opcional fica fora da moldura e tracejado, para não se confundir com o que vem no pacote. */
+.extra { background: none; border: 1px dashed var(--tracejado); }
+.extra-selo {
+  position: absolute; left: clamp(18px, 1.8vw, 24px); top: 0; transform: translate3d(0, -50%, 0);
+  display: inline-flex; align-items: center; min-height: 34px; padding: 0 16px;
+  background: var(--fundo); border: 1px dashed var(--tracejado); border-radius: 999px;
+  color: var(--tinta); font-size: 15px; font-stretch: 100%; font-weight: 600; letter-spacing: .01em; white-space: nowrap;
+}
+.extra dd { max-width: 52ch; }
+.extra-mais { border-style: solid; border-color: var(--fio); }
+.entra-mais { color: var(--apoio); font-size: clamp(17px, 1.4vw, 19px); max-width: 40ch; }
+.entra-mais strong {
+  display: block; margin-bottom: 12px; color: var(--tinta);
+  font-size: clamp(21px, 1.75vw, 25px); font-stretch: var(--largo); font-weight: 560; line-height: 1.12; letter-spacing: -0.02em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.js .entra .item {
+    opacity: 0; transform: translate3d(0, 28px, 0);
+    transition: opacity .6s var(--saida) calc(var(--i) * 70ms), transform .8s var(--saida) calc(var(--i) * 70ms);
+  }
+  html.js .entra .item.visto { opacity: 1; transform: none; }
+  html.js .entra .icone {
+    stroke-dasharray: 1 2; stroke-dashoffset: 1.02;
+    transition: stroke-dashoffset 1.1s var(--saida) calc(var(--i) * 70ms + 250ms), transform .5s var(--saida);
+  }
+  html.js .entra .item.visto .icone { stroke-dashoffset: 0; }
+  html.js .entra .item.visto:hover .icone { animation: traca .9s var(--saida); }
+}
+@keyframes traca { from { stroke-dashoffset: 1.02; } }
 
 /* ---------- 6. Como funciona ---------- */
 .como { position: relative; padding: clamp(96px, 12vw, 176px) 0; }
 .passos { margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--fio); }
 .passo {
-  display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 4px 24px; align-items: baseline;
+  display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 4px 24px; align-items: start;
   padding: 28px 0; border-bottom: 1px solid var(--fio);
 }
-.passo-num {
-  font-size: 48px; font-stretch: var(--largo); font-weight: 250; line-height: .9; font-variant-numeric: tabular-nums;
-  background: var(--degrade-cromo); -webkit-background-clip: text; background-clip: text; color: transparent;
-}
+.ilus { width: 100%; height: auto; fill: none; stroke: url(#g-cromo-120); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.ilus .ponto { fill: url(#g-cromo-120); stroke: none; }
+.ilus .vazado { fill: var(--fundo); }
+.passo-num { display: block; margin-bottom: 8px; color: var(--fraco); font-size: 15px; font-weight: 600; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
 .passo h3 { font-size: clamp(24px, 2.2vw, 30px); font-stretch: var(--largo); font-weight: 560; line-height: 1.1; letter-spacing: -0.02em; }
-.passo p { margin-top: 10px; color: var(--apoio); max-width: 46ch; font-size: clamp(17px, 1.4vw, 19px); }
+.passo p { margin-top: 10px; color: var(--apoio); max-width: 52ch; font-size: clamp(17px, 1.4vw, 19px); }
 .trilha { display: none; }
 
-.como.rolagem { height: 480vh; padding: 0; }
+.como.rolagem { height: 300vh; padding: 0; }
 .como.rolagem .como-palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .como.rolagem .como-miolo {
   height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
@@ -401,18 +471,27 @@ html.js .abertura-acoes { animation: aparece .9s var(--saida) .8s both; }
   grid-area: 1 / 1; align-self: center;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(28px, 5vw, 88px);
   padding: 0; border: 0;
-  opacity: 0; transform: translate3d(0, 48px, 0);
-  transition: opacity .35s var(--entrada), transform .5s var(--entrada);
+  opacity: 0; transform: translate3d(0, 28px, 0);
+  transition: opacity .2s var(--entrada), transform .3s var(--entrada);
 }
-.como.rolagem .passo.passou { transform: translate3d(0, -48px, 0); }
+.como.rolagem .passo.passou { transform: translate3d(0, -28px, 0); }
 .como.rolagem .passo.ativo {
   opacity: 1; transform: none;
-  transition: opacity .6s var(--saida) .08s, transform .9s var(--saida) .08s;
+  transition: opacity .4s var(--saida) .05s, transform .55s var(--saida) .05s;
 }
-.como.rolagem .passo-num { justify-self: start; font-size: clamp(150px, min(44vh, 30vw), 440px); font-weight: 200; line-height: .8; letter-spacing: -0.04em; transform: translate3d(0, 14%, 0); transition: transform .9s var(--saida); }
-.como.rolagem .passo.ativo .passo-num { transform: none; }
+/* O desenho se traça a cada passo que entra; o traço é herdado pelas linhas do svg. */
+.como.rolagem .ilus {
+  justify-self: start; width: clamp(200px, min(46vh, 30vw), 420px); stroke-width: 1.3;
+  filter: drop-shadow(0 0 12px rgba(233, 238, 242, .12));
+  stroke-dasharray: 1 2; stroke-dashoffset: 1.02; transform: scale(.94);
+  transition: stroke-dashoffset .2s var(--entrada), transform .3s var(--entrada);
+}
+.como.rolagem .passo.ativo .ilus { stroke-dashoffset: 0; transform: none; transition: stroke-dashoffset .9s var(--saida) .08s, transform .6s var(--saida) .05s; }
+.como.rolagem .ilus .ponto { opacity: 0; transition: opacity .2s; }
+.como.rolagem .passo.ativo .ilus .ponto { opacity: 1; transition: opacity .35s var(--saida) .5s; }
+.como.rolagem .passo-num { margin-bottom: 16px; }
 .como.rolagem .passo h3 { font-size: clamp(34px, 3.8vw, 60px); line-height: 1.02; letter-spacing: -0.03em; }
-.como.rolagem .passo p { margin-top: 18px; font-size: clamp(18px, 1.5vw, 21px); max-width: 34ch; }
+.como.rolagem .passo p { margin-top: 18px; font-size: clamp(18px, 1.5vw, 21px); max-width: 40ch; }
 .como.rolagem .trilha { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .trilha span { display: grid; gap: 12px; }
 .trilha i { position: relative; height: 2px; border-radius: 2px; background: var(--fio-forte); overflow: hidden; }
@@ -561,14 +640,14 @@ html.js .abertura-acoes { animation: aparece .9s var(--saida) .8s both; }
 @media (max-width: 1100px) {
   .cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cartao { min-height: 240px; }
+  .itens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .trabalho { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
   .trabalho-desc { grid-column: 1; grid-row: 2; }
   .trabalho-estado { grid-column: 2; grid-row: 1 / span 2; }
   .trabalho-link { grid-column: 3; grid-row: 1 / span 2; }
 }
 @media (max-width: 860px) {
-  .entra-grade, .perguntas-grade, .fim-grade { grid-template-columns: 1fr; }
-  .entra-mais { grid-column: 1; }
+  .perguntas-grade, .fim-grade, .extras { grid-template-columns: 1fr; }
   .perguntas.conversa-viva .conversa { grid-column: 1; }
   .perguntas-prontas { display: flex; flex-wrap: wrap; gap: 8px; border: 0; }
   .perguntas-prontas li { border: 0; }
@@ -632,8 +711,14 @@ html.js .abertura-acoes { animation: aparece .9s var(--saida) .8s both; }
   .troca-pergunta { max-width: 92%; font-size: 16px; }
   .troca-resposta { max-width: 100%; padding: 12px 18px 16px; }
   .conversa-convite { padding: 10px 18px; border-radius: 20px; font-size: 15.5px; }
-  .passo { grid-template-columns: 52px minmax(0, 1fr); gap: 4px 16px; }
-  .passo-num { font-size: 40px; }
+  .pacote { padding-inline: 10px; padding-bottom: 10px; }
+  .pacote-rotulo { left: 18px; }
+  /* Ícone ao lado do título: a pilha de blocos fica mais curta no celular. */
+  .item dt { flex-direction: row; align-items: center; gap: 14px; }
+  .icone { width: 36px; height: 36px; margin: 0; }
+  .extra { padding-top: 30px; }
+  .extra-mais { display: flex; align-items: flex-start; gap: 14px; padding-top: 26px; }
+  .passo { grid-template-columns: 48px minmax(0, 1fr); gap: 4px 16px; }
   .formulario { border-radius: 20px; }
   .botao-form { width: 100%; }
   .rodape-linha { flex-direction: column; align-items: flex-start; }

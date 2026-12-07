@@ -231,34 +231,44 @@
 
   <!-- 5. O que entra -->
   <section class="secao entra" id="o-que-entra" aria-labelledby="entra-titulo">
-    <div class="miolo entra-grade">
-      <div class="cabeca">
+    <div class="miolo">
+      <div class="cabeca entra-cabeca">
         <h2 id="entra-titulo">O que entra</h2>
         <p>Você recebe a página pronta e no ar, sem precisar contratar mais ninguém.</p>
       </div>
-      <dl class="itens">
-        <div class="item">
-          <dt>Textos da página</dt>
-          <dd>Eu escrevo o que vai na página, a partir do que você me conta do negócio.</dd>
+      <div class="pacote">
+        <h3 class="pacote-rotulo"><span class="marca-estado acesa" aria-hidden="true"></span>No pacote</h3>
+        <dl class="itens">
+          <div class="item" style="--i:0">
+            <dt><svg class="icone" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M10 14h28M10 22h28M10 30h18"/><path pathLength="1" d="M33 25v10"/></svg>Textos da página</dt>
+            <dd>Eu escrevo o que vai na página, a partir do que você me conta do negócio.</dd>
+          </div>
+          <div class="item" style="--i:1">
+            <dt><svg class="icone" viewBox="0 0 48 48" aria-hidden="true"><circle pathLength="1" cx="24" cy="21" r="13"/><path pathLength="1" d="M24 8c-5.5 4-5.5 22 0 26M24 8c5.5 4 5.5 22 0 26M11 21h26"/><path pathLength="1" d="M24 34v6M16 41h16"/></svg>Domínio e hospedagem</dt>
+            <dd>O endereço do site e o lugar onde ele fica no ar.</dd>
+          </div>
+          <div class="item" style="--i:2">
+            <dt><svg class="icone" viewBox="0 0 48 48" aria-hidden="true"><circle pathLength="1" cx="12" cy="13" r="4.5"/><circle pathLength="1" cx="36" cy="13" r="4.5"/><circle pathLength="1" cx="24" cy="36" r="4.5"/><path pathLength="1" d="M16.5 13h15M14.2 17l7.6 15M33.8 17l-7.6 15"/></svg>Integrações</dt>
+            <dd>Botão de WhatsApp, formulário que chega no seu e-mail e o código que mede os anúncios do Instagram e do Google.</dd>
+          </div>
+          <div class="item" style="--i:3">
+            <dt><svg class="icone" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M37.5 19A14.5 14.5 0 0 0 11.6 15.4M11 9v7h7"/><path pathLength="1" d="M10.5 29a14.5 14.5 0 0 0 25.9 3.6M37 39v-7h-7"/><circle pathLength="1" cx="24" cy="24" r="3"/></svg>Manutenção mensal</dt>
+            <dd>Ajustes depois da entrega, cobrados por mês.</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="extras">
+        <dl class="item extra" style="--i:4">
+          <div>
+            <dt><svg class="icone" viewBox="0 0 48 48" aria-hidden="true"><circle pathLength="1" cx="17" cy="19" r="9"/><rect pathLength="1" x="23" y="25" width="15" height="15" rx="2.5"/><path pathLength="1" d="M33 6l7 12H26z"/></svg><span class="extra-selo">Opcional, fora do pacote</span>Identidade visual, se precisar</dt>
+            <dd>Logo, cores e fontes do negócio, para quem ainda não tem marca. Aumenta o prazo de entrega; o prazo novo vem na proposta.</dd>
+          </div>
+        </dl>
+        <div class="item extra extra-mais" style="--i:5">
+          <svg class="icone" viewBox="0 0 48 48" aria-hidden="true"><rect pathLength="1" x="16" y="8" width="22" height="28" rx="2.5"/><path pathLength="1" d="M11 14v24.5a2.5 2.5 0 0 0 2.5 2.5H31"/><path pathLength="1" d="M21 16h12M21 22h12M21 28h7"/></svg>
+          <p class="entra-mais"><strong>Precisa de mais de uma página?</strong> Também faço sites com mais páginas.</p>
         </div>
-        <div class="item">
-          <dt>Domínio e hospedagem</dt>
-          <dd>O endereço do site e o lugar onde ele fica no ar.</dd>
-        </div>
-        <div class="item">
-          <dt>Integrações</dt>
-          <dd>Botão de WhatsApp, formulário que chega no seu e-mail e o código que mede os anúncios do Instagram e do Google.</dd>
-        </div>
-        <div class="item">
-          <dt>Manutenção mensal</dt>
-          <dd>Ajustes depois da entrega, cobrados por mês.</dd>
-        </div>
-        <div class="item item-a-parte">
-          <dt>Identidade visual, se precisar</dt>
-          <dd>Logo, cores e fontes do negócio, para quem ainda não tem marca. Aumenta o prazo de entrega; o prazo novo vem na proposta.</dd>
-        </div>
-      </dl>
-      <p class="entra-mais">Precisa de mais de uma página? Também faço sites com mais páginas.</p>
+      </div>
     </div>
   </section>
 
@@ -269,38 +279,73 @@
         <h2 id="como-titulo">Como funciona</h2>
         <ol class="passos">
           <li class="passo">
-            <span class="passo-num" aria-hidden="true">1</span>
+            <svg class="ilus" viewBox="0 0 120 120" aria-hidden="true">
+              <path pathLength="1" d="M22 22h52a10 10 0 0 1 10 10v24a10 10 0 0 1-10 10H46L32 78V66H22a10 10 0 0 1-10-10V32a10 10 0 0 1 10-10Z"/>
+              <path pathLength="1" d="M26 37h44M26 48h30"/>
+              <path pathLength="1" d="M64 74h34a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8h-2v10L84 102H64a8 8 0 0 1-8-8V82a8 8 0 0 1 8-8Z"/>
+              <circle class="ponto" cx="71" cy="88" r="2.2"/><circle class="ponto" cx="81" cy="88" r="2.2"/><circle class="ponto" cx="91" cy="88" r="2.2"/>
+            </svg>
             <div class="passo-texto">
+              <span class="passo-num" aria-hidden="true">01</span>
               <h3>Conversa no WhatsApp</h3>
-              <p>Você me conta do seu negócio e do que precisa.</p>
+              <p>Você me conta do negócio, de quem é o seu cliente e do que a página precisa fazer. Se já tiver logo, fotos ou textos, manda junto.</p>
             </div>
           </li>
           <li class="passo">
-            <span class="passo-num" aria-hidden="true">2</span>
+            <svg class="ilus" viewBox="0 0 120 120" aria-hidden="true">
+              <path pathLength="1" d="M34 12h38l18 18v76a4 4 0 0 1-4 4H34a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4Z"/>
+              <path pathLength="1" d="M72 12v14a4 4 0 0 0 4 4h14"/>
+              <path pathLength="1" d="M41 46h38M41 57h38M41 68h24M41 94h16"/>
+              <circle pathLength="1" cx="75" cy="91" r="10"/>
+              <path pathLength="1" d="m70 91 3.6 3.6L80.5 87"/>
+            </svg>
             <div class="passo-texto">
+              <span class="passo-num" aria-hidden="true">02</span>
               <h3>Proposta</h3>
               <p>Você recebe a proposta com o que entra, o prazo e o valor. Se tiver identidade visual, o prazo já conta com ela.</p>
             </div>
           </li>
           <li class="passo">
-            <span class="passo-num" aria-hidden="true">3</span>
+            <svg class="ilus" viewBox="0 0 120 120" aria-hidden="true">
+              <rect pathLength="1" x="10" y="20" width="100" height="74" rx="7"/>
+              <path pathLength="1" d="M10 33h100"/>
+              <circle class="ponto" cx="19" cy="26.5" r="2"/><circle class="ponto" cx="26" cy="26.5" r="2"/><circle class="ponto" cx="33" cy="26.5" r="2"/>
+              <rect pathLength="1" x="20" y="43" width="42" height="9" rx="2"/>
+              <path pathLength="1" d="M20 61h34M20 69h26"/>
+              <rect pathLength="1" x="20" y="77" width="24" height="9" rx="4.5"/>
+              <rect pathLength="1" x="70" y="43" width="30" height="43" rx="3"/>
+              <path class="vazado" pathLength="1" d="M82 72v30l7.5-7 6.5 13.5 5.5-2.6-6.4-13.2H105Z"/>
+            </svg>
             <div class="passo-texto">
+              <span class="passo-num" aria-hidden="true">03</span>
               <h3>Layout para aprovar</h3>
-              <p>Você vê a página antes de ela ir ao ar e pede ajustes à vontade, até aprovar.</p>
+              <p>Você vê a página antes de ela ir ao ar e pede ajustes à vontade, até aprovar. Depois da aprovação, os ajustes são de texto e imagem.</p>
             </div>
           </li>
           <li class="passo">
-            <span class="passo-num" aria-hidden="true">4</span>
+            <svg class="ilus" viewBox="0 0 120 120" aria-hidden="true">
+              <circle pathLength="1" cx="60" cy="60" r="34"/>
+              <path pathLength="1" d="M60 26c-15 10-15 58 0 68M60 26c15 10 15 58 0 68M26 60h68M30.5 44h59M30.5 76h59"/>
+              <ellipse pathLength="1" cx="60" cy="60" rx="54" ry="15" transform="rotate(-20 60 60)"/>
+              <circle class="ponto" cx="110.7" cy="41.5" r="3.4"/>
+            </svg>
             <div class="passo-texto">
+              <span class="passo-num" aria-hidden="true">04</span>
               <h3>No ar</h3>
-              <p>De 7 a 15 dias, do primeiro contato até a página no ar.</p>
+              <p>De 7 a 15 dias, do primeiro contato até a página no ar, com domínio, hospedagem, botão de WhatsApp e formulário funcionando.</p>
             </div>
           </li>
           <li class="passo">
-            <span class="passo-num" aria-hidden="true">5</span>
+            <svg class="ilus" viewBox="0 0 120 120" aria-hidden="true">
+              <path pathLength="1" d="M96 50a37 37 0 0 0-65.5-15M28 21v14h14"/>
+              <path pathLength="1" d="M24 70a37 37 0 0 0 65.5 15M92 99V85H78"/>
+              <path pathLength="1" d="M46 44v32M60 44v32M74 44v32"/>
+              <circle class="vazado" pathLength="1" cx="46" cy="52" r="4.5"/><circle class="vazado" pathLength="1" cx="60" cy="67" r="4.5"/><circle class="vazado" pathLength="1" cx="74" cy="57" r="4.5"/>
+            </svg>
             <div class="passo-texto">
+              <span class="passo-num" aria-hidden="true">05</span>
               <h3>Manutenção</h3>
-              <p>Ajustes depois da entrega, cobrados por mês.</p>
+              <p>Depois da entrega, os ajustes continuam comigo, cobrados por mês. Você pede e eu faço, sem precisar mexer em nada.</p>
             </div>
           </li>
         </ol>
@@ -435,6 +480,9 @@
 </footer>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Cromo dos ícones em coordenadas do desenho: com objectBoundingBox, uma linha reta não teria altura e sumiria. -->
+  <linearGradient id="g-cromo-48" gradientUnits="userSpaceOnUse" x1="0" y1="6" x2="0" y2="42"><stop offset=".1" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#D5DCE2"/><stop offset=".65" stop-color="#9AA5AF"/><stop offset=".95" stop-color="#E9EEF2"/></linearGradient>
+  <linearGradient id="g-cromo-120" gradientUnits="userSpaceOnUse" x1="0" y1="12" x2="0" y2="110"><stop offset=".1" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#D5DCE2"/><stop offset=".65" stop-color="#9AA5AF"/><stop offset=".95" stop-color="#E9EEF2"/></linearGradient>
   <symbol id="i-conversa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11.2l-4.4 3.7a.5.5 0 0 1-.8-.4V16a2 2 0 0 1-2-2V6.5A2.5 2.5 0 0 1 6.5 4Z"/><path d="M8.5 9h7M8.5 12h4.5"/></symbol>
   <symbol id="i-saida" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 16 16 8M9.5 8H16v6.5"/></symbol>
   <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" stroke="none"/></symbol>
