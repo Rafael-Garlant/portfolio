@@ -12,7 +12,6 @@ const CONFIG = {
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const limitar = (v, a, b) => Math.min(b, Math.max(a, v));
   const mmReduz = matchMedia('(prefers-reduced-motion: reduce)');
-  const mmMouse = matchMedia('(hover: hover) and (pointer: fine)');
   let reduz = mmReduz.matches;
 
   /* ---------- Links e textos a partir do CONFIG ---------- */
@@ -311,41 +310,168 @@ const CONFIG = {
     }, { passive: true });
   })();
 
-  /* ---------- Trabalhos: imagem que acompanha o mouse ---------- */
-  const lista = $('.lista-trabalhos');
-  const flutuante = $('.previa-flutuante');
-  const previas = $$('[data-previa-img]', flutuante);
-  (() => {
-    const alvo = { x: 0, y: 0 }, pos = { x: 0, y: 0 };
-    let rodando = false, ultimo = 0, atual = '';
+  /* ---------- Trabalhos: galeria presa à rolagem e a página que desce na janela ---------- */
+  const trabalhos = (() => {
+    const secao = $('.trabalhos');
+    const miolo = $('.trabalhos-miolo', secao);
+    const trilho = $('.trabalhos-trilho', secao);
+    const lista = $('.lista-trabalhos', secao);
+    const itens = $$('.trabalho', lista);
+    const doisDigitos = (v) => String(v).padStart(2, '0');
+
+    const progresso = document.createElement('div');
+    progresso.className = 'trabalhos-progresso';
+    progresso.setAttribute('aria-hidden', 'true');
+    progresso.innerHTML = '<span class="trabalhos-contador"><b>01</b> / ' + doisDigitos(itens.length) + '</span>' +
+      '<span class="trabalhos-barra">' + '<i><em></em></i>'.repeat(itens.length) + '</span>';
+    miolo.append(progresso);
+    const contador = $('b', progresso);
+    const barras = $$('em', progresso);
+
+    const paginas = itens.map((li) => ({
+      img: $('.janela-pagina', li), tela: $('.janela-tela', li), polegar: $('.janela-rolagem i', li),
+      pos: 0, vel: 0, fase: 'espera', relogio: 0
+    }));
+    let modo = '', distancia = 0, centros = [], naTela = false;
+    let posicao = 0, sobMouse = -1, comFoco = -1, ativo = -1;
+    let rodando = false, ultimo = 0, quadro = 0;
+
+    function medir() {
+      centros = itens.map((li) => li.offsetLeft + li.offsetWidth / 2);
+      if (modo !== 'presa') { distancia = 0; secao.style.height = ''; return; }
+      distancia = Math.max(0, trilho.scrollWidth - miolo.clientWidth);
+      secao.style.height = innerHeight + distancia + 'px';
+    }
+
+    // O ponto de foco anda do primeiro ao último cartão junto com o progresso; vale o cartão mais perto dele.
+    function seguir(p) {
+      const alvo = centros[0] + p * (centros[centros.length - 1] - centros[0]);
+      let k = 0;
+      centros.forEach((c, i) => { if (Math.abs(c - alvo) < Math.abs(centros[k] - alvo)) k = i; });
+      barras.forEach((b, i) => { b.style.transform = 'scaleX(' + limitar(p * itens.length - i, 0, 1).toFixed(3) + ')'; });
+      if (k !== posicao) { posicao = k; contador.textContent = doisDigitos(k + 1); }
+      marcar();
+    }
+
+    function rolar() {
+      if (modo !== 'presa') return;
+      const r = secao.getBoundingClientRect();
+      if (r.bottom <= 0 || r.top >= innerHeight) return;
+      const p = limitar(-r.top / Math.max(1, secao.offsetHeight - innerHeight), 0, 1);
+      trilho.style.transform = 'translate3d(' + (-p * distancia).toFixed(1) + 'px,0,0)';
+      seguir(p);
+    }
+
+    const progressoLado = () => limitar(lista.scrollLeft / Math.max(1, lista.scrollWidth - lista.clientWidth), 0, 1);
+    let pedidoLado = 0;
+    lista.addEventListener('scroll', () => {
+      if (modo !== 'lado' || pedidoLado) return;
+      pedidoLado = requestAnimationFrame(() => { pedidoLado = 0; seguir(progressoLado()); });
+    }, { passive: true });
+
+    function marcar() {
+      const k = modo ? (comFoco >= 0 ? comFoco : sobMouse >= 0 ? sobMouse : posicao) : -1;
+      if (k === ativo) return;
+      ativo = k;
+      itens.forEach((li, i) => li.classList.toggle('ativo', i === k));
+      if (k >= 0) { const g = paginas[k]; g.fase = g.pos > 0 ? 'volta' : 'espera'; g.relogio = 0; g.vel = 0; }
+      ligar();
+    }
+
+    const deveDescer = () => ativo >= 0 && naTela && !document.hidden;
+    const voltar = (g, dt) => { g.pos -= g.pos * (1 - Math.pow(0.015, dt)); if (g.pos < 0.5) g.pos = 0; };
+
+    function pintar(g, curso) {
+      g.img.style.transform = g.pos ? 'translate3d(0,' + (-g.pos).toFixed(1) + 'px,0)' : '';
+      const fatia = Math.min(1, g.tela.clientHeight / Math.max(1, g.img.offsetHeight));
+      g.polegar.style.height = (fatia * 100).toFixed(2) + '%';
+      g.polegar.style.transform = 'translate3d(0,' + (curso ? (g.pos / curso) * ((1 - fatia) / fatia) * 100 : 0).toFixed(2) + '%,0)';
+    }
+
+    // Desce devagar até o fim da página, para um pouco, volta ao topo e recomeça.
     function passo(t) {
       const dt = Math.min(0.05, (t - (ultimo || t)) / 1000);
       ultimo = t;
-      const k = 1 - Math.pow(0.001, dt);
-      pos.x += (alvo.x - pos.x) * k; pos.y += (alvo.y - pos.y) * k;
-      flutuante.style.transform = 'translate3d(' + pos.x.toFixed(1) + 'px,' + pos.y.toFixed(1) + 'px,0)';
-      if (flutuante.classList.contains('visivel') || Math.abs(alvo.x - pos.x) > 0.5) requestAnimationFrame(passo);
+      let segue = false;
+      paginas.forEach((g, i) => {
+        const curso = Math.max(0, g.img.offsetHeight - g.tela.clientHeight);
+        if (i === ativo && deveDescer()) {
+          segue = true;
+          if (g.fase === 'espera') { g.relogio += dt; if (g.relogio > 0.8) { g.fase = 'desce'; g.vel = 0; } }
+          else if (g.fase === 'desce') {
+            const maxima = Math.max(150, curso / 12);
+            g.vel = Math.min(maxima, g.vel + maxima * 1.5 * dt);
+            g.pos = Math.min(curso, g.pos + g.vel * dt);
+            if (g.pos >= curso) { g.fase = 'fim'; g.relogio = 0; }
+          } else if (g.fase === 'fim') { g.relogio += dt; if (g.relogio > 1.6) g.fase = 'volta'; }
+          else { voltar(g, dt); if (!g.pos) { g.fase = 'espera'; g.relogio = 0; } }
+        } else if (g.pos) {
+          voltar(g, dt);
+          segue = true;
+        } else return;
+        pintar(g, curso);
+      });
+      if (segue) quadro = requestAnimationFrame(passo);
       else rodando = false;
     }
-    lista.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse' || !mmMouse.matches || reduz) return;
-      const item = e.target.closest('.trabalho');
-      if (!item) return;
-      const w = flutuante.offsetWidth, h = flutuante.offsetHeight;
-      // Fica à direita do cursor; perto da borda, passa para a esquerda.
-      alvo.x = e.clientX + 32 + w > innerWidth ? e.clientX - w - 32 : e.clientX + 32;
-      alvo.y = limitar(e.clientY - h / 2, 80, innerHeight - h - 16);
-      if (!flutuante.classList.contains('visivel')) { pos.x = alvo.x; pos.y = alvo.y; flutuante.classList.add('visivel'); }
-      if (item.dataset.previa !== atual) {
-        atual = item.dataset.previa;
-        previas.forEach((p) => p.classList.toggle('ativo', p.dataset.previaImg === atual));
+
+    function ligar() {
+      if (rodando || !(deveDescer() || paginas.some((g) => g.pos))) return;
+      rodando = true; ultimo = 0; quadro = requestAnimationFrame(passo);
+    }
+
+    function modos() {
+      modo = reduz ? '' : innerWidth > 760 && innerHeight >= 560 ? 'presa' : 'lado';
+      secao.classList.toggle('presa', modo === 'presa');
+      secao.classList.toggle('lado', modo === 'lado');
+      trilho.style.transform = '';
+      if (!modo) {
+        cancelAnimationFrame(quadro); rodando = false;
+        paginas.forEach((g) => { g.pos = 0; pintar(g, 0); });
       }
-      if (!rodando) { rodando = true; ultimo = 0; requestAnimationFrame(passo); }
+      medir();
+      posicao = -1; ativo = -2;
+      if (modo === 'lado') seguir(progressoLado());
+      else if (modo === 'presa') { seguir(0); rolar(); }
+      else marcar();
+    }
+
+    itens.forEach((li, i) => {
+      li.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { sobMouse = i; marcar(); } });
+      li.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { sobMouse = -1; marcar(); } });
     });
-    lista.addEventListener('pointerleave', () => { flutuante.classList.remove('visivel'); atual = ''; });
+    lista.addEventListener('focusin', (e) => {
+      const i = itens.indexOf(e.target.closest('.trabalho'));
+      if (i < 0) return;
+      comFoco = i; marcar();
+      if (modo !== 'presa') return;
+      // Depois do foco, a página rola até o ponto em que esse cartão fica no meio da galeria.
+      requestAnimationFrame(() => {
+        const x = limitar(centros[i] - miolo.offsetLeft - miolo.clientWidth / 2, 0, distancia);
+        const inicio = secao.getBoundingClientRect().top + scrollY;
+        scrollTo({ top: inicio + (distancia ? x / distancia : 0) * (secao.offsetHeight - innerHeight), behavior: reduz ? 'auto' : 'smooth' });
+      });
+    });
+    lista.addEventListener('focusout', (e) => { if (!lista.contains(e.relatedTarget)) { comFoco = -1; marcar(); } });
+
+    // As janelas à direita, fora da tela, só carregariam ao entrar; perto da seção, carregam todas.
+    new IntersectionObserver((ent, vigia) => {
+      if (!ent[ent.length - 1].isIntersecting) return;
+      paginas.forEach((g) => { g.img.loading = 'eager'; });
+      vigia.disconnect();
+    }, { rootMargin: '100% 0px' }).observe(secao);
+    new IntersectionObserver((ent) => { naTela = ent[ent.length - 1].isIntersecting; ligar(); }).observe(secao);
+    document.addEventListener('visibilitychange', ligar);
+    let espera = 0;
+    new ResizeObserver(() => {
+      cancelAnimationFrame(espera);
+      espera = requestAnimationFrame(() => { medir(); rolar(); });
+    }).observe(lista);
+
+    return { modos, rolar };
   })();
 
-  /* ---------- Efeitos ligados à rolagem: virada, faixa e Como funciona ---------- */
+  /* ---------- Efeitos ligados à rolagem: virada, faixa, Trabalhos e Como funciona ---------- */
   const virada = $('.virada');
   const palavras = [];
   // Cada palavra da virada vira um span; a versão acesa fica por cima e só muda de opacidade.
@@ -380,6 +506,7 @@ const CONFIG = {
     if (reduz) { trilho.style.transform = ''; }
     passoAtual = -1; acesas = -1;
     if (!comoLigado) passos.forEach((p) => p.classList.remove('ativo', 'passou'));
+    trabalhos.modos();
     atualizar();
   }
 
@@ -403,6 +530,8 @@ const CONFIG = {
     if (rf.bottom > 0 && rf.top < vh) {
       trilho.style.transform = 'translate3d(' + (-(vh - rf.top) * 0.35).toFixed(1) + 'px,0,0)';
     }
+
+    trabalhos.rolar();
 
     if (como.classList.contains('rolagem')) {
       const rc = como.getBoundingClientRect();

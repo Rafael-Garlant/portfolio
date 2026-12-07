@@ -27,6 +27,12 @@
   --item-raio: 18px;
   --luz-borda: rgba(233, 238, 242, .7);
   --tracejado: rgba(255, 255, 255, .3);
+  /* Trabalhos: a janela de navegador que mostra cada página. */
+  --janela-raio: 16px;
+  --janela-barra: #141418;
+  --janela-sombra: 0 40px 90px -36px rgba(0, 0, 0, .9);
+  --janela-borda-acesa: rgba(233, 238, 242, .42);
+  --janela-veu: rgba(10, 10, 11, .45);
   --fio: rgba(255, 255, 255, .09);
   --fio-forte: rgba(255, 255, 255, .16);
   --degrade-cromo: linear-gradient(180deg, #FFFFFF 10%, #D5DCE2 42%, #8E99A4 60%, #E9EEF2 92%);
@@ -309,65 +315,100 @@ html.js .abertura-acoes { animation: aparece .9s var(--saida) .8s both; }
 .marca-estado.acesa { border-color: var(--cromo); background: var(--cromo); box-shadow: 0 0 12px rgba(233, 238, 242, .6); }
 
 /* ---------- 4. Trabalhos ---------- */
-.lista-trabalhos { margin-top: clamp(48px, 6vw, 80px); border-top: 1px solid var(--fio); }
-.trabalho {
-  position: relative;
-  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 190px 170px; align-items: center; gap: 12px 28px;
-  padding: clamp(24px, 2.6vw, 36px) 0;
-  border-bottom: 1px solid var(--fio);
+/* Sem JavaScript ou com movimento reduzido: grade parada, com o topo de cada página à vista. */
+.trabalhos {
+  --cartao-l: min(clamp(440px, 52vw, 920px), calc((100svh - 300px) * 1.6));
+  /* Margem lateral da página: scroll-padding em % mede a própria lista, não a página. */
+  --calha: max(32px, calc((100vw - 1280px) / 2));
 }
+.lista-trabalhos {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 56px 24px;
+  margin-top: clamp(48px, 6vw, 80px);
+}
+.trabalho { position: relative; display: flex; flex-direction: column; gap: 22px; }
+.janela {
+  order: -1; position: relative; overflow: hidden;
+  background: var(--placa); border: 1px solid var(--fio-forte); border-radius: var(--janela-raio);
+  box-shadow: var(--janela-sombra);
+  transition: border-color .4s var(--saida), transform .7s var(--saida);
+}
+.janela-barra {
+  display: flex; align-items: center; justify-content: center; height: 36px; padding: 0 12px;
+  background: var(--janela-barra); border-bottom: 1px solid var(--fio);
+}
+.janela-endereco {
+  max-width: 100%; padding: 0 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  background: rgba(255, 255, 255, .05); border-radius: 999px;
+  color: var(--apoio); font-size: 13px; line-height: 22px;
+}
+.janela-tela { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--profundo); }
+.janela-pagina { width: 100%; max-width: none; }
+.janela-tela::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--janela-veu); opacity: 0; transition: opacity .5s var(--saida);
+}
+.janela-rolagem {
+  position: absolute; right: 6px; top: 6px; bottom: 6px; width: 3px; border-radius: 3px;
+  background: rgba(255, 255, 255, .1); opacity: 0; transition: opacity .4s var(--saida);
+}
+.janela-rolagem i { position: absolute; left: 0; right: 0; top: 0; height: 20%; border-radius: inherit; background: var(--cromo); }
+.trabalho-info { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 20px; }
 .trabalho-nome {
-  font-size: clamp(30px, 3.6vw, 56px); font-stretch: var(--largo); font-weight: 520;
-  line-height: 1; letter-spacing: -0.03em; color: var(--apoio);
-  transition: transform .6s var(--saida);
+  font-size: clamp(26px, 2.4vw, 38px); font-stretch: var(--largo); font-weight: 540;
+  line-height: 1.05; letter-spacing: -0.025em;
 }
-.trabalho-real .trabalho-nome { color: var(--tinta); }
-.trabalho:hover .trabalho-nome { transform: translate3d(14px, 0, 0); }
-.trabalho-desc { color: var(--apoio); }
-.trabalho-estado { display: flex; align-items: center; gap: 10px; color: var(--apoio); font-size: 15px; }
+.trabalho-desc { grid-column: 1; color: var(--apoio); }
+.trabalho-estado { grid-column: 1; display: flex; align-items: center; gap: 10px; color: var(--apoio); font-size: 15px; }
 .trabalho-real .trabalho-estado { color: var(--tinta); }
 .trabalho-link {
-  justify-self: end; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px;
-  border: 1px solid var(--fio-forte); border-radius: 999px; font-weight: 600; font-size: 15.5px; text-decoration: none;
+  grid-column: 2; grid-row: 1 / span 3;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px;
+  border: 1px solid var(--fio-forte); border-radius: 999px; font-weight: 600; font-size: 15.5px; text-decoration: none; white-space: nowrap;
   transition: background-color .2s, border-color .2s;
 }
-.trabalho-link:hover { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .32); }
-.trabalho-ligado .trabalho-nome { color: var(--tinta); }
-/* A linha inteira do exemplo abre a página. */
-.trabalho-link-esticado::after { content: ""; position: absolute; inset: 0; }
-.trabalho-ligado:hover .trabalho-link { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .32); }
-/* Imagem da Z4U na própria lista: em toque e em tela estreita. Com mouse, ela acompanha o cursor. */
-.trabalho-imagem { grid-column: 1 / -1; order: 5; overflow: hidden; border-radius: 16px; border: 1px solid var(--fio-forte); }
-.trabalho-imagem img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
-.previa-flutuante { display: none; }
+/* O cartão inteiro abre a página. */
+.trabalho-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.trabalho:hover .trabalho-link { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .32); }
+.trabalho:hover .janela { border-color: var(--janela-borda-acesa); }
+.trabalho-link:focus-visible { outline: none; border-color: var(--cromo); box-shadow: 0 0 0 1px var(--cromo); }
+.trabalho:has(.trabalho-link:focus-visible) .janela { border-color: var(--cromo); }
+.trabalhos-progresso { display: none; }
 
-@media (hover: hover) and (pointer: fine) and (min-width: 861px) {
-  html.js .trabalho-imagem {
-    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); border: 0;
-  }
-  html.js .previa-flutuante {
-    display: block; position: fixed; left: 0; top: 0; z-index: 30; pointer-events: none;
-    width: 400px; opacity: 0; transition: opacity .3s var(--entrada);
-    will-change: transform;
-  }
-  html.js .previa-flutuante.visivel { opacity: 1; transition: opacity .45s var(--saida); }
-  .previa-quadro {
-    position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 16px;
-    background: var(--placa); border: 1px solid var(--fio-forte);
-    box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .8);
-    transform: scale(.9); transition: transform .5s var(--saida);
-  }
-  .previa-flutuante.visivel .previa-quadro { transform: none; }
-  .previa-quadro > * { position: absolute; inset: 0; opacity: 0; transition: opacity .35s var(--saida); }
-  .previa-quadro > .ativo { opacity: 1; }
-  .previa-quadro img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  .previa-vazia {
-    display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 24px;
-    background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 14px), var(--placa);
-  }
-  .previa-vazia span { font-size: 26px; font-stretch: var(--largo); font-weight: 560; letter-spacing: -0.02em; line-height: 1.1; }
-  .previa-vazia small { color: var(--apoio); font-size: 15px; }
+/* Com movimento: o cartão em foco acende e a página desce na janela; os outros ficam atrás de um véu. */
+.trabalhos.presa .trabalho:not(.ativo) .janela, .trabalhos.lado .trabalho:not(.ativo) .janela { transform: scale(.97); }
+.trabalhos.presa .trabalho:not(.ativo) .janela-tela::after, .trabalhos.lado .trabalho:not(.ativo) .janela-tela::after { opacity: 1; }
+.trabalho.ativo .janela { border-color: var(--janela-borda-acesa); }
+.trabalho.ativo .janela-pagina { will-change: transform; }
+.trabalho.ativo .janela-rolagem { opacity: 1; }
+.trabalhos.presa .trabalhos-progresso, .trabalhos.lado .trabalhos-progresso { display: flex; align-items: center; gap: 20px; }
+.trabalhos-contador { flex: none; color: var(--fraco); font-size: 15px; font-weight: 600; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+.trabalhos-contador b { color: var(--tinta); font-weight: 600; }
+.trabalhos-barra { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+.trabalhos-barra i { position: relative; height: 2px; border-radius: 2px; background: var(--fio-forte); overflow: hidden; }
+.trabalhos-barra em { position: absolute; inset: 0; background: var(--cromo); transform-origin: left; transform: scaleX(0); }
+
+/* Computador: a seção fica parada e os trabalhos correm de lado com a rolagem. */
+.trabalhos.presa { padding: 0; }
+/* clip, e não hidden: o foco do teclado não consegue rolar o palco por dentro e desalinhar a galeria. */
+.trabalhos.presa .trabalhos-palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
+.trabalhos.presa .trabalhos-miolo {
+  height: 100%; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); gap: clamp(20px, 3vh, 32px);
+  padding: calc(var(--topo) + 20px) 0 clamp(28px, 5vh, 56px);
 }
+.trabalhos.presa .trabalhos-trilho { display: flex; align-items: center; gap: clamp(40px, 5vw, 80px); width: max-content; }
+.trabalhos.presa .cabeca { flex: none; width: clamp(280px, 27vw, 420px); }
+.trabalhos.presa .cabeca h2 { font-size: clamp(40px, 4.6vw, 76px); }
+.trabalhos.presa .lista-trabalhos { display: flex; gap: clamp(32px, 4vw, 64px); margin: 0; }
+.trabalhos.presa .trabalho { flex: none; width: var(--cartao-l); }
+
+/* Celular: os cartões passam de lado com o dedo, com um pedaço do próximo à vista. */
+.trabalhos.lado .lista-trabalhos {
+  display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+  margin-inline: calc(50% - 50vw); padding: 2px calc(50vw - 50%) 4px; scroll-padding-inline: var(--calha);
+}
+.trabalhos.lado .lista-trabalhos::-webkit-scrollbar { display: none; }
+.trabalhos.lado .trabalho { flex: 0 0 min(84%, 560px); scroll-snap-align: start; }
+.trabalhos.lado .trabalhos-progresso { margin-top: 28px; }
 
 /* ---------- 5. O que entra ---------- */
 .entra-cabeca { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 48px; }
@@ -455,7 +496,6 @@ html.js .abertura-acoes { animation: aparece .9s var(--saida) .8s both; }
 .ilus { width: 100%; height: auto; fill: none; stroke: url(#g-cromo-120); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
 .ilus .ponto { fill: url(#g-cromo-120); stroke: none; }
 .ilus .vazado { fill: var(--fundo); }
-.passo-num { display: block; margin-bottom: 8px; color: var(--fraco); font-size: 15px; font-weight: 600; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
 .passo h3 { font-size: clamp(24px, 2.2vw, 30px); font-stretch: var(--largo); font-weight: 560; line-height: 1.1; letter-spacing: -0.02em; }
 .passo p { margin-top: 10px; color: var(--apoio); max-width: 52ch; font-size: clamp(17px, 1.4vw, 19px); }
 .trilha { display: none; }
@@ -489,7 +529,6 @@ html.js .abertura-acoes { animation: aparece .9s var(--saida) .8s both; }
 .como.rolagem .passo.ativo .ilus { stroke-dashoffset: 0; transform: none; transition: stroke-dashoffset .9s var(--saida) .08s, transform .6s var(--saida) .05s; }
 .como.rolagem .ilus .ponto { opacity: 0; transition: opacity .2s; }
 .como.rolagem .passo.ativo .ilus .ponto { opacity: 1; transition: opacity .35s var(--saida) .5s; }
-.como.rolagem .passo-num { margin-bottom: 16px; }
 .como.rolagem .passo h3 { font-size: clamp(34px, 3.8vw, 60px); line-height: 1.02; letter-spacing: -0.03em; }
 .como.rolagem .passo p { margin-top: 18px; font-size: clamp(18px, 1.5vw, 21px); max-width: 40ch; }
 .como.rolagem .trilha { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
@@ -641,10 +680,7 @@ html.js .abertura-acoes { animation: aparece .9s var(--saida) .8s both; }
   .cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cartao { min-height: 240px; }
   .itens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .trabalho { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
-  .trabalho-desc { grid-column: 1; grid-row: 2; }
-  .trabalho-estado { grid-column: 2; grid-row: 1 / span 2; }
-  .trabalho-link { grid-column: 3; grid-row: 1 / span 2; }
+  .trabalhos { --cartao-l: min(70vw, calc((100svh - 300px) * 1.6)); }
 }
 @media (max-width: 860px) {
   .perguntas-grade, .fim-grade, .extras { grid-template-columns: 1fr; }
@@ -656,12 +692,6 @@ html.js .abertura-acoes { animation: aparece .9s var(--saida) .8s both; }
     font-size: 16px; font-stretch: 100%; font-weight: 600; letter-spacing: 0;
   }
   .pergunta-pronta[aria-pressed="true"] { border-color: var(--cromo); }
-  .trabalho { grid-template-columns: minmax(0, 1fr) auto; }
-  .trabalho-nome { grid-column: 1 / -1; }
-  .trabalho-desc { grid-column: 1 / -1; grid-row: auto; }
-  .trabalho-estado { grid-column: 1; grid-row: auto; }
-  .trabalho-link { grid-column: 2; grid-row: auto; }
-  .trabalho-imagem { order: -1; margin-bottom: 8px; }
 }
 
 /* ---------- Celular ---------- */
@@ -719,6 +749,9 @@ html.js .abertura-acoes { animation: aparece .9s var(--saida) .8s both; }
   .extra { padding-top: 30px; }
   .extra-mais { display: flex; align-items: flex-start; gap: 14px; padding-top: 26px; }
   .passo { grid-template-columns: 48px minmax(0, 1fr); gap: 4px 16px; }
+  .trabalhos { --calha: 20px; }
+  .trabalho-info { grid-template-columns: minmax(0, 1fr); }
+  .trabalho-link { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 10px; }
   .formulario { border-radius: 20px; }
   .botao-form { width: 100%; }
   .rodape-linha { flex-direction: column; align-items: flex-start; }
@@ -726,8 +759,7 @@ html.js .abertura-acoes { animation: aparece .9s var(--saida) .8s both; }
 @media (max-width: 380px) {
   .miolo { width: calc(100% - 32px); }
   .titulo { font-size: 33px; }
-  .trabalho { grid-template-columns: 1fr; }
-  .trabalho-link { grid-column: 1; justify-self: start; }
+  .trabalhos { --calha: 16px; }
 }
 
 /* ---------- Movimento reduzido: tudo parado e visível ---------- */

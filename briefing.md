@@ -67,7 +67,7 @@ Respostas da entrevista, para montar o site. Começada em 2026-12-04.
   1. Abertura: nome, frase e botão do WhatsApp. 3D e partículas que reagem ao mouse.
   2. A virada: site não é cartão de visita, uma boa página leva o cliente até o WhatsApp. Texto que se revela com a rolagem.
   3. Para quem: profissionais liberais, negócios locais, cursos e mentorias, construtoras e imobiliárias; cada um leva à sua página de exemplo. Faixa de texto que desliza e cartões que reagem ao mouse.
-  4. Trabalhos: a Z4U, no ar, e as quatro páginas de exemplo, marcadas como exemplo. Imagem que aparece ao passar o mouse.
+  4. Trabalhos: a Z4U, no ar, e as quatro páginas de exemplo, marcadas como exemplo. Desde 07/12, galeria que corre de lado com a rolagem; cada página aparece inteira numa janela e desce sozinha (capturas em `site\img\pagina-<nome>.webp`). Trabalho novo é um bloco `li.trabalho` a mais no HTML.
   5. O que entra: textos da página, domínio e hospedagem, integrações e manutenção mensal; identidade visual à parte, se precisar (07/12); também sites com mais páginas.
   6. Como funciona: conversa no WhatsApp, proposta, layout para aprovar (ajustes à vontade até aprovar), no ar em 7 a 15 dias, manutenção. A parte fica parada e os passos trocam com a rolagem. Desde 07/12, cada passo tem uma ilustração cromada no lugar do número grande, e a troca pede menos rolagem.
   7. Perguntas frequentes: preço (sob consulta), prazo, logo, o que o cliente manda, ajustes e domínio. Desde 07/12 é uma conversa: o visitante toca a pergunta e a resposta chega como mensagem dele; antes era a lista que abre uma por vez, que ele achou padronizada.

@@ -143,88 +143,113 @@
   </section>
 
   <!-- 4. Trabalhos -->
+  <!-- Trabalho novo: copiar um <li class="trabalho"> inteiro; o contador e a trilha se montam sozinhos. -->
   <section class="secao trabalhos" id="trabalhos" aria-labelledby="trabalhos-titulo">
-    <div class="miolo">
-      <div class="cabeca">
-        <h2 id="trabalhos-titulo">Trabalhos</h2>
-        <p>O que já está no ar e o que vem a seguir.</p>
-      </div>
-      <ul class="lista-trabalhos">
-        <li class="trabalho trabalho-real" data-previa="z4u">
-          <figure class="trabalho-imagem">
-            <img src="img/z4u.webp" width="1440" height="900" loading="lazy" decoding="async"
-              alt="Página inicial do site da Z4U: foto escura de uma pessoa de costas numa praça arborizada, com o título Z for you e a frase Vista o caos urbano.">
-          </figure>
-          <h3 class="trabalho-nome">Z4U</h3>
-          <p class="trabalho-desc">Site da Z4U, marca de roupa de rua.</p>
-          <p class="trabalho-estado"><span class="marca-estado acesa" aria-hidden="true"></span>No ar</p>
-          <a class="trabalho-link" href="https://z4uoutfit.com.br/" data-umami-event="Abriu a Z4U" target="_blank" rel="noopener">
-            Abrir o site<span class="so-leitor"> da Z4U (abre em outra aba)</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-saida"/></svg>
-          </a>
-        </li>
-        <li class="trabalho trabalho-ligado" data-previa="consultorio">
-          <figure class="trabalho-imagem">
-            <img src="img/exemplo-consultorio.webp" width="1440" height="900" loading="lazy" decoding="async"
-              alt="Abertura da página de exemplo do consultório: fundo claro, a frase Aqui, a consulta começa pela conversa, o botão Agendar pelo WhatsApp e uma pilha de seixos.">
-          </figure>
-          <h3 class="trabalho-nome">Consultório</h3>
-          <p class="trabalho-desc">Para profissionais liberais</p>
-          <p class="trabalho-estado"><span class="marca-estado" aria-hidden="true"></span>Exemplo</p>
-          <a class="trabalho-link trabalho-link-esticado" href="exemplos/consultorio/index.html" data-umami-event="Abriu exemplo: consultório">
-            Ver a página<span class="so-leitor"> de exemplo do consultório</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-saida"/></svg>
-          </a>
-        </li>
-        <li class="trabalho trabalho-ligado" data-previa="loja">
-          <figure class="trabalho-imagem">
-            <img src="img/exemplo-loja.webp" width="1440" height="900" loading="lazy" decoding="async"
-              alt="Abertura da página de exemplo da loja: fundo claro, a frase Faltou cartolina? A gente leva., o botão Pedir pelo WhatsApp e a fachada ilustrada de uma papelaria.">
-          </figure>
-          <h3 class="trabalho-nome">Loja</h3>
-          <p class="trabalho-desc">Para negócios locais</p>
-          <p class="trabalho-estado"><span class="marca-estado" aria-hidden="true"></span>Exemplo</p>
-          <a class="trabalho-link trabalho-link-esticado" href="exemplos/loja/index.html" data-umami-event="Abriu exemplo: loja">
-            Ver a página<span class="so-leitor"> de exemplo da loja</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-saida"/></svg>
-          </a>
-        </li>
-        <li class="trabalho trabalho-ligado" data-previa="curso">
-          <figure class="trabalho-imagem">
-            <img src="img/exemplo-curso.webp" width="1440" height="900" loading="lazy" decoding="async"
-              alt="Abertura da página de exemplo do curso: fundo escuro, a frase Seu primeiro pão de fermentação natural, o botão Quero me inscrever e um pão redondo ilustrado sobre uma tábua.">
-          </figure>
-          <h3 class="trabalho-nome">Curso</h3>
-          <p class="trabalho-desc">Para cursos e mentorias</p>
-          <p class="trabalho-estado"><span class="marca-estado" aria-hidden="true"></span>Exemplo</p>
-          <a class="trabalho-link trabalho-link-esticado" href="exemplos/curso/index.html" data-umami-event="Abriu exemplo: curso">
-            Ver a página<span class="so-leitor"> de exemplo do curso</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-saida"/></svg>
-          </a>
-        </li>
-        <li class="trabalho trabalho-ligado" data-previa="lancamento">
-          <figure class="trabalho-imagem">
-            <img src="img/exemplo-lancamento.webp" width="1440" height="900" loading="lazy" decoding="async"
-              alt="Abertura da página de exemplo do lançamento: céu de fim de tarde, a frase Todo fim de tarde, da sua varanda, o botão Agendar visita ao decorado e um prédio alto ilustrado com as janelas acesas.">
-          </figure>
-          <h3 class="trabalho-nome">Lançamento de prédio</h3>
-          <p class="trabalho-desc">Para construtoras e imobiliárias</p>
-          <p class="trabalho-estado"><span class="marca-estado" aria-hidden="true"></span>Exemplo</p>
-          <a class="trabalho-link trabalho-link-esticado" href="exemplos/lancamento/index.html" data-umami-event="Abriu exemplo: lançamento">
-            Ver a página<span class="so-leitor"> de exemplo do lançamento de prédio</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-saida"/></svg>
-          </a>
-        </li>
-      </ul>
-    </div>
-    <!-- Imagem que acompanha o mouse na lista (só com mouse). -->
-    <div class="previa-flutuante" aria-hidden="true">
-      <div class="previa-quadro">
-        <img data-previa-img="z4u" src="img/z4u.webp" width="1440" height="900" loading="lazy" decoding="async" alt="">
-        <img data-previa-img="consultorio" src="img/exemplo-consultorio.webp" width="1440" height="900" loading="lazy" decoding="async" alt="">
-        <img data-previa-img="loja" src="img/exemplo-loja.webp" width="1440" height="900" loading="lazy" decoding="async" alt="">
-        <img data-previa-img="curso" src="img/exemplo-curso.webp" width="1440" height="900" loading="lazy" decoding="async" alt="">
-        <img data-previa-img="lancamento" src="img/exemplo-lancamento.webp" width="1440" height="900" loading="lazy" decoding="async" alt="">
+    <div class="trabalhos-palco">
+      <div class="miolo trabalhos-miolo">
+        <div class="trabalhos-trilho">
+          <div class="cabeca">
+            <h2 id="trabalhos-titulo">Trabalhos</h2>
+            <p>O que já está no ar e o que vem a seguir.</p>
+          </div>
+          <ul class="lista-trabalhos">
+            <li class="trabalho trabalho-real">
+              <div class="trabalho-info">
+                <h3 class="trabalho-nome">Z4U</h3>
+                <p class="trabalho-desc">Site da Z4U, marca de roupa de rua.</p>
+                <p class="trabalho-estado"><span class="marca-estado acesa" aria-hidden="true"></span>No ar</p>
+                <a class="trabalho-link" href="https://z4uoutfit.com.br/" data-umami-event="Abriu a Z4U" target="_blank" rel="noopener">
+                  Abrir o site<span class="so-leitor"> da Z4U (abre em outra aba)</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-saida"/></svg>
+                </a>
+              </div>
+              <figure class="janela">
+                <div class="janela-barra" aria-hidden="true"><span class="janela-endereco">z4uoutfit.com.br</span></div>
+                <div class="janela-tela">
+                  <img class="janela-pagina" src="img/pagina-z4u.webp" width="960" height="3173" loading="lazy" decoding="async"
+                    alt="O site da Z4U de cima a baixo: foto escura com o título Z for you, a frase da marca, fotos das camisetas na rua e o aviso Em breve.">
+                  <span class="janela-rolagem" aria-hidden="true"><i></i></span>
+                </div>
+              </figure>
+            </li>
+            <li class="trabalho">
+              <div class="trabalho-info">
+                <h3 class="trabalho-nome">Consultório</h3>
+                <p class="trabalho-desc">Para profissionais liberais</p>
+                <p class="trabalho-estado"><span class="marca-estado" aria-hidden="true"></span>Exemplo</p>
+                <a class="trabalho-link" href="exemplos/consultorio/index.html" data-umami-event="Abriu exemplo: consultório">
+                  Ver a página<span class="so-leitor"> de exemplo do consultório</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-saida"/></svg>
+                </a>
+              </div>
+              <figure class="janela">
+                <div class="janela-barra" aria-hidden="true"><span class="janela-endereco">Seixo Odontologia · exemplo</span></div>
+                <div class="janela-tela">
+                  <img class="janela-pagina" src="img/pagina-consultorio.webp" width="960" height="3953" loading="lazy" decoding="async"
+                    alt="A página de exemplo do consultório de cima a baixo: a frase Aqui, a consulta começa pela conversa, os tratamentos, quem atende, a primeira consulta, o mapa e as perguntas.">
+                  <span class="janela-rolagem" aria-hidden="true"><i></i></span>
+                </div>
+              </figure>
+            </li>
+            <li class="trabalho">
+              <div class="trabalho-info">
+                <h3 class="trabalho-nome">Loja</h3>
+                <p class="trabalho-desc">Para negócios locais</p>
+                <p class="trabalho-estado"><span class="marca-estado" aria-hidden="true"></span>Exemplo</p>
+                <a class="trabalho-link" href="exemplos/loja/index.html" data-umami-event="Abriu exemplo: loja">
+                  Ver a página<span class="so-leitor"> de exemplo da loja</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-saida"/></svg>
+                </a>
+              </div>
+              <figure class="janela">
+                <div class="janela-barra" aria-hidden="true"><span class="janela-endereco">Lápis-Lazúli Papelaria · exemplo</span></div>
+                <div class="janela-tela">
+                  <img class="janela-pagina" src="img/pagina-loja.webp" width="960" height="3935" loading="lazy" decoding="async"
+                    alt="A página de exemplo da loja de cima a baixo: a fachada ilustrada da papelaria, o que tem na loja, o embrulho de presente, como pedir, o mapa e as perguntas.">
+                  <span class="janela-rolagem" aria-hidden="true"><i></i></span>
+                </div>
+              </figure>
+            </li>
+            <li class="trabalho">
+              <div class="trabalho-info">
+                <h3 class="trabalho-nome">Curso</h3>
+                <p class="trabalho-desc">Para cursos e mentorias</p>
+                <p class="trabalho-estado"><span class="marca-estado" aria-hidden="true"></span>Exemplo</p>
+                <a class="trabalho-link" href="exemplos/curso/index.html" data-umami-event="Abriu exemplo: curso">
+                  Ver a página<span class="so-leitor"> de exemplo do curso</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-saida"/></svg>
+                </a>
+              </div>
+              <figure class="janela">
+                <div class="janela-barra" aria-hidden="true"><span class="janela-endereco">Levedo Escola de Pão · exemplo</span></div>
+                <div class="janela-tela">
+                  <img class="janela-pagina" src="img/pagina-curso.webp" width="960" height="5900" loading="lazy" decoding="async"
+                    alt="A página de exemplo do curso de cima a baixo: um pão ilustrado sobre fundo escuro, para quem é, as oito aulas, a professora e as perguntas.">
+                  <span class="janela-rolagem" aria-hidden="true"><i></i></span>
+                </div>
+              </figure>
+            </li>
+            <li class="trabalho">
+              <div class="trabalho-info">
+                <h3 class="trabalho-nome">Lançamento de prédio</h3>
+                <p class="trabalho-desc">Para construtoras e imobiliárias</p>
+                <p class="trabalho-estado"><span class="marca-estado" aria-hidden="true"></span>Exemplo</p>
+                <a class="trabalho-link" href="exemplos/lancamento/index.html" data-umami-event="Abriu exemplo: lançamento">
+                  Ver a página<span class="so-leitor"> de exemplo do lançamento de prédio</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-saida"/></svg>
+                </a>
+              </div>
+              <figure class="janela">
+                <div class="janela-barra" aria-hidden="true"><span class="janela-endereco">Edifício Arrebol · exemplo</span></div>
+                <div class="janela-tela">
+                  <img class="janela-pagina" src="img/pagina-lancamento.webp" width="960" height="4801" loading="lazy" decoding="async"
+                    alt="A página de exemplo do lançamento de cima a baixo: o prédio ilustrado ao entardecer, a planta dos apartamentos, a vista de cada andar, o que o prédio tem e o formulário.">
+                  <span class="janela-rolagem" aria-hidden="true"><i></i></span>
+                </div>
+              </figure>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -286,7 +311,6 @@
               <circle class="ponto" cx="71" cy="88" r="2.2"/><circle class="ponto" cx="81" cy="88" r="2.2"/><circle class="ponto" cx="91" cy="88" r="2.2"/>
             </svg>
             <div class="passo-texto">
-              <span class="passo-num" aria-hidden="true">01</span>
               <h3>Conversa no WhatsApp</h3>
               <p>Você me conta do negócio, de quem é o seu cliente e do que a página precisa fazer. Se já tiver logo, fotos ou textos, manda junto.</p>
             </div>
@@ -300,7 +324,6 @@
               <path pathLength="1" d="m70 91 3.6 3.6L80.5 87"/>
             </svg>
             <div class="passo-texto">
-              <span class="passo-num" aria-hidden="true">02</span>
               <h3>Proposta</h3>
               <p>Você recebe a proposta com o que entra, o prazo e o valor. Se tiver identidade visual, o prazo já conta com ela.</p>
             </div>
@@ -317,7 +340,6 @@
               <path class="vazado" pathLength="1" d="M82 72v30l7.5-7 6.5 13.5 5.5-2.6-6.4-13.2H105Z"/>
             </svg>
             <div class="passo-texto">
-              <span class="passo-num" aria-hidden="true">03</span>
               <h3>Layout para aprovar</h3>
               <p>Você vê a página antes de ela ir ao ar e pede ajustes à vontade, até aprovar. Depois da aprovação, os ajustes são de texto e imagem.</p>
             </div>
@@ -330,7 +352,6 @@
               <circle class="ponto" cx="110.7" cy="41.5" r="3.4"/>
             </svg>
             <div class="passo-texto">
-              <span class="passo-num" aria-hidden="true">04</span>
               <h3>No ar</h3>
               <p>De 7 a 15 dias, do primeiro contato até a página no ar, com domínio, hospedagem, botão de WhatsApp e formulário funcionando.</p>
             </div>
@@ -343,7 +364,6 @@
               <circle class="vazado" pathLength="1" cx="46" cy="52" r="4.5"/><circle class="vazado" pathLength="1" cx="60" cy="67" r="4.5"/><circle class="vazado" pathLength="1" cx="74" cy="57" r="4.5"/>
             </svg>
             <div class="passo-texto">
-              <span class="passo-num" aria-hidden="true">05</span>
               <h3>Manutenção</h3>
               <p>Depois da entrega, os ajustes continuam comigo, cobrados por mês. Você pede e eu faço, sem precisar mexer em nada.</p>
             </div>
