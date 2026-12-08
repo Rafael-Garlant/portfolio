@@ -290,18 +290,40 @@ const CONFIG = {
     }, { rootMargin: '0px 0px -12% 0px' });
     blocos.forEach((b) => vigia.observe(b));
 
+    // Uma luz só: dois discos (fundo e borda) que andam por transform, recortados no formato dos blocos.
+    // O recorte é calculado quando a seção muda de tamanho, nunca a cada movimento do mouse.
+    const miolo = $('.miolo', secao);
+    const camada = (classe, lado) => {
+      const c = document.createElement('div'), d = document.createElement('i');
+      c.className = 'luz ' + classe; d.style.width = d.style.height = lado + 'px';
+      c.appendChild(d); c.setAttribute('aria-hidden', 'true'); miolo.appendChild(c);
+      return { c, d, meio: lado / 2 };
+    };
+    const luzFundo = camada('luz-fundo', 680), luzBorda = camada('luz-borda', 520);
+    const retangulo = (x, y, w, h, r) => `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`;
+    const recortar = () => {
+      const raio = parseFloat(getComputedStyle(blocos[0]).borderTopLeftRadius) || 18;
+      const base = miolo.getBoundingClientRect();
+      let fundo = '', borda = '';
+      blocos.forEach((b) => {
+        // Na horizontal o navegador arredonda a borda ao pixel e na vertical não; o anel de 1px imita isso; sai o transform de entrada, que ainda pode estar rodando.
+        const r = b.getBoundingClientRect(), t = new DOMMatrix(getComputedStyle(b).transform);
+        const x = Math.round(r.left - t.m41) - Math.round(base.left), y = r.top - t.m42 - base.top;
+        const w = Math.round(r.right - t.m41) - Math.round(r.left - t.m41), h = r.height;
+        fundo += retangulo(x, y, w, h, raio);
+        borda += retangulo(x, y, w, h, raio) + retangulo(x + 1, y + 1, w - 2, h - 2, raio - 1);
+      });
+      luzFundo.c.style.clipPath = `path('${fundo}')`;
+      luzBorda.c.style.clipPath = `path(evenodd, '${borda}')`;
+    };
+    new ResizeObserver(recortar).observe(miolo);
+
     let pedidoLuz = 0, ex = 0, ey = 0;
-    // A luz do CSS alcança uns 220px; com folga, o bloco mais longe que isso não muda nada à vista e fica sem escrita.
-    const alcance = 600;
     const luz = () => {
       pedidoLuz = 0;
-      // Lê todos os retângulos antes de escrever, para o navegador calcular o layout uma vez só por quadro.
-      const rets = blocos.map((b) => b.getBoundingClientRect());
-      rets.forEach((r, i) => {
-        const dx = Math.max(r.left - ex, 0, ex - r.right), dy = Math.max(r.top - ey, 0, ey - r.bottom);
-        if (dx * dx + dy * dy > alcance * alcance) return;
-        blocos[i].style.setProperty('--mx', (ex - r.left).toFixed(0) + 'px');
-        blocos[i].style.setProperty('--my', (ey - r.top).toFixed(0) + 'px');
+      const r = miolo.getBoundingClientRect();
+      [luzFundo, luzBorda].forEach((l) => {
+        l.d.style.transform = `translate3d(${(ex - r.left - l.meio).toFixed(0)}px, ${(ey - r.top - l.meio).toFixed(0)}px, 0)`;
       });
     };
     secao.addEventListener('pointermove', (e) => {

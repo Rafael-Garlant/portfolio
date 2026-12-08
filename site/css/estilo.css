@@ -463,19 +463,15 @@ html.js .abertura-acoes { animation: aparece .9s var(--saida) .26s both; }
   padding: clamp(22px, 2vw, 28px) clamp(20px, 1.8vw, 26px) clamp(26px, 2.4vw, 32px);
   background: var(--placa); border: 1px solid var(--fio); border-radius: var(--item-raio);
 }
-/* Luz que segue o mouse pela seção inteira: acende o fundo e a borda de cada bloco perto do cursor. */
-.item::before, .item::after {
-  content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
-  opacity: 0; transition: opacity .4s var(--saida);
-}
-.item::before { z-index: -1; background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(233, 238, 242, .08), rgba(233, 238, 242, 0) 65%); }
-.item::after {
-  padding: 1px;
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--luz-borda), rgba(233, 238, 242, 0) 70%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-  mask-composite: exclude;
-}
-.entra.luz-dentro .item::before, .entra.luz-dentro .item::after { opacity: 1; }
+/* Luz que segue o mouse pela seção inteira: acende o fundo e a borda de cada bloco perto do cursor.
+   São duas camadas por cima dos blocos, recortadas no formato deles pelo JS; o disco anda por transform. */
+.entra .miolo { position: relative; }
+.luz { position: absolute; inset: 0; z-index: 1; display: none; pointer-events: none; opacity: 0; transition: opacity .4s var(--saida); }
+.luz i { position: absolute; left: 0; top: 0; will-change: transform; }
+.luz-fundo i { background: radial-gradient(circle closest-side, rgba(233, 238, 242, .08), rgba(233, 238, 242, 0) 65%); }
+.luz-borda i { background: radial-gradient(circle closest-side, var(--luz-borda), rgba(233, 238, 242, 0) 70%); }
+@media (hover: hover) { .luz { display: block; } }
+.entra.luz-dentro .luz { opacity: 1; }
 .item dt {
   display: flex; flex-direction: column; align-items: flex-start;
   font-size: clamp(21px, 1.75vw, 25px); font-stretch: var(--largo); font-weight: 560; line-height: 1.12; letter-spacing: -0.02em;
