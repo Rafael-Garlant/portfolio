@@ -350,15 +350,12 @@ const CONFIG = {
     const trilho = $('.trabalhos-trilho', secao);
     const lista = $('.lista-trabalhos', secao);
     const itens = $$('.trabalho', lista);
-    const doisDigitos = (v) => String(v).padStart(2, '0');
 
     const progresso = document.createElement('div');
     progresso.className = 'trabalhos-progresso';
     progresso.setAttribute('aria-hidden', 'true');
-    progresso.innerHTML = '<span class="trabalhos-contador"><b>01</b> / ' + doisDigitos(itens.length) + '</span>' +
-      '<span class="trabalhos-barra">' + '<i><em></em></i>'.repeat(itens.length) + '</span>';
+    progresso.innerHTML = '<span class="trabalhos-barra">' + '<i><em></em></i>'.repeat(itens.length) + '</span>';
     miolo.append(progresso);
-    const contador = $('b', progresso);
     const barras = $$('em', progresso);
 
     const paginas = itens.map((li) => ({
@@ -382,7 +379,7 @@ const CONFIG = {
       let k = 0;
       centros.forEach((c, i) => { if (Math.abs(c - alvo) < Math.abs(centros[k] - alvo)) k = i; });
       barras.forEach((b, i) => { b.style.transform = 'scaleX(' + limitar(p * itens.length - i, 0, 1).toFixed(3) + ')'; });
-      if (k !== posicao) { posicao = k; contador.textContent = doisDigitos(k + 1); }
+      if (k !== posicao) posicao = k;
       marcar();
     }
 

@@ -330,7 +330,6 @@ html.js .abertura-acoes { animation: aparece .9s var(--saida) .26s both; }
 /* Foco numa linha só, na borda do próprio painel. */
 .publicos .publico:has(.publico-botao:focus-visible) { border-color: var(--cromo); box-shadow: 0 0 0 1px var(--cromo); }
 .publico-rotulo { display: flex; flex-direction: column; gap: 14px; }
-.publico-num, .publico-vertical b { color: var(--fraco); font-size: 15px; font-stretch: 100%; font-weight: 600; letter-spacing: .06em; }
 .publico-sinal, .publico-vertical { display: none; }
 .publico-dentro { display: grid; gap: clamp(24px, 2.6vw, 36px); padding-top: 18px; }
 .publico-frase { max-width: 24ch; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.25; letter-spacing: -0.015em; color: var(--tinta); }
@@ -367,7 +366,7 @@ html.js .publico-botao::before { content: ""; position: absolute; inset: 0; z-in
 html.js .publico.aberto .publico-botao { cursor: default; }
 html.js .publico.aberto .publico-botao::before { pointer-events: none; }
 html.js .publico-vertical {
-  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
   padding: clamp(28px, 3vw, 40px) 0; pointer-events: none; transition: opacity .3s var(--saida) .1s;
 }
 html.js .publico-vertical span {
@@ -454,8 +453,6 @@ html.js .publico.aberto .publico-vertical { opacity: 0; transition: opacity .12s
 .trabalho.ativo .janela-pagina { will-change: transform; }
 .trabalho.ativo .janela-rolagem { opacity: 1; }
 .trabalhos.presa .trabalhos-progresso, .trabalhos.lado .trabalhos-progresso { display: flex; align-items: center; gap: 20px; }
-.trabalhos-contador { flex: none; color: var(--fraco); font-size: 15px; font-weight: 600; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
-.trabalhos-contador b { color: var(--tinta); font-weight: 600; }
 .trabalhos-barra { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
 .trabalhos-barra i { position: relative; height: 2px; border-radius: 2px; background: var(--fio-forte); overflow: hidden; }
 .trabalhos-barra em { position: absolute; inset: 0; background: var(--cromo); transform-origin: left; transform: scaleX(0); }
