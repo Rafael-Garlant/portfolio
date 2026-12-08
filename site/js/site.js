@@ -249,37 +249,40 @@ const CONFIG = {
     secao.addEventListener('pointerleave', () => { alvo.x = alvo.y = 0; mover(); });
   });
 
-  /* ---------- Cartões que reagem ao mouse ---------- */
-  $$('[data-reage]').forEach((cartao) => {
-    const luz = $('.cartao-luz', cartao);
-    const alvo = { rx: 0, ry: 0, x: 0, y: 0 }, pos = { rx: 0, ry: 0, x: 0, y: 0 };
-    let rodando = false, ultimo = 0, dentro = false;
-    function passo(t) {
-      if (!dentro) { rodando = false; return; }
-      const dt = Math.min(0.05, (t - (ultimo || t)) / 1000);
-      ultimo = t;
-      const k = 1 - Math.pow(0.002, dt);
-      for (const c in pos) pos[c] += (alvo[c] - pos[c]) * k;
-      cartao.style.transform = 'perspective(900px) rotateX(' + pos.rx.toFixed(2) + 'deg) rotateY(' + pos.ry.toFixed(2) + 'deg)';
-      luz.style.transform = 'translate3d(' + (pos.x - 220).toFixed(1) + 'px,' + (pos.y - 220).toFixed(1) + 'px,0)';
-      requestAnimationFrame(passo);
+  /* ---------- Para quem: um painel aberto por vez ---------- */
+  (() => {
+    const paineis = $$('.publico');
+    const botoes = paineis.map((p) => $('.publico-botao', p));
+    const celular = matchMedia('(max-width: 760px)');
+    let aberto = -1, espera = 0, ajuste = 0;
+    function abrir(k) {
+      if (k === aberto) return;
+      aberto = k;
+      paineis.forEach((p, i) => {
+        p.classList.toggle('aberto', i === k);
+        botoes[i].setAttribute('aria-expanded', i === k ? 'true' : 'false');
+      });
     }
-    cartao.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse' || reduz) return;
-      const r = cartao.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-      alvo.rx = (0.5 - py) * 7; alvo.ry = (px - 0.5) * 9;
-      alvo.x = e.clientX - r.left; alvo.y = e.clientY - r.top;
-      if (!dentro) { dentro = true; pos.x = alvo.x; pos.y = alvo.y; cartao.classList.add('ativo'); }
-      if (!rodando) { rodando = true; ultimo = 0; requestAnimationFrame(passo); }
+    paineis.forEach((p, i) => {
+      botoes[i].addEventListener('click', () => {
+        abrir(i);
+        if (!celular.matches) return;
+        // No celular o painel de cima fecha e empurra este para o alto; se o nome sair da tela, a página volta até ele.
+        clearTimeout(ajuste);
+        ajuste = setTimeout(() => {
+          if (p.getBoundingClientRect().top < topo.offsetHeight) p.scrollIntoView({ block: 'start', behavior: reduz ? 'auto' : 'smooth' });
+        }, reduz ? 0 : 420);
+      });
+      // Uma pausa curta antes de abrir: passar o mouse de um lado ao outro não abre cada painel do caminho.
+      p.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse' || celular.matches) return;
+        clearTimeout(espera);
+        espera = setTimeout(() => abrir(i), 120);
+      });
+      p.addEventListener('pointerleave', () => clearTimeout(espera));
     });
-    cartao.addEventListener('pointerleave', () => {
-      dentro = false;
-      pos.rx = pos.ry = 0;
-      cartao.classList.remove('ativo');
-      cartao.style.transform = '';
-    });
-  });
+    abrir(Math.max(0, paineis.findIndex((p) => p.classList.contains('aberto'))));
+  })();
 
   /* ---------- O que entra: blocos que aparecem e luz que segue o mouse ---------- */
   (() => {
@@ -508,7 +511,43 @@ const CONFIG = {
     return { modos, rolar };
   })();
 
-  /* ---------- Efeitos ligados à rolagem: virada, faixa, Trabalhos e Como funciona ---------- */
+  /* ---------- Faixa do Para quem: corre sozinha, e a rolagem dá um empurrão ---------- */
+  const faixa = (() => {
+    const caixa = $('.faixa');
+    const trilho = $('.faixa-trilho', caixa);
+    const pecas = trilho.children;
+    let ciclo = 0, x = 0, empurrao = 0, rolagem = scrollY, naTela = false, rodando = false, ultimo = 0, quadro = 0;
+    // O trilho tem os nomes duas vezes: andar a distância entre a primeira peça e a sua cópia fecha o laço sem emenda.
+    const medir = () => { ciclo = pecas[pecas.length / 2].getBoundingClientRect().left - pecas[0].getBoundingClientRect().left; };
+    function passo(t) {
+      const dt = Math.min(0.05, (t - (ultimo || t)) / 1000);
+      ultimo = t;
+      x += ((innerWidth > 760 ? 46 : 26) + empurrao) * dt;
+      empurrao *= Math.pow(0.06, dt);
+      if (ciclo) x = ((x % ciclo) + ciclo) % ciclo;
+      trilho.style.transform = 'translate3d(' + (-x).toFixed(1) + 'px,0,0)';
+      quadro = requestAnimationFrame(passo);
+    }
+    function ligar() {
+      const deve = !reduz && naTela && !document.hidden;
+      if (deve && !rodando) { rodando = true; ultimo = 0; quadro = requestAnimationFrame(passo); }
+      else if (!deve && rodando) { rodando = false; cancelAnimationFrame(quadro); }
+      if (reduz) { x = empurrao = 0; trilho.style.transform = ''; }
+    }
+    addEventListener('scroll', () => {
+      const dy = scrollY - rolagem;
+      rolagem = scrollY;
+      if (rodando) empurrao = limitar(empurrao + dy * 1.2, -900, 1400);
+    }, { passive: true });
+    new IntersectionObserver((ent) => { naTela = ent[ent.length - 1].isIntersecting; ligar(); }).observe(caixa);
+    document.addEventListener('visibilitychange', ligar);
+    // A Archivo chega depois do primeiro desenho e muda a largura dos nomes.
+    new ResizeObserver(medir).observe(trilho);
+    medir();
+    return { ligar };
+  })();
+
+  /* ---------- Efeitos ligados à rolagem: virada, Trabalhos e Como funciona ---------- */
   const virada = $('.virada');
   const palavras = [];
   // Cada palavra da virada vira um span; a versão acesa fica por cima e só muda de opacidade.
@@ -525,9 +564,6 @@ const CONFIG = {
   });
   let acesas = -1;
 
-  const trilho = $('.faixa-trilho');
-  const faixa = $('.faixa');
-
   const como = $('.como');
   const passos = $$('.passo', como);
   const marcas = $$('.trilha span', como);
@@ -540,7 +576,7 @@ const CONFIG = {
     rolagemLigada = !reduz;
     virada.classList.toggle('rolagem', !reduz);
     como.classList.toggle('rolagem', comoLigado);
-    if (reduz) { trilho.style.transform = ''; }
+    faixa.ligar();
     passoAtual = -1; acesas = -1;
     if (!comoLigado) passos.forEach((p) => p.classList.remove('ativo', 'passou'));
     trabalhos.modos();
@@ -563,11 +599,6 @@ const CONFIG = {
         for (let i = de; i < ate; i++) palavras[i].classList.toggle('aceso', i < n);
         acesas = n;
       }
-    }
-
-    const rf = faixa.getBoundingClientRect();
-    if (rf.bottom > 0 && rf.top < vh) {
-      trilho.style.transform = 'translate3d(' + (-(vh - rf.top) * 0.35).toFixed(1) + 'px,0,0)';
     }
 
     trabalhos.rolar();
@@ -660,6 +691,35 @@ const CONFIG = {
     trocas[0].classList.add('ativa');
     marcar(0);
     secao.querySelector('.cabeca').after(lista);
+
+    // No celular a fileira passa da tela: borda esmaecida, um aviso e um empurrão de leve mostram que ela arrasta.
+    const dica = document.createElement('p');
+    dica.className = 'perguntas-dica';
+    dica.setAttribute('aria-hidden', 'true');
+    dica.innerHTML = 'Arraste para ver as outras perguntas<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    lista.after(dica);
+    let empurrando = false;
+    function bordas() {
+      const fim = lista.scrollWidth - lista.clientWidth;
+      secao.classList.toggle('fileira-rola', fim > 4);
+      lista.classList.toggle('mais-antes', lista.scrollLeft > 4);
+      lista.classList.toggle('mais-depois', lista.scrollLeft < fim - 4);
+    }
+    lista.addEventListener('scroll', () => {
+      bordas();
+      if (!empurrando && lista.scrollLeft > 8) secao.classList.add('arrastou');
+    }, { passive: true });
+    addEventListener('resize', bordas, { passive: true });
+    bordas();
+    new IntersectionObserver((ent, vigia) => {
+      if (!ent[ent.length - 1].isIntersecting) return;
+      vigia.disconnect();
+      if (reduz || !secao.classList.contains('fileira-rola') || lista.scrollLeft > 0) return;
+      empurrando = true;
+      lista.scrollBy({ left: 72, behavior: 'smooth' });
+      setTimeout(() => lista.scrollBy({ left: -72, behavior: 'smooth' }), 600);
+      setTimeout(() => { empurrando = false; }, 1400);
+    }, { rootMargin: '0px 0px -30% 0px' }).observe(lista);
     $('.conversa', secao).append(aviso);
     secao.classList.add('conversa-viva');
   })();

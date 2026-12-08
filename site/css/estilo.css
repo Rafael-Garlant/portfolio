@@ -59,12 +59,21 @@
   --item-raio: 18px;
   --luz-borda: rgba(233, 238, 242, .7);
   --tracejado: rgba(255, 255, 255, .3);
+  /* Barra de rolagem da página. */
+  --barra-trilho: #0A0A0B;
+  --barra-polegar: #60606A;
+  --barra-polegar-hover: #8A8A93;
+  --barra-polegar-ativo: var(--cromo);
   /* Trabalhos: a janela de navegador que mostra cada página. */
   --janela-raio: 16px;
   --janela-barra: #141418;
   --janela-sombra: 0 40px 90px -36px rgba(0, 0, 0, .9);
   --janela-borda-acesa: rgba(233, 238, 242, .42);
   --janela-veu: rgba(10, 10, 11, .45);
+  /* Para quem: painéis que se abrem um por vez. */
+  --publico-raio: 22px;
+  --publico-luz: rgba(233, 238, 242, .07);
+  --publico-hover: #16161A;
   --fio: rgba(255, 255, 255, .09);
   --fio-forte: rgba(255, 255, 255, .16);
   --degrade-cromo: linear-gradient(180deg, #FFFFFF 10%, #D5DCE2 42%, #8E99A4 60%, #E9EEF2 92%);
@@ -79,6 +88,16 @@
 
 * { box-sizing: border-box; }
 html { background: var(--fundo); -webkit-text-size-adjust: 100%; }
+/* Chrome 121+ ignora o ::-webkit-scrollbar quando há scrollbar-color, então o padrão fica só para quem não conhece o outro (Firefox). */
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-width: thin; scrollbar-color: var(--barra-polegar) var(--barra-trilho); }
+}
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--barra-trilho); }
+::-webkit-scrollbar-thumb { background: var(--barra-polegar); border: 3px solid var(--barra-trilho); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--barra-polegar-hover); }
+::-webkit-scrollbar-thumb:active { background: var(--barra-polegar-ativo); }
+::-webkit-scrollbar-corner { background: var(--barra-trilho); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
@@ -288,61 +307,83 @@ html.js .abertura-acoes { animation: aparece .9s var(--saida) .26s both; }
 .faixa span:nth-of-type(even) { font-stretch: var(--estreito); font-weight: 640; }
 .faixa i { flex: none; width: clamp(14px, 1.4vw, 22px); aspect-ratio: 1; border: 1.5px solid #8E99A4; border-radius: 50%; }
 
-.cartoes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.cartao {
-  position: relative; isolation: isolate; overflow: hidden;
-  display: flex; flex-direction: column; gap: 10px;
-  min-height: 300px; padding: 28px 26px 26px;
-  background: var(--placa); border: 1px solid var(--fio); border-radius: 22px;
-  transition: transform .8s var(--saida);
+.publicos { display: grid; gap: 12px; }
+/* clip, e não hidden: com hidden o navegador rola o painel até o botão focado, e o texto pula na transição. */
+.publico {
+  position: relative; isolation: isolate; overflow: hidden; overflow: clip;
+  background: var(--placa); border: 1px solid var(--fio); border-radius: var(--publico-raio);
+  transition: background-color .3s, border-color .3s, box-shadow .2s;
 }
-.cartao::after {
-  content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
-  border: 1px solid rgba(233, 238, 242, .34); opacity: 0; transition: opacity .4s var(--saida);
+/* Luz fixa no canto do painel aberto: um degradê parado, sem filtro. */
+.publico::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(70% 90% at 100% 0%, var(--publico-luz), transparent 70%);
+  opacity: 0; transition: opacity .4s var(--saida);
 }
-.cartao.ativo::after { opacity: 1; }
-.cartao.ativo { transition: none; }
-.cartao-luz {
-  position: absolute; left: 0; top: 0; z-index: -1; width: 440px; height: 440px; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(233, 238, 242, .11), rgba(233, 238, 242, 0));
-  opacity: 0; transition: opacity .4s var(--saida); pointer-events: none;
+.publico-nome { font: inherit; }
+.publico-botao {
+  display: flex; align-items: center; gap: 16px; width: 100%; min-height: 44px; padding: 0;
+  background: none; border: 0; text-align: left; cursor: pointer; color: var(--tinta);
+  font-size: clamp(28px, 2.8vw, 42px); font-stretch: var(--largo); font-weight: 560; line-height: 1.05; letter-spacing: -0.025em;
 }
-.cartao.ativo .cartao-luz { opacity: 1; }
-.cartao h3 { font-size: clamp(24px, 2vw, 28px); font-stretch: var(--largo); font-weight: 560; line-height: 1.08; letter-spacing: -0.02em; }
-.cartao-exemplo { color: var(--apoio); }
-/* Esboço de página em cada cartão: só forma, sem conteúdo, até a página de exemplo existir. */
-.esboco {
-  display: grid; gap: 8px; height: 108px; margin-top: auto; padding: 12px;
-  border: 1px dashed rgba(255, 255, 255, .16); border-radius: 12px;
-  grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 5px minmax(0, 1fr) minmax(0, 1fr);
-  opacity: .7; transition: opacity .4s var(--saida);
+.publico-botao:focus-visible { outline: none; }
+/* Foco numa linha só, na borda do próprio painel. */
+.publicos .publico:has(.publico-botao:focus-visible) { border-color: var(--cromo); box-shadow: 0 0 0 1px var(--cromo); }
+.publico-rotulo { display: flex; flex-direction: column; gap: 14px; }
+.publico-num, .publico-vertical b { color: var(--fraco); font-size: 15px; font-stretch: 100%; font-weight: 600; letter-spacing: .06em; }
+.publico-sinal, .publico-vertical { display: none; }
+.publico-dentro { display: grid; gap: clamp(24px, 2.6vw, 36px); padding-top: 18px; }
+.publico-frase { max-width: 24ch; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.25; letter-spacing: -0.015em; color: var(--tinta); }
+.publico-pontos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px clamp(20px, 2.4vw, 36px); padding-top: clamp(22px, 2.4vw, 30px); border-top: 1px solid var(--fio); }
+.publico-pontos li { display: grid; gap: 14px; align-content: start; color: var(--apoio); }
+.publico-icone {
+  width: 40px; height: 40px;
+  fill: none; stroke: url(#g-cromo-48); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
 }
-.cartao.ativo .esboco { opacity: 1; }
-.esboco i { min-width: 0; border-radius: 4px; background: rgba(255, 255, 255, .09); }
-.esboco i:first-child { grid-column: 1 / -1; border-radius: 3px; }
-.esboco-consultorio i:nth-child(2) { grid-column: 1 / 3; align-self: end; height: 14px; }
-.esboco-consultorio i:nth-child(3) { grid-column: 1 / 3; grid-row: 3; height: 8px; width: 70%; }
-.esboco-consultorio i:nth-child(4) { grid-column: 3; grid-row: 2 / 4; align-self: center; height: 22px; border-radius: 999px; background: linear-gradient(170deg, rgba(255, 255, 255, .5), rgba(169, 179, 188, .3)); }
-.esboco-loja i:not(:first-child) { grid-row: 2 / 4; }
-.esboco-curso i:nth-child(2) { grid-column: 1 / 3; grid-row: 2 / 4; position: relative; }
-.esboco-curso i:nth-child(2)::after {
-  content: ""; position: absolute; left: 50%; top: 50%; margin: -7px 0 0 -4px;
-  border-left: 11px solid rgba(255, 255, 255, .35); border-top: 7px solid transparent; border-bottom: 7px solid transparent;
+
+/* Sem JavaScript: os quatro abertos, um embaixo do outro. */
+.publico { padding: clamp(24px, 2.6vw, 36px); }
+.publico .publico-botao { cursor: default; }
+
+/* Com JavaScript, no computador: um painel aberto e os outros em faixas estreitas, que se alargam ao abrir. */
+html.js .publicos { --abertos: 8; display: flex; container-type: inline-size; }
+html.js .publico {
+  display: flex; flex-direction: column; flex: 1 1 0; min-width: 0; min-height: clamp(420px, 34vw, 470px); padding: 0;
+  transition: flex-grow .5s var(--saida), background-color .3s, border-color .3s, box-shadow .2s;
 }
-.esboco-curso i:nth-child(3) { align-self: end; height: 10px; }
-.esboco-curso i:nth-child(4) { grid-row: 3; align-self: start; height: 18px; border-radius: 999px; background: linear-gradient(170deg, rgba(255, 255, 255, .5), rgba(169, 179, 188, .3)); }
-.esboco-lancamento { grid-template-columns: 1fr 1.3fr; }
-.esboco-lancamento i:nth-child(2) { grid-row: 2 / 4; background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .13) 0 2px, rgba(255, 255, 255, .05) 2px 9px); }
-.esboco-lancamento i:nth-child(3) { align-self: end; height: 12px; }
-.esboco-lancamento i:nth-child(4) { grid-row: 3; align-self: start; width: 60%; height: 18px; border-radius: 999px; background: linear-gradient(170deg, rgba(255, 255, 255, .5), rgba(169, 179, 188, .3)); }
-.cartao-estado { padding-top: 18px; display: flex; align-items: center; gap: 10px; color: var(--apoio); font-size: 15px; }
-.cartao-link {
-  color: var(--tinta); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px;
-  text-underline-offset: .3em; text-decoration-color: var(--fio-forte); transition: text-decoration-color .2s;
+html.js .publico.aberto { flex-grow: var(--abertos); border-color: var(--fio-forte); }
+html.js .publico.aberto::after { opacity: 1; }
+/* O conteúdo tem a largura do painel aberto desde o começo: o texto não se rearruma enquanto a largura anda. */
+html.js .publico-nome, html.js .publico-corpo {
+  width: calc((100cqi - 36px) * var(--abertos) / (var(--abertos) + 3) - 2px);
+  padding-inline: clamp(28px, 3vw, 44px);
 }
-/* O cartão inteiro abre o exemplo. */
-.cartao-link::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
-.cartao:hover .cartao-link { text-decoration-color: var(--cromo); }
+html.js .publico-nome { padding-top: clamp(28px, 3vw, 40px); }
+html.js .publico-corpo { flex: 1; display: grid; padding-bottom: clamp(28px, 3vw, 40px); }
+html.js .publico-dentro { align-content: space-between; }
+html.js .publico-botao { cursor: pointer; }
+/* O botão cobre o painel recolhido inteiro, para o clique em qualquer ponto da faixa abrir. */
+html.js .publico-botao::before { content: ""; position: absolute; inset: 0; z-index: 1; }
+html.js .publico.aberto .publico-botao { cursor: default; }
+html.js .publico.aberto .publico-botao::before { pointer-events: none; }
+html.js .publico-vertical {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: clamp(28px, 3vw, 40px) 0; pointer-events: none; transition: opacity .3s var(--saida) .1s;
+}
+html.js .publico-vertical span {
+  writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap;
+  color: var(--apoio); font-size: 20px; font-weight: 560; letter-spacing: -0.01em; transition: color .2s;
+}
+html.js .publico-rotulo, html.js .publico-corpo { transition: opacity .35s var(--saida) .15s, visibility 0s; }
+/* O rótulo só some à vista: é ele que dá nome ao botão recolhido para o leitor de tela. */
+html.js .publico:not(.aberto) .publico-rotulo { opacity: 0; transition: opacity .12s; }
+html.js .publico:not(.aberto) .publico-corpo { opacity: 0; visibility: hidden; transition: opacity .12s, visibility 0s .12s; }
+html.js .publico.aberto .publico-vertical { opacity: 0; transition: opacity .12s; }
+@media (hover: hover) {
+  html.js .publico:not(.aberto):hover { background: var(--publico-hover); }
+  html.js .publico:not(.aberto):hover .publico-vertical span { color: var(--tinta); }
+}
+
 .marca-estado { flex: none; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--fraco); }
 .marca-estado.acesa { border-color: var(--cromo); background: var(--cromo); box-shadow: 0 0 12px rgba(233, 238, 242, .6); }
 
@@ -629,6 +670,26 @@ html.js .abertura-acoes { animation: aparece .9s var(--saida) .26s both; }
 .conversa-convite:hover { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .3); }
 .conversa-convite:focus-visible { outline: none; border-color: var(--cromo); box-shadow: 0 0 0 1px var(--cromo); }
 
+/* Fileira de perguntas maior que a tela: as pontas esmaecem do lado em que ainda há pergunta escondida. */
+.perguntas-prontas.mais-depois { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 72px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 72px), transparent); }
+.perguntas-prontas.mais-antes { -webkit-mask-image: linear-gradient(to right, transparent, #000 72px); mask-image: linear-gradient(to right, transparent, #000 72px); }
+.perguntas-prontas.mais-antes.mais-depois {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 72px, #000 calc(100% - 72px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 72px, #000 calc(100% - 72px), transparent);
+}
+.perguntas-dica { display: none; }
+.perguntas.fileira-rola .perguntas-dica {
+  /* A dica é item da grade: a margem negativa desfaz o vão entre linhas e a cola nas perguntas. */
+  display: flex; align-items: center; gap: 8px; margin-top: calc(12px - clamp(40px, 5vw, 64px));
+  color: var(--fraco); font-size: 14px; transition: opacity .3s var(--saida);
+}
+.perguntas.arrastou .perguntas-dica { opacity: 0; }
+.perguntas.arrastou .perguntas-dica svg { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .perguntas.fileira-rola .perguntas-dica svg { animation: dica-seta 1.6s var(--saida) infinite; }
+}
+@keyframes dica-seta { 0%, 50%, 100% { transform: none; } 25% { transform: translate3d(5px, 0, 0); } }
+
 /* ---------- 8. Fechamento ---------- */
 .fim { position: relative; isolation: isolate; overflow: hidden; padding: clamp(110px, 13vw, 190px) 0 clamp(96px, 11vw, 150px); border-top: 1px solid var(--fio); }
 .fim-luz {
@@ -748,8 +809,10 @@ html.js .formulario-fim { grid-area: fim; }
 
 /* ---------- Telas médias ---------- */
 @media (max-width: 1100px) {
-  .cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cartao { min-height: 240px; }
+  html.js .publicos { --abertos: 6; }
+  .publico-pontos { grid-template-columns: 1fr; gap: 16px; }
+  .publico-pontos li { grid-template-columns: 36px minmax(0, 1fr); align-items: center; gap: 16px; }
+  .publico-icone { width: 36px; height: 36px; }
   .itens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .trabalhos { --cartao-l: min(70vw, calc((100svh - 300px) * 1.6)); }
 }
@@ -800,9 +863,30 @@ html.js .formulario-fim { grid-area: fim; }
   .botao-grande { min-height: 58px; font-size: 17px; padding: 0 1.5em; }
 
   .virada.rolagem { height: 190vh; }
-  .cartoes { grid-template-columns: 1fr; gap: 12px; }
-  .cartao { min-height: 0; padding: 24px 22px 22px; }
-  .cartao-estado { padding-top: 18px; }
+  /* Painéis empilhados: o nome abre o painel, e só o aberto mostra o conteúdo. */
+  .publicos { gap: 10px; }
+  .publico { padding: 22px 20px; }
+  .publico-botao { font-size: 24px; }
+  .publico-rotulo { gap: 8px; }
+  .publico-frase { font-size: 20px; }
+  html.js .publicos { display: grid; container-type: normal; }
+  html.js .publico { min-height: 0; }
+  html.js .publico-nome, html.js .publico-corpo { width: auto; padding-inline: 20px; }
+  html.js .publico-nome { padding-top: 0; }
+  html.js .publico-botao { min-height: 92px; justify-content: space-between; }
+  html.js .publico-sinal {
+    display: block; width: 22px; height: 22px; padding: 10px; box-sizing: content-box; border: 1px solid var(--fio-forte); border-radius: 50%;
+    fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round;
+  }
+  html.js .publico-sinal path + path { transform-origin: center; transition: transform .3s var(--saida); }
+  html.js .publico.aberto .publico-sinal path + path { transform: scaleY(0); }
+  html.js .publico.aberto .publico-sinal { opacity: .5; }
+  html.js .publico-vertical { display: none; }
+  html.js .publico:not(.aberto) .publico-rotulo { opacity: 1; }
+  html.js .publico-corpo { display: grid; grid-template-rows: 1fr; padding-bottom: 0; transition: grid-template-rows .4s var(--saida), opacity .3s var(--saida) .1s, visibility 0s; }
+  html.js .publico:not(.aberto) .publico-corpo { grid-template-rows: 0fr; transition: grid-template-rows .35s var(--saida), opacity .12s, visibility 0s .35s; }
+  html.js .publico-dentro { min-height: 0; overflow: hidden; padding-top: 0; }
+  html.js .publico-dentro > :last-child { margin-bottom: 24px; }
   .itens { grid-template-columns: 1fr; }
   /* Uma fileira rolável de ponta a ponta, para a resposta ficar logo abaixo da pergunta tocada. */
   .perguntas-prontas {
