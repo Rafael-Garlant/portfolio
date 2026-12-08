@@ -46,7 +46,7 @@ Respostas da entrevista, para montar o site. Começada em 2026-12-04.
 - Nome no topo: Rafael Garlant.
 - Foto: não aparece no site. Quem quiser vê-lo, vê pelo Instagram e pelo WhatsApp.
 - Contato: WhatsApp, Instagram e formulário no site. Sem e-mail.
-- Instagram: @rafaelgarlant, o perfil profissional dele (07/12), no CONFIG de `site\js\site.js`.
+- Instagram: @rafaelgarlant, o perfil profissional dele (07/12), no CONFIG de `site\js\config.js`.
 - História: gosta de programar e de entregar o que a pessoa precisa. Um site mostra melhor a empresa do cliente e pode trazer mais clientes, e muita gente não sabe disso.
 - Diferenciais, nas palavras dele: prazo, qualidade, personalização, atendimento, sites modernos e de alto nível, com interações, animações e efeitos ao passar o mouse.
 - Domínio: ainda não tem. Pensa em garlant, o sobrenome dele.
@@ -89,8 +89,8 @@ Respostas da entrevista, para montar o site. Começada em 2026-12-04.
 ## Em aberto
 - Conhecidos com negócio para as páginas reais: ele vai pensar.
 - Domínio: ver se garlant está livre.
-- Número do WhatsApp do site: marcador no objeto CONFIG, no topo de `site\js\site.js`.
-- Domínio do portfólio: `SEU-DOMINIO.com.br` em três linhas do cabeçalho de `site\index.html`.
+- Número do WhatsApp do site: marcador no objeto CONFIG, em `site\js\config.js` (desde 08/12; a 404 e a privacidade também o usam).
+- Domínio do site: trocar `SEU-DOMINIO.com.br` nos lugares listados no comentário do topo de `site\index.html` (index, privacidade, robots.txt e sitemap.xml). Se a hospedagem for a Cloudflare Pages, ela tira o `.html` do endereço: trocar `/privacidade.html` por `/privacidade` no sitemap e no canonical.
 - Contas a criar por ele, ambas grátis: Umami, para medir visitas e cliques, e Web3Forms, para o formulário chegar também no e-mail. Ele cola o id do Umami e a chave do Web3Forms no CONFIG; sem eles, nada é medido e o formulário só abre o WhatsApp.
 - Git: repositório na pasta, no ramo `dev`, na mesma conta do GitHub da Z4U (`Rafael-Garlant`), com o autor e o e-mail de privacidade dela (07/12). Repositório privado `Rafael-Garlant/portfolio`, com o `dev` enviado em 07/12; a `main` recebe por pull request que ele junta no site, como na Z4U. A pasta entra no GitHub como `Rafael-Garlant` (configurado só nela; o resto da máquina segue na conta da SPBIM).
-- Textos escritos por nós que ele deixou para revisar depois: as respostas de "Quanto custa?" e "O que eu preciso mandar?", "Pelo WhatsApp, pelo formulário ou pelo Instagram." e "Seus dados servem só para eu responder você." Também os de 07/12, sobre identidade visual: o item de "O que entra", o fim de "Quanto tempo leva?", a pergunta "Você cria logo?" e a linha de apoio das perguntas; os textos novos dos cinco passos de "Como funciona" e os selos "No pacote" e "Opcional, fora do pacote"; no formulário, "A mensagem que chega para mim"; de 08/12, o subtítulo de "Para quem", as quatro frases e os doze pontos dos painéis, e "Arraste para ver as outras perguntas". Os demais foram aprovados em 04/12; a Z4U aparece sem dizer de quem é ("marca de roupa de rua").
+- Textos escritos por nós que ele deixou para revisar depois: as respostas de "Quanto custa?" e "O que eu preciso mandar?", "Pelo WhatsApp, pelo formulário ou pelo Instagram." e "Seus dados servem só para eu responder você." Também os de 07/12, sobre identidade visual: o item de "O que entra", o fim de "Quanto tempo leva?", a pergunta "Você cria logo?" e a linha de apoio das perguntas; os textos novos dos cinco passos de "Como funciona" e os selos "No pacote" e "Opcional, fora do pacote"; no formulário, "A mensagem que chega para mim"; de 08/12, o subtítulo de "Para quem", as quatro frases e os doze pontos dos painéis, e "Arraste para ver as outras perguntas"; os textos da página 404 e da página "Como uso seus dados" (privacidade, não é parecer jurídico). Os demais foram aprovados em 04/12; a Z4U aparece sem dizer de quem é ("marca de roupa de rua").

@@ -1,12 +1,4 @@
-/* Troque aqui o número, o perfil e a mensagem. Todos os links do site são montados a partir disto. */
-const CONFIG = {
-  WHATSAPP: '55XXXXXXXXXXX', // DDI + DDD + número, só dígitos. Ex.: 55 + 11 + número
-  INSTAGRAM: 'rafaelgarlant',   // sem o @
-  MENSAGEM: 'Oi, Rafael! Vim pelo seu site e quero uma página para o meu negócio.',
-  UMAMI: '',                 // id do site no Umami (umami.is), para medir visitas e cliques; vazio, nada é medido
-  WEB3FORMS: ''              // chave do Web3Forms (web3forms.com), feita para ficar à vista; vazio, o formulário só abre o WhatsApp
-};
-
+/* O CONFIG (número, perfil, mensagem, Umami e Web3Forms) fica em js/config.js, carregado antes deste. */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -14,12 +6,26 @@ const CONFIG = {
   const mmReduz = matchMedia('(prefers-reduced-motion: reduce)');
   let reduz = mmReduz.matches;
 
-  /* ---------- Links e textos a partir do CONFIG ---------- */
-  const linkWhats = (texto) => 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(texto);
-  $$('[data-link="whatsapp"]').forEach((a) => { a.href = linkWhats(CONFIG.MENSAGEM); });
-  $$('[data-link="instagram"]').forEach((a) => { a.href = 'https://www.instagram.com/' + CONFIG.INSTAGRAM + '/'; });
-  $$('[data-texto="instagram"]').forEach((el) => { el.textContent = '@' + CONFIG.INSTAGRAM; });
-  $$('[data-ano]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+  /* ---------- Dados estruturados para o Google (JSON-LD) ---------- */
+  // Montados do CONFIG e do cabeçalho para não repetir o contato nem o texto. Person, e não ProfessionalService: este pede endereço, que não há.
+  (() => {
+    const dados = {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Rafael Garlant',
+      url: $('link[rel="canonical"]').href,
+      description: $('meta[name="description"]').content,
+      sameAs: ['https://www.instagram.com/' + CONFIG.INSTAGRAM + '/'],
+      makesOffer: ['Landing pages', 'Sites com mais páginas', 'Identidade visual'].map((nome) => ({
+        '@type': 'Offer', itemOffered: { '@type': 'Service', name: nome }
+      }))
+    };
+    if (/^\d+$/.test(CONFIG.WHATSAPP)) dados.telephone = '+' + CONFIG.WHATSAPP;
+    const s = document.createElement('script');
+    s.type = 'application/ld+json';
+    s.textContent = JSON.stringify(dados);
+    document.head.append(s);
+  })();
 
   /* ---------- Medição de visitas e cliques (Umami, sem cookie) ---------- */
   // Os cliques medidos são os elementos com data-umami-event no HTML.

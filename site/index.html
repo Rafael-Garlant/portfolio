@@ -6,7 +6,9 @@
 <title>Rafael Garlant · Landing pages e sites sob medida</title>
 <meta name="description" content="Landing pages e sites sob medida, com animação e interação de alto nível. No ar em 7 a 15 dias. Seu site pode trazer cliente, não só mostrar a empresa.">
 <meta name="theme-color" content="#0A0A0B">
-<!-- Trocar SEU-DOMINIO pelo domínio final nas três linhas abaixo. -->
+<!-- Trocar SEU-DOMINIO pelo domínio final em todos estes lugares, e só neles:
+     index.html (as três linhas abaixo), privacidade.html (a linha do canonical), robots.txt (a linha do Sitemap) e sitemap.xml (as duas URLs).
+     O JSON-LD do site.js lê o endereço do canonical abaixo e se ajusta sozinho. -->
 <link rel="canonical" href="https://SEU-DOMINIO.com.br/">
 <meta property="og:url" content="https://SEU-DOMINIO.com.br/">
 <meta property="og:image" content="https://SEU-DOMINIO.com.br/img/og.jpg">
@@ -21,6 +23,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/estilo.css">
 <script>document.documentElement.classList.add('js');</script>
+<script src="js/config.js" defer></script>
 <script src="js/site.js" defer></script>
 </head>
 <body>
@@ -529,7 +532,7 @@
         </div>
         <div class="formulario-fim">
           <button class="botao-form" type="submit">Enviar pelo WhatsApp</button>
-          <p class="formulario-nota"><span data-nota-envio>O WhatsApp abre com a sua mensagem pronta para enviar.</span> Seus dados servem só para eu responder você.</p>
+          <p class="formulario-nota"><span data-nota-envio>O WhatsApp abre com a sua mensagem pronta para enviar.</span> Seus dados servem só para eu responder você. <a class="formulario-privacidade" href="privacidade.html">Como uso seus dados</a></p>
           <p class="formulario-retorno" id="formulario-retorno" role="status" tabindex="-1"></p>
         </div>
       </form>
@@ -543,6 +546,7 @@
     <ul>
       <li><a href="#contato" data-link="instagram" data-umami-event="Instagram (rodapé)" target="_blank" rel="noopener">Instagram<span class="so-leitor"> (abre em outra aba)</span></a></li>
       <li><a href="#contato" data-link="whatsapp" data-umami-event="WhatsApp (rodapé)" target="_blank" rel="noopener">WhatsApp<span class="so-leitor"> (abre em outra aba)</span></a></li>
+      <li><a href="privacidade.html">Privacidade</a></li>
     </ul>
     <span>© <span data-ano>2026</span></span>
   </div>
