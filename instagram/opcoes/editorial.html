@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Seu site pode trazer cliente</title>
+<style>
+  @font-face {
+    font-family: "Archivo";
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    src: url("../../site/fontes/archivo-latin.woff2") format("woff2");
+  }
+  :root {
+    --fundo: #0A0A0B;
+    --tinta: #ECECEE;
+    --apoio: #A1A1A8;
+    --fio: #34343A;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1350px; background: var(--fundo); overflow: hidden; }
+  body {
+    position: relative;
+    font-family: "Archivo", sans-serif;
+    color: var(--tinta);
+    -webkit-font-smoothing: antialiased;
+    font-kerning: normal;
+  }
+  .abs { position: absolute; }
+  .fio { position: absolute; height: 1px; background: var(--fio); left: 96px; width: 888px; }
+
+  .rotulo {
+    font-size: 19px; line-height: 26px; font-weight: 500; font-stretch: 100%;
+    letter-spacing: 0.005em;
+  }
+  .apoio { color: var(--apoio); }
+
+  .linha {
+    font-size: 58px; line-height: 64px; font-weight: 300; font-stretch: 125%;
+    letter-spacing: -0.02em;
+  }
+  .gigante {
+    font-size: 369px; line-height: 1; font-weight: 900; font-stretch: 62%;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <div class="fio" style="top:96px"></div>
+  <div class="abs rotulo" style="left:96px; top:112px" data-m="topo-nome">Rafael Garlant</div>
+  <div class="abs rotulo apoio" style="left:552px; top:112px" data-m="topo-servico">Landing pages e sites sob medida</div>
+
+  <div class="abs linha" style="left:96px; top:226px" data-m="l1">Seu site pode trazer</div>
+  <div class="abs gigante" style="left:89px; top:276px" data-m="gigante"><span data-m="gig-span">cliente,</span></div>
+  <div class="abs linha apoio" style="left:552px; top:880px" data-m="l3">não só<br>mostrar<br>a empresa.</div>
+
+  <div class="fio" style="top:1206px"></div>
+  <div class="abs rotulo" style="left:96px; top:1222px" data-m="prazo">No ar em 7 a 15 dias.</div>
+  <div class="abs rotulo" style="left:552px; top:1222px" data-m="dm">Orçamento pela DM</div>
+  <div class="abs rotulo apoio" style="right:96px; top:1222px" data-m="arroba">@rafaelgarlant</div>
+</body>
+</html>

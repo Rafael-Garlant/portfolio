@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>landing page</title>
+<style>
+  @font-face {
+    font-family: "Archivo";
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    src: url("../../site/fontes/archivo-latin.woff2") format("woff2");
+  }
+  :root {
+    --papel: #ECEAE4;
+    --tinta: #0A0A0B;
+    --apoio: #4A4843;
+    --fio: #0A0A0B;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1350px; background: var(--papel); }
+  body {
+    position: relative;
+    overflow: hidden;
+    color: var(--tinta);
+    font-family: "Archivo", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+    font-kerning: normal;
+  }
+  .textura { position: absolute; inset: 0; pointer-events: none; }
+  .cortes { position: absolute; inset: 0; pointer-events: none; }
+
+  .cabeca {
+    position: absolute; left: 96px; right: 96px; top: 92px;
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--fio);
+    font-size: 21px; line-height: 1;
+  }
+  .cabeca .titulo {
+    font-weight: 500; font-stretch: 100%;
+    letter-spacing: 0.01em;
+  }
+  .cabeca .guia {
+    font-weight: 700; font-stretch: 100%;
+  }
+
+  .verbete {
+    position: absolute; left: 96px; right: 96px; top: 214px;
+  }
+  .termo {
+    font-weight: 780; font-stretch: 80%;
+    font-size: 321px; line-height: 0.8;
+    letter-spacing: -0.04em;
+  }
+  .termo.l1 { margin-left: -14px; }
+  .termo.l2 { margin-left: -12px; }
+  .linha2 {
+    display: flex; align-items: last baseline; justify-content: space-between;
+  }
+  .classe {
+    font-family: Georgia, serif; font-style: italic;
+    font-size: 36px; line-height: 1.18; color: var(--apoio);
+    text-align: right; white-space: nowrap;
+    position: relative; top: -40px;
+  }
+  .definicao {
+    margin-top: 150px;
+    font-family: Georgia, serif;
+    font-size: 62px; line-height: 1.18;
+    letter-spacing: -0.006em;
+  }
+
+  .pe {
+    position: absolute; left: 96px; right: 96px; bottom: 92px;
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-top: 16px;
+    border-top: 1px solid var(--fio);
+    font-size: 24px; line-height: 1;
+  }
+  .pe .nome { font-weight: 700; font-stretch: 100%; }
+  .pe .dm { font-weight: 500; color: var(--apoio); }
+</style>
+</head>
+<body>
+  <svg class="textura" width="1080" height="1350" aria-hidden="true">
+    <filter id="grao" x="0" y="0">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="7" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 0.25  0 0 0 0 0.22  0 0 0 0 0.18  0 0 0 0.55 0"/>
+    </filter>
+    <rect width="1080" height="1350" filter="url(#grao)" opacity="0.10"/>
+  </svg>
+
+  <svg class="cortes" width="1080" height="1350" aria-hidden="true" stroke="#0A0A0B" stroke-width="1" fill="none" shape-rendering="crispEdges">
+    <!-- caixa de corte imaginária a 48 px; as marcas ficam fora dela, como no impresso -->
+    <path d="M48 12 V36 M12 48 H36"/>
+    <path d="M1032 12 V36 M1068 48 H1044"/>
+    <path d="M48 1338 V1314 M12 1302 H36"/>
+    <path d="M1032 1338 V1314 M1068 1302 H1044"/>
+  </svg>
+
+  <header class="cabeca">
+    <span class="titulo">Landing pages e sites sob medida</span>
+    <span class="guia">landing page</span>
+  </header>
+
+  <main class="verbete">
+    <h1 class="termo l1">landing</h1>
+    <div class="linha2">
+      <span class="termo l2">page</span>
+      <span class="classe">substantivo<br>feminino</span>
+    </div>
+    <p class="definicao">Página única, feita para<br>um objetivo só: mais gente<br>chamando você no WhatsApp.</p>
+  </main>
+
+  <footer class="pe">
+    <span class="nome">Rafael Garlant</span>
+    <span class="dm">Orçamento pela DM</span>
+  </footer>
+</body>
+</html>

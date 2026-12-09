@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Trabalho real: Z4U</title>
+<style>
+  @font-face { font-family: "Archivo"; font-weight: 100 900; font-stretch: 62% 125%; src: url("../../site/fontes/archivo-latin.woff2") format("woff2"); }
+  :root { --fundo: #0A0A0B; --tinta: #ECECEE; --apoio: #A1A1A8; --cromo: #E9EEF2; --fio: rgba(236, 236, 238, .16); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; background: var(--fundo); overflow: hidden; }
+  body { position: relative; font-family: "Archivo", sans-serif; color: var(--tinta); -webkit-font-smoothing: antialiased; }
+
+  .topo { position: absolute; left: 96px; right: 96px; top: 64px; display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; letter-spacing: .01em; color: var(--apoio); }
+  .topo b { font-weight: 650; font-stretch: 112%; color: var(--tinta); }
+
+  .titulo { position: absolute; left: 92px; top: 120px; font-size: 74px; line-height: .98; font-weight: 800; font-stretch: 125%; letter-spacing: -.03em; color: var(--cromo); }
+  .prazo { position: absolute; left: 96px; top: 284px; font-size: 22px; font-stretch: 100%; color: var(--apoio); }
+
+  .ficha { position: absolute; left: 96px; right: 96px; top: 334px; padding-top: 14px; border-top: 1px solid var(--fio); display: grid; grid-template-columns: 1fr auto; font-size: 14px; line-height: 1.4; color: var(--apoio); }
+  .ficha b { color: var(--tinta); font-weight: 700; font-stretch: 125%; letter-spacing: .02em; margin-right: 14px; }
+
+  .estado { display: inline-flex; align-items: center; gap: 9px; color: var(--tinta); }
+  .estado i { width: 6px; height: 6px; border-radius: 50%; background: var(--cromo); }
+
+  /* Janela: entra na margem esquerda e sai pela direita e por baixo. */
+  .janela { position: absolute; left: 96px; right: -1px; top: 388px; bottom: -1px; border: 1px solid var(--fio); border-right: 0; border-bottom: 0; background: #000; overflow: hidden; }
+  .barra { height: 32px; display: flex; align-items: center; padding-left: 16px; border-bottom: 1px solid var(--fio); background: #111113; font-size: 12.5px; letter-spacing: .02em; color: var(--apoio); }
+  .tela img { display: block; width: 984px; height: auto; }
+</style>
+</head>
+<body>
+  <div class="topo"><b data-m="nome">Rafael Garlant</b><span>Orçamento pela DM</span></div>
+
+  <h1 class="titulo" data-m="titulo">Landing pages e<br>sites sob medida.</h1>
+  <p class="prazo" data-m="prazo">No ar em 7 a 15 dias.</p>
+
+  <div class="ficha" data-m="ficha"><span><b>Z4U</b>Site da Z4U, marca de roupa de rua.</span><span class="estado"><i></i>Site no ar</span></div>
+
+  <figure class="janela" data-m="janela">
+    <div class="barra">z4uoutfit.com.br</div>
+    <div class="tela"><img src="../../site/img/pagina-z4u.webp" alt=""></div>
+  </figure>
+</body>
+</html>
