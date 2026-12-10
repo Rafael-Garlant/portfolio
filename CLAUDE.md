@@ -103,7 +103,7 @@ Contexto para qualquer IA que for trabalhar nesta pasta. O conteúdo do site e o
 - **Desempenho**, porque o site precisa ser leve em celular fraco:
   - animação só com `transform` e `opacity`;
   - tudo que se mexe para fora da tela e com a aba escondida;
-  - o globo desenha a 30 quadros por segundo no toque;
+  - no toque, o globo desenha a até 60 quadros por segundo e desce para 30 e 20 pelo que mede no aparelho, não pelo número de núcleos ou memória, que o iPhone e o Chrome informam por baixo;
   - as fontes ficam no próprio site, sem Google Fonts;
   - não usar `preload` da fonte: foi testado e piorou o celular fraco.
 - **Conferir sempre:** nenhum erro no console e nada passando da largura da tela em 390 px.

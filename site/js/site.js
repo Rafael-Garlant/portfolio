@@ -72,11 +72,19 @@
     x.fillRect(0, 0, 64, 64);
     return c;
   })();
-  const fraco = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
   const toque = matchMedia('(pointer: coarse)').matches;
+  // No celular, núcleos e memória enganam: o Safari do iPhone informa no máximo 4 núcleos e o Chrome arredonda 6 GB
+  // para 4, e os dois casos travavam aparelhos bons a 20 quadros. Ali só é fraco o que informa menos de 4 GB.
+  const fraco = toque ? (navigator.deviceMemory || 8) < 4
+    : (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+  // Teto de quadros no toque, que o globo baixa conforme mede o aparelho: 0 fica em 60 por segundo (a tela de 120 Hz
+  // não ganha nada visível com o dobro), 1 em 30, 2 em 20 com o globo parado (30 virando página).
+  // No computador não há teto. Os pontos do contato seguem o mesmo teto.
+  let teto = toque && fraco ? 2 : 0;
+  const passoTeto = () => !toque ? 0 : [10, 29, 45][teto];
   // Densidade até 2: com 1,5 o celular de tela 3x via os pontos com metade da nitidez. Aparelho fraco fica em 1,5,
   // porque o 2 quase dobra os pixels a pintar e o celular lento simulado passou a engasgar.
-  const densidade = () => Math.min(window.devicePixelRatio || 1, fraco ? 1.5 : 2);
+  const densidade = () => Math.min(window.devicePixelRatio || 1, fraco || teto ? 1.5 : 2);
   const tela = { x: 0, y: 0 };
   const suave = (q) => q * q * (3 - 2 * q);
 
@@ -120,9 +128,9 @@
     const brilho = $('.brilho');
 
     // Aparelho fraco ou celular começa na versão leve; se os quadros caírem durante o uso, desce mais um nível.
-    // No toque o globo gira a 30 quadros por segundo: a velocidade vem do relógio, então o olho não vê a diferença e a bateria agradece.
-    // No celular fraco, parado, 20 bastam (o giro anda 1 px por quadro) e aliviam o processador; virando página, 30.
-    const passoMin = () => !toque ? 0 : fraco && morf === alvoMorf ? 45 : 29;
+    // A velocidade vem do relógio: com teto, o giro só anda em passos maiores. Parado, 20 bastam no celular fraco
+    // (o giro anda 1 px por quadro) e aliviam o processador; virando página, 30.
+    const passoMin = () => teto === 2 && morf !== alvoMorf ? 29 : passoTeto();
     let nivel = fraco || toque || innerWidth < 760 ? 'leve' : 'cheio';
 
     const D = 3.2;
@@ -139,7 +147,7 @@
     const origensFixas = [[0.55, -0.35, 0.76], [0.62, 0.35, 0.7], [0.05, -0.7, 0.71]].map(unitario);
     let giro = 0.6, inclX = 0, inclY = 0, alvoX = 0, alvoY = 0;
     let rodando = false, ultimo = 0, quadro = 0, visivel = true;
-    let contagem = 0, inicioContagem = 0, lentas = 0;
+    let contagem = 0, inicioContagem = 0, lentas = 0, custo = 0;
     const ponteiro = { x: 0, y: 0, dentro: false };
     const brilhoPos = { x: 0, y: 0 };
     // O globo vira a página: ao rolar, cada ponto sai do globo para o seu lugar no desenho de um celular, e volta ao subir.
@@ -457,18 +465,23 @@
     }
 
     function conferirQuadros(t) {
-      if (!inicioContagem) { inicioContagem = t + 800; contagem = 0; return; }
-      if (t < inicioContagem) return;
+      if (!inicioContagem) { inicioContagem = t + 800; contagem = 0; custo = 0; return; }
+      if (t < inicioContagem) { custo = 0; return; }
       contagem++;
       if (t - inicioContagem < 2000) return;
-      const fps = (contagem * 1000) / (t - inicioContagem);
-      inicioContagem = t; contagem = 0;
+      const fps = (contagem * 1000) / (t - inicioContagem), parte = custo / (t - inicioContagem);
+      inicioContagem = t; contagem = 0; custo = 0;
       // Só rebaixa com duas medições lentas seguidas: uma engasgada (outra aba, um carregamento) não tira o anel para sempre.
-      // No toque, lento é ficar abaixo de dois terços do ritmo pretendido.
-      lentas = fps < (nivel === 'cheio' ? 45 : toque ? (passoMin() > 29 ? 14 : 20) : 26) ? lentas + 1 : 0;
+      // No toque, lento é ficar abaixo de dois terços do ritmo pretendido; com o teto de 60, abaixo de 45.
+      // Também é lento o desenho que passa de 25% do tempo a 60 quadros (18% a 30): o celular aguenta os quadros, mas o
+      // processador inteiro fica perto do dobro disso, ele esquenta e a rolagem perde folga.
+      lentas = fps < (nivel === 'cheio' || (toque && !teto) ? 45 : toque ? (teto === 2 ? 14 : 20) : 26)
+        || (toque && teto < 2 && parte > (teto ? 0.18 : 0.25)) ? lentas + 1 : 0;
       if (lentas < 2) return;
       lentas = 0;
-      if (nivel === 'cheio') { nivel = 'leve'; medir(); }
+      // No toque, antes de parar, o teto desce: 30 quadros com menos pixels, depois 20.
+      if (toque && teto < 2) { teto++; if (teto === 1) medir(); }
+      else if (nivel === 'cheio') { nivel = 'leve'; medir(); }
       else if (nivel === 'leve') { nivel = 'parado'; ligar(); desenhar(0); }
     }
 
@@ -486,7 +499,9 @@
       morf += (alvoMorf - morf) * (1 - Math.pow(0.0004, dt));
       if (Math.abs(alvoMorf - morf) < 0.001) morf = alvoMorf;
       kSai = 1 - Math.pow(0.00005, dt); kVolta = 1 - Math.pow(0.03, dt);
+      const antes = performance.now();
       desenhar(t);
+      custo += performance.now() - antes;
       if (ponteiro.dentro) {
         const kb = 1 - Math.pow(0.002, dt);
         brilhoPos.x += (ponteiro.x - brilhoPos.x) * kb; brilhoPos.y += (ponteiro.y - brilhoPos.y) * kb;
@@ -1030,8 +1045,6 @@
     // O botão e o link do Instagram contam um por um: no celular, o vão ao lado deles é o único lugar perto do botão.
     const textos = [$('h2', secao), $('.fim-chamada > p', secao), $('.fim-acoes .link-seco', secao)];
     const evitar = [...textos, botao];
-    // O mesmo ritmo do globo: 30 quadros por segundo no toque, 20 no celular fraco.
-    const passoMin = toque ? (fraco ? 45 : 29) : 0;
     let W = 0, H = 0, pts = [], msgs = [], pulsos = [], proxima = 0, acesoEm = -1e9, alvo = null, letras = [];
     let naTela = false, rodando = false, ultimo = 0, quadro = 0;
 
@@ -1147,7 +1160,9 @@
 
     function passo(t) {
       if (!rodando) return;
-      if (passoMin && ultimo && t - ultimo < passoMin) { quadro = requestAnimationFrame(passo); return; }
+      // O mesmo teto do globo, lido a cada quadro porque o globo pode tê-lo baixado.
+      const minimo = passoTeto();
+      if (minimo && ultimo && t - ultimo < minimo) { quadro = requestAnimationFrame(passo); return; }
       ultimo = t;
       if (t >= proxima && msgs.length < 2) lancar(t);
       desenhar(t);
