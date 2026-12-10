@@ -121,7 +121,8 @@
 
     // Aparelho fraco ou celular começa na versão leve; se os quadros caírem durante o uso, desce mais um nível.
     // No toque o globo gira a 30 quadros por segundo: a velocidade vem do relógio, então o olho não vê a diferença e a bateria agradece.
-    const passoMin = toque ? 29 : 0;
+    // No celular fraco, parado, 20 bastam (o giro anda 1 px por quadro) e aliviam o processador; virando página, 30.
+    const passoMin = () => !toque ? 0 : fraco && morf === alvoMorf ? 45 : 29;
     let nivel = fraco || toque || innerWidth < 760 ? 'leve' : 'cheio';
 
     const D = 3.2;
@@ -463,7 +464,8 @@
       const fps = (contagem * 1000) / (t - inicioContagem);
       inicioContagem = t; contagem = 0;
       // Só rebaixa com duas medições lentas seguidas: uma engasgada (outra aba, um carregamento) não tira o anel para sempre.
-      lentas = fps < (nivel === 'cheio' ? 45 : toque ? 20 : 26) ? lentas + 1 : 0;
+      // No toque, lento é ficar abaixo de dois terços do ritmo pretendido.
+      lentas = fps < (nivel === 'cheio' ? 45 : toque ? (passoMin() > 29 ? 14 : 20) : 26) ? lentas + 1 : 0;
       if (lentas < 2) return;
       lentas = 0;
       if (nivel === 'cheio') { nivel = 'leve'; medir(); }
@@ -472,7 +474,8 @@
 
     function passo(t) {
       if (!rodando) return;
-      if (passoMin && ultimo && t - ultimo < passoMin) { quadro = requestAnimationFrame(passo); return; }
+      const minimo = passoMin();
+      if (minimo && ultimo && t - ultimo < minimo) { quadro = requestAnimationFrame(passo); return; }
       const dt = Math.min(0.05, (t - (ultimo || t)) / 1000);
       ultimo = t;
       giro += dt * 0.13;
@@ -1027,7 +1030,8 @@
     // O botão e o link do Instagram contam um por um: no celular, o vão ao lado deles é o único lugar perto do botão.
     const textos = [$('h2', secao), $('.fim-chamada > p', secao), $('.fim-acoes .link-seco', secao)];
     const evitar = [...textos, botao];
-    const passoMin = toque ? 29 : 0;
+    // O mesmo ritmo do globo: 30 quadros por segundo no toque, 20 no celular fraco.
+    const passoMin = toque ? (fraco ? 45 : 29) : 0;
     let W = 0, H = 0, pts = [], msgs = [], pulsos = [], proxima = 0, acesoEm = -1e9, alvo = null, letras = [];
     let naTela = false, rodando = false, ultimo = 0, quadro = 0;
 
