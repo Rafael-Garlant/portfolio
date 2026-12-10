@@ -55,6 +55,62 @@
   });
   matchMedia('(min-width: 761px)').addEventListener('change', (e) => { if (e.matches) menu(false); });
 
+  /* ---------- Pontos de luz: o globo, a virada e o fechamento usam o mesmo ponto e o mesmo risco ---------- */
+  const sprite = (() => {
+    const c = document.createElement('canvas');
+    c.width = c.height = 64;
+    const x = c.getContext('2d');
+    // Miolo firme com borda definida e um brilho curto em volta: o degradê até a borda deixava o ponto borrado.
+    const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, 'rgba(236,242,247,1)');
+    g.addColorStop(0.3, 'rgba(236,242,247,1)');
+    g.addColorStop(0.4, 'rgba(226,234,241,.7)');
+    g.addColorStop(0.55, 'rgba(226,234,241,.18)');
+    g.addColorStop(0.78, 'rgba(226,234,241,.04)');
+    g.addColorStop(1, 'rgba(226,234,241,0)');
+    x.fillStyle = g;
+    x.fillRect(0, 0, 64, 64);
+    return c;
+  })();
+  const fraco = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+  const toque = matchMedia('(pointer: coarse)').matches;
+  // Densidade até 2: com 1,5 o celular de tela 3x via os pontos com metade da nitidez. Aparelho fraco fica em 1,5,
+  // porque o 2 quase dobra os pixels a pintar e o celular lento simulado passou a engasgar.
+  const densidade = () => Math.min(window.devicePixelRatio || 1, fraco ? 1.5 : 2);
+  const tela = { x: 0, y: 0 };
+  const suave = (q) => q * q * (3 - 2 * q);
+
+  // Traça o caminho entre as frações de e ate; pos(s) põe em tela o ponto do caminho na fração s.
+  function tracar(ctx, pos, de, ate, passos) {
+    ctx.beginPath();
+    for (let j = 0; j <= passos; j++) {
+      pos(de + ((ate - de) * j) / passos);
+      if (j) ctx.lineTo(tela.x, tela.y); else ctx.moveTo(tela.x, tela.y);
+    }
+    ctx.stroke();
+  }
+
+  // Uma mensagem a caminho, com u indo de 0 (saiu) a 1 (chegou): o caminho percorrido marcado de leve, que se apaga
+  // depois da chegada, e o risco com cauda que afina para trás e cabeça acesa. Devolve se já chegou.
+  function riscoDeLuz(ctx, pos, u, f, cabeca) {
+    const s = u < 1 ? (1 - Math.cos(Math.PI * u)) / 2 : 1;
+    ctx.lineWidth = 1;
+    ctx.globalAlpha = 0.24 * (u < 1 ? 1 : 1 - (u - 1) / 0.6) * f;
+    tracar(ctx, pos, 0, s, 32);
+    if (u >= 1) return true;
+    const de = Math.max(0, s - 0.38), N = 12;
+    for (let j = 0; j < N; j++) {
+      const g = (j + 1) / N;
+      ctx.globalAlpha = g * g * f;
+      ctx.lineWidth = 0.6 + g * 2.2;
+      tracar(ctx, pos, de + ((s - de) * j) / N, de + (s - de) * g, 2);
+    }
+    pos(s);
+    ctx.globalAlpha = f;
+    ctx.drawImage(sprite, tela.x - cabeca / 2, tela.y - cabeca / 2, cabeca, cabeca);
+    return false;
+  }
+
   /* ---------- Globo de partículas da abertura ---------- */
   const abertura = $('.abertura');
   const palco = $('.abertura-palco', abertura);
@@ -62,23 +118,8 @@
     const canvas = $('.globo');
     const ctx = canvas.getContext('2d');
     const brilho = $('.brilho');
-    const sprite = document.createElement('canvas');
-    sprite.width = sprite.height = 64;
-    const sctx = sprite.getContext('2d');
-    // Miolo firme com borda definida e um brilho curto em volta: o degradê até a borda deixava o ponto borrado.
-    const g = sctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-    g.addColorStop(0, 'rgba(236,242,247,1)');
-    g.addColorStop(0.3, 'rgba(236,242,247,1)');
-    g.addColorStop(0.4, 'rgba(226,234,241,.7)');
-    g.addColorStop(0.55, 'rgba(226,234,241,.18)');
-    g.addColorStop(0.78, 'rgba(226,234,241,.04)');
-    g.addColorStop(1, 'rgba(226,234,241,0)');
-    sctx.fillStyle = g;
-    sctx.fillRect(0, 0, 64, 64);
 
     // Aparelho fraco ou celular começa na versão leve; se os quadros caírem durante o uso, desce mais um nível.
-    const fraco = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
-    const toque = matchMedia('(pointer: coarse)').matches;
     // No toque o globo gira a 30 quadros por segundo: a velocidade vem do relógio, então o olho não vê a diferença e a bateria agradece.
     const passoMin = toque ? 29 : 0;
     let nivel = fraco || toque || innerWidth < 760 ? 'leve' : 'cheio';
@@ -92,7 +133,7 @@
     const destino = unitario([-0.15, 0.2, 0.97]);
     let msgs = [], pulsos = [], proxima = 0, acesoEm = -1e9;
     let pulsosCel = [], proximaCel = 0, acesoCelEm = -1e9;
-    const tela = { x: 0, y: 0 }, rot = [0, 0, 0];
+    const rot = [0, 0, 0];
     // Sem animação, três caminhos fixos contam a mesma história.
     const origensFixas = [[0.55, -0.35, 0.76], [0.62, 0.35, 0.7], [0.05, -0.7, 0.71]].map(unitario);
     let giro = 0.6, inclX = 0, inclY = 0, alvoX = 0, alvoY = 0;
@@ -214,14 +255,7 @@
       tela.x = a * m.ox + b * m.qx + c * m.tx; tela.y = a * m.oy + b * m.qy + c * m.ty;
     }
 
-    function linha(m, de, ate, passos) {
-      ctx.beginPath();
-      for (let j = 0; j <= passos; j++) {
-        posicao(m, de + ((ate - de) * j) / passos);
-        if (j) ctx.lineTo(tela.x, tela.y); else ctx.moveTo(tela.x, tela.y);
-      }
-      ctx.stroke();
-    }
+    function linha(m, de, ate, passos) { tracar(ctx, (s) => posicao(m, s), de, ate, passos); }
 
     function girar(p, cY, sY, cX, sX) {
       const z1 = p.x * sY + p.z * cY;
@@ -258,28 +292,6 @@
       }
     }
 
-    // Uma mensagem a caminho: o caminho percorrido marcado de leve, que se apaga depois da chegada, e o risco com cauda
-    // que afina para trás e cabeça acesa. Devolve se já chegou.
-    function cometa(m, u, f, base) {
-      const s = u < 1 ? (1 - Math.cos(Math.PI * u)) / 2 : 1;
-      ctx.lineWidth = 1;
-      ctx.globalAlpha = 0.24 * (u < 1 ? 1 : 1 - (u - 1) / 0.6) * f;
-      linha(m, 0, s, 32);
-      if (u >= 1) return true;
-      const de = Math.max(0, s - 0.38), N = 12;
-      for (let j = 0; j < N; j++) {
-        const g = (j + 1) / N;
-        ctx.globalAlpha = g * g * f;
-        ctx.lineWidth = 0.6 + g * 2.2;
-        linha(m, de + ((s - de) * j) / N, de + (s - de) * g, 2);
-      }
-      posicao(m, s);
-      const tc = base * 3.2;
-      ctx.globalAlpha = f;
-      ctx.drawImage(sprite, tela.x - tc / 2, tela.y - tc / 2, tc, tc);
-      return false;
-    }
-
     function mensagens(t, cY, sY, cX, sX, base) {
       ctx.strokeStyle = ctx.fillStyle = 'rgb(236,242,247)';
       ctx.lineCap = 'round';
@@ -300,7 +312,7 @@
           const u = (t - m.ini) / m.dur, fm = m.cel ? fc : f;
           if (u > 1.6 || fm <= 0) { msgs.splice(i, 1); continue; }
           if (!m.cel) arco(girar(pts[m.o], cY, sY, cX, sX), m);
-          if (cometa(m, u, fm, base) && !m.chegou) {
+          if (riscoDeLuz(ctx, (s) => posicao(m, s), u, fm, base * 3.2) && !m.chegou) {
             m.chegou = true;
             if (m.cel) { acesoCelEm = t; pulsosCel.push(t); } else { acesoEm = t; pulsos.push(t); }
           }
@@ -344,8 +356,6 @@
       }
     }
 
-    function suave(q) { return q * q * (3 - 2 * q); }
-
     function rolar(p) {
       alvoMorf = p;
       if (!rodando) { morf = p; desenhar(0); }
@@ -353,9 +363,7 @@
 
     function medir() {
       W = palco.clientWidth; H = palco.clientHeight;
-      // Densidade até 2: com 1,5 o celular de tela 3x via o globo com metade da nitidez. Aparelho fraco fica em 1,5,
-      // porque o 2 quase dobra os pontos a pintar e o celular lento simulado passou a engasgar.
-      dpr = Math.min(window.devicePixelRatio || 1, fraco ? 1.5 : 2);
+      dpr = densidade();
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -517,9 +525,16 @@
       espera = requestAnimationFrame(() => { medir(); if (!rodando) desenhar(0); });
     }).observe(palco);
 
+    // Onde o celular está na tela agora, para os pontos da virada saírem dele.
+    function celularNaTela() {
+      if (!abertura.classList.contains('rolagem')) return null;
+      const r = palco.getBoundingClientRect();
+      return { x: r.left + celular.x - celular.l / 2, y: r.top + celular.y - celular.a / 2, l: celular.l, a: celular.a };
+    }
+
     medir();
     desenhar(0);
-    return { ligar, rolar };
+    return { ligar, rolar, celularNaTela };
   })();
 
   /* ---------- Botão que puxa o mouse ---------- */
@@ -865,6 +880,256 @@
   });
   let acesas = -1;
 
+  /* ---------- Virada: os pontos saem do celular e pousam em cada palavra quando ela acende ---------- */
+  // Tudo depende só de P, a rolagem medida em palavras: a palavra i acende em P = i + 0,5. Antes da virada prender,
+  // P vem de -3 a 0, e é aí que os primeiros pontos saem do celular que está subindo.
+  const pontosVirada = (() => {
+    const canvas = $('.pontos-virada', virada);
+    const ctx = canvas.getContext('2d');
+    const palcoVirada = $('.virada-palco', virada);
+    const porPalavra = toque || innerWidth <= 760 ? 5 : 7;
+    const pontos = [];
+    palavras.forEach((_, i) => {
+      for (let j = 0; j < porPalavra; j++) {
+        // Onde pousa dentro da palavra, de onde sai no celular, um atraso próprio e para que lado a curva abre.
+        pontos.push({ i, px: Math.random(), py: 0.3 + Math.random() * 0.45, sx: Math.random(), sy: Math.random(), d: Math.random() * 0.5 - 0.35, lado: (Math.random() - 0.5) * 220 });
+      }
+    });
+    let caixas = [], W = 0, H = 0, P = -9, alvoP = -9, quadro = 0, ultimo = 0, rodando = false;
+
+    function medir() {
+      const pr = palcoVirada.getBoundingClientRect();
+      caixas = palavras.map((w) => { const r = w.getBoundingClientRect(); return { x: r.left - pr.left, y: r.top - pr.top, w: r.width, h: r.height }; });
+      const dpr = densidade();
+      W = innerWidth; H = innerHeight;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function desenhar() {
+      ctx.clearRect(0, 0, W, H);
+      const pr = palcoVirada.getBoundingClientRect(), cel = globo.celularNaTela();
+      const tam = toque || W <= 760 ? 3.8 : 4.4, rastro = Math.min(0.08, Math.abs(alvoP - P) * 0.12);
+      ctx.strokeStyle = 'rgb(236,242,247)';
+      ctx.lineCap = 'round';
+      ctx.lineWidth = 1;
+      for (let k = 0; k < pontos.length; k++) {
+        // Desce durante duas palavras e meia de rolagem, pousa na palavra ainda apagada e fica até ela acender;
+        // aí se apaga, e a luz passa a ser a da palavra.
+        const q = pontos[k], pouso = q.i - 0.4 + q.d, acende = q.i + 0.5;
+        const v = limitar((P - pouso) / 2.5 + 1, 0, 1);
+        if (v <= 0) continue;
+        const alfa = v < 1 ? Math.min(1, v * 5) : 1 - limitar((P - acende) / 0.8, 0, 1);
+        if (alfa <= 0) continue;
+        const c = caixas[q.i];
+        const lx = pr.left + c.x + q.px * c.w, ly = pr.top + c.y + q.py * c.h;
+        let sx, sy;
+        if (cel) { sx = cel.x + q.sx * cel.l; sy = Math.max(cel.y + q.sy * cel.a, -40 - q.sy * 160); }
+        else { sx = lx + q.lado; sy = -40 - q.sy * 160; }
+        const qx = (sx + lx) / 2 + q.lado * 0.5, qy = (sy + ly) / 2;
+        const pos = (s) => { const a = (1 - s) * (1 - s), b = 2 * (1 - s) * s, e = s * s; tela.x = a * sx + b * qx + e * lx; tela.y = a * sy + b * qy + e * ly; };
+        const s = suave(v);
+        if (v < 1 && rastro > 0.002) {
+          // Rastro só em movimento: com a rolagem parada ele ficava congelado no ar como um risco.
+          ctx.globalAlpha = 0.3 * alfa;
+          tracar(ctx, pos, suave(Math.max(0, v - rastro)), s, 4);
+        }
+        pos(s);
+        ctx.globalAlpha = 0.95 * alfa;
+        ctx.drawImage(sprite, tela.x - tam / 2, tela.y - tam / 2, tam, tam);
+        if (v >= 1) {
+          // Pousado: um brilho em volta, para se ver sobre a palavra cinza.
+          const t2 = tam * 3.2;
+          ctx.globalAlpha = 0.28 * alfa;
+          ctx.drawImage(sprite, tela.x - t2 / 2, tela.y - t2 / 2, t2, t2);
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function passo(t) {
+      const dt = Math.min(0.05, (t - (ultimo || t)) / 1000);
+      ultimo = t;
+      // A rolagem do mouse anda aos saltos; os pontos alcançam a rolagem em pouco mais de um décimo de segundo.
+      P += (alvoP - P) * (1 - Math.pow(0.0008, dt));
+      if (Math.abs(alvoP - P) < 0.002) P = alvoP;
+      desenhar();
+      if (P !== alvoP) quadro = requestAnimationFrame(passo);
+      else rodando = false;
+    }
+
+    // Chamada a cada rolagem: só trabalha com a virada na tela e a rolagem ligada.
+    function rolar() {
+      const vh = innerHeight, rv = virada.getBoundingClientRect();
+      const ativo = virada.classList.contains('rolagem') && rv.top < vh && rv.bottom > 0;
+      canvas.hidden = !ativo;
+      if (!ativo) { cancelAnimationFrame(quadro); rodando = false; return; }
+      if (!caixas.length) medir();
+      const e = limitar(1 - rv.top / vh, 0, 1);
+      const p = Math.min(1.3, Math.max(0, -rv.top / Math.max(1, virada.offsetHeight - vh) * 1.3));
+      alvoP = p * palavras.length + (e - 1) * 3;
+      if (P < -8) P = alvoP;
+      if (!rodando) { rodando = true; ultimo = 0; quadro = requestAnimationFrame(passo); }
+    }
+
+    // Tamanho da tela ou das palavras mudou (fonte carregada, giro do celular, rolagem ligada ou desligada).
+    function remedir() { caixas = []; rolar(); }
+    addEventListener('resize', remedir);
+    if (document.fonts) document.fonts.ready.then(remedir);
+    return { rolar, remedir };
+  })();
+
+  /* ---------- Fechamento: pontos espalhados mandam mensagens para o botão do WhatsApp ---------- */
+  const pontosFim = (() => {
+    const secao = $('.fim');
+    const canvas = $('.fim-pontos', secao);
+    const ctx = canvas.getContext('2d');
+    const botao = $('.botao-grande', secao);
+    const formulario = $('.formulario', secao);
+    // O botão e o link do Instagram contam um por um: no celular, o vão ao lado deles é o único lugar perto do botão.
+    const textos = [$('h2', secao), $('.fim-chamada > p', secao), $('.fim-acoes .link-seco', secao)];
+    const evitar = [...textos, botao];
+    const passoMin = toque ? 29 : 0;
+    let W = 0, H = 0, pts = [], msgs = [], pulsos = [], proxima = 0, acesoEm = -1e9, alvo = null, letras = [];
+    let naTela = false, rodando = false, ultimo = 0, quadro = 0;
+
+    function medir() {
+      const sr = secao.getBoundingClientRect(), b = botao.getBoundingClientRect();
+      alvo = { x: b.left - sr.left, y: b.top - sr.top, l: b.width, a: b.height };
+      // Só até o formulário: ali estão o título e o botão, e o desenho não precisa cobrir a seção inteira.
+      const w = secao.clientWidth, h = Math.round(formulario.getBoundingClientRect().top - sr.top);
+      // A prévia da mensagem aumenta a seção embaixo; sem mudar o tamanho daqui, os pontos ficam onde estão.
+      if (w === W && h === H) return;
+      W = w; H = h;
+      const dpr = densidade();
+      canvas.style.height = H + 'px';
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // Os pontos ficam nos espaços vazios, longe do título, do texto e dos botões.
+      const caixa = (el, f) => { const r = el.getBoundingClientRect(); return { x0: r.left - sr.left - f, y0: r.top - sr.top - f, x1: r.right - sr.left + f, y1: r.bottom - sr.top + f }; };
+      const fora = evitar.map((el) => caixa(el, 28));
+      letras = textos.map((el) => caixa(el, 8));
+      const n = W <= 760 ? 34 : 64;
+      pts = [];
+      for (let tentativa = 0; pts.length < n && tentativa < n * 30; tentativa++) {
+        const x = 16 + Math.random() * (W - 32), y = 24 + Math.random() * (H - 48);
+        if (fora.some((c) => x > c.x0 && x < c.x1 && y > c.y0 && y < c.y1)) continue;
+        pts.push({ x, y, s: 0.6 + Math.random() * 0.7, f: Math.random() * Math.PI * 2, brilhou: -1e9 });
+      }
+      // Os mais perto do botão vêm primeiro: as mensagens saem deles, e os de longe cruzariam o título.
+      const bx = alvo.x + alvo.l / 2, by = alvo.y + alvo.a / 2;
+      pts.sort((p, q) => Math.hypot(p.x - bx, p.y - by) - Math.hypot(q.x - bx, q.y - by));
+      msgs = [];
+    }
+
+    // Caminho de um ponto até a borda do botão mais perto dele: o botão fica por cima do desenho, e o risco entra nele.
+    function caminho(q, lado) {
+      const tx = limitar(q.x, alvo.x + alvo.a / 2, alvo.x + alvo.l - alvo.a / 2), ty = limitar(q.y, alvo.y, alvo.y + alvo.a);
+      return { ox: q.x, oy: q.y, tx, ty, qx: (q.x + tx) / 2 - (ty - q.y) * lado, qy: (q.y + ty) / 2 + (tx - q.x) * lado, d: Math.hypot(tx - q.x, ty - q.y) };
+    }
+    const posicao = (m) => (s) => {
+      const a = (1 - s) * (1 - s), b = 2 * (1 - s) * s, c = s * s;
+      tela.x = a * m.ox + b * m.qx + c * m.tx; tela.y = a * m.oy + b * m.qy + c * m.ty;
+    };
+    // Risco que passa por cima do título, da frase ou do link do Instagram atrapalha a leitura, e o que sai do desenho
+    // some atrás do formulário: esses não saem.
+    function livre(m) {
+      const pos = posicao(m);
+      for (let s = 0; s <= 1; s += 1 / 24) {
+        pos(s);
+        if (tela.x < 4 || tela.x > W - 4 || tela.y < 4 || tela.y > H - 4) return false;
+        if (letras.some((c) => tela.x > c.x0 && tela.x < c.x1 && tela.y > c.y0 && tela.y < c.y1)) return false;
+      }
+      return true;
+    }
+
+    function lancar(t) {
+      proxima = t + 1500 + Math.random() * 1500;
+      for (let tentativa = 0; tentativa < 6; tentativa++) {
+        const q = pts[(Math.random() * Math.ceil(pts.length * 0.45)) | 0];
+        if (!q) return;
+        const m = caminho(q, Math.random() < 0.5 ? -0.25 : 0.25);
+        if (m.d < (W <= 760 ? 40 : 60) || !livre(m)) continue;
+        q.brilhou = t;
+        m.ini = t; m.dur = 1100 + m.d * 1.1; m.chegou = false;
+        msgs.push(m);
+        return;
+      }
+    }
+
+    function desenhar(t) {
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.strokeStyle = 'rgb(236,242,247)';
+      ctx.lineCap = 'round';
+      const base = W <= 760 ? 3.4 : 4;
+      for (let i = 0; i < pts.length; i++) {
+        // Cintila devagar; quem acabou de mandar mensagem acende.
+        const q = pts[i], k = Math.max(0, 1 - (t - q.brilhou) / 900), tam = base * q.s * (1 + k * 0.8);
+        ctx.globalAlpha = (rodando ? 0.35 + 0.22 * Math.sin(t * 0.0012 + q.f) : 0.45) + k * 0.4;
+        ctx.drawImage(sprite, q.x - tam / 2, q.y - tam / 2, tam, tam);
+      }
+      if (!rodando) {
+        // Sem animação: dois caminhos fixos até o botão contam a mesma história.
+        ctx.lineWidth = 1;
+        ctx.globalAlpha = 0.22;
+        let feitos = 0;
+        for (let i = 0; i < pts.length && feitos < 2; i++) {
+          const m = caminho(pts[i], 0.25);
+          if (m.d >= (W <= 760 ? 60 : 110) && livre(m)) { tracar(ctx, posicao(m), 0, 1, 32); feitos++; }
+        }
+      }
+      for (let i = msgs.length - 1; i >= 0; i--) {
+        const m = msgs[i], u = (t - m.ini) / m.dur;
+        if (u > 1.6) { msgs.splice(i, 1); continue; }
+        if (riscoDeLuz(ctx, posicao(m), u, 1, base * 3) && !m.chegou) { m.chegou = true; acesoEm = t; pulsos.push(t); }
+      }
+      // O botão recebe: um brilho em volta e um contorno que se abre e some.
+      const kb = rodando ? Math.max(0, 1 - (t - acesoEm) / 800) : 0;
+      if (kb > 0) {
+        ctx.globalAlpha = 0.5 * kb;
+        ctx.drawImage(sprite, alvo.x - alvo.l / 2, alvo.y - alvo.a / 2, alvo.l * 2, alvo.a * 2);
+      }
+      ctx.lineWidth = 1;
+      for (let i = pulsos.length - 1; i >= 0; i--) {
+        const p = (t - pulsos[i]) / 1000;
+        if (!rodando || p >= 1) { pulsos.splice(i, 1); continue; }
+        if (!ctx.roundRect) continue;
+        const e = (1 - Math.pow(1 - p, 3)) * 18;
+        ctx.globalAlpha = 0.55 * Math.pow(1 - p, 1.5);
+        ctx.beginPath(); ctx.roundRect(alvo.x - e, alvo.y - e, alvo.l + 2 * e, alvo.a + 2 * e, alvo.a / 2 + e); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    function passo(t) {
+      if (!rodando) return;
+      if (passoMin && ultimo && t - ultimo < passoMin) { quadro = requestAnimationFrame(passo); return; }
+      ultimo = t;
+      if (t >= proxima && msgs.length < 2) lancar(t);
+      desenhar(t);
+      quadro = requestAnimationFrame(passo);
+    }
+
+    function ligar() {
+      const deve = !reduz && naTela && !document.hidden;
+      if (deve && !rodando) { rodando = true; ultimo = 0; proxima = performance.now() + 700; quadro = requestAnimationFrame(passo); }
+      else if (!deve && rodando) { rodando = false; cancelAnimationFrame(quadro); }
+      if (!rodando) desenhar(0);
+    }
+
+    new IntersectionObserver((ent) => { naTela = ent[ent.length - 1].isIntersecting; ligar(); }).observe(canvas);
+    document.addEventListener('visibilitychange', ligar);
+    let espera = 0;
+    new ResizeObserver(() => {
+      cancelAnimationFrame(espera);
+      espera = requestAnimationFrame(() => { medir(); if (!rodando) desenhar(0); });
+    }).observe(secao);
+    medir();
+    return { ligar };
+  })();
+
   const como = $('.como');
   const passos = $$('.passo', como);
   const marcas = $$('.trilha span', como);
@@ -899,6 +1164,7 @@
     passoAtual = -1; acesas = -1;
     if (!comoLigado) passos.forEach((p) => p.classList.remove('ativo', 'passou'));
     trabalhos.modos();
+    pontosVirada.remedir();
     atualizar();
   }
 
@@ -928,6 +1194,7 @@
         acesas = n;
       }
     }
+    pontosVirada.rolar();
 
     trabalhos.rolar();
 
@@ -955,6 +1222,7 @@
     reduz = e.matches;
     aplicarModos();
     globo.ligar();
+    pontosFim.ligar();
   });
   globo.ligar();
 
