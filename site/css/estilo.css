@@ -495,7 +495,10 @@ html.js .publico.aberto .publico-vertical { opacity: 0; transition: opacity .12s
   background: var(--fundo); border: 1px solid var(--fio-forte); border-radius: 999px;
   font-size: 15.5px; font-weight: 620; letter-spacing: .01em;
 }
-.itens { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+/* Cinco blocos: três em cima e dois embaixo, numa grade de seis colunas. */
+.itens { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.itens > .item { grid-column: span 2; }
+.itens > .item:nth-child(n+4) { grid-column: span 3; }
 .item {
   position: relative; isolation: isolate; margin: 0;
   padding: clamp(22px, 2vw, 28px) clamp(20px, 1.8vw, 26px) clamp(26px, 2.4vw, 32px);
@@ -504,7 +507,8 @@ html.js .publico.aberto .publico-vertical { opacity: 0; transition: opacity .12s
 /* Luz que segue o mouse pela seção inteira: acende o fundo e a borda de cada bloco perto do cursor.
    São duas camadas por cima dos blocos, recortadas no formato deles pelo JS; o disco anda por transform. */
 .entra .miolo { position: relative; }
-.luz { position: absolute; inset: 0; z-index: 1; display: none; pointer-events: none; opacity: 0; transition: opacity .4s var(--saida); }
+/* overflow: discos de 680 px ultrapassavam a tela estreita e abriam rolagem lateral em janela com mouse. */
+.luz { position: absolute; inset: 0; z-index: 1; display: none; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .4s var(--saida); }
 .luz i { position: absolute; left: 0; top: 0; will-change: transform; }
 .luz-fundo i { background: radial-gradient(circle closest-side, rgba(233, 238, 242, .08), rgba(233, 238, 242, 0) 65%); }
 .luz-borda i { background: radial-gradient(circle closest-side, var(--luz-borda), rgba(233, 238, 242, 0) 70%); }
@@ -856,6 +860,8 @@ html.js .nao-achou h1 { animation: aparece .9s var(--saida) .1s both; }
   .publico-pontos li { grid-template-columns: 36px minmax(0, 1fr); align-items: center; gap: 16px; }
   .publico-icone { width: 36px; height: 36px; }
   .itens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .itens > .item, .itens > .item:nth-child(n+4) { grid-column: auto; }
+  .itens > .item:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .trabalhos { --cartao-l: min(70vw, calc((100svh - 300px) * 1.6)); }
 }
 @media (max-width: 860px) {

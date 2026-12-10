@@ -30,12 +30,13 @@ Contexto para qualquer IA que for trabalhar nesta pasta. O conteúdo do site e o
 - **O que entra:**
   - os textos da página;
   - domínio e hospedagem (ele paga e cobra junto);
+  - o básico para o Google: título e descrição na busca, carregamento rápido e celular;
   - integrações: botão de WhatsApp, formulário que chega por e-mail e código que mede os anúncios do Instagram e do Google;
   - manutenção mensal.
 - **Também faz:**
   - sites com mais páginas;
   - identidade visual (logo, cores e fontes), que é opcional e aumenta o prazo.
-- **Não faz:** sistema completo.
+- **Não faz:** sistema completo, nem SEO como serviço (o trabalho contínuo de subir o site nas buscas). Nunca prometer posição no Google.
 - **Preço:** só sob consulta. Nenhum valor no site.
 - **Prazo:** de 7 a 15 dias, do primeiro contato até a página no ar.
 - **Ajustes:** à vontade até aprovar o layout. Depois, só texto e imagem; mudança maior vira orçamento à parte.
