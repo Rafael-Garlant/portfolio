@@ -527,15 +527,28 @@
 
       <form class="formulario" id="formulario" novalidate>
         <div class="formulario-campos">
+          <!-- Só aparece com a chave do Web3Forms no CONFIG: sem ela, o formulário só abre o WhatsApp. -->
+          <fieldset class="campo opcoes" data-canal hidden>
+            <legend>Como prefere conversar</legend>
+            <div class="opcoes-lista">
+              <label class="opcao"><input type="radio" name="canal" value="whatsapp" checked><span class="opcao-corpo"><span class="opcao-marca"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-marcado"/></svg></span><span class="opcao-texto" data-texto="WhatsApp">WhatsApp</span></span></label>
+              <label class="opcao"><input type="radio" name="canal" value="email"><span class="opcao-corpo"><span class="opcao-marca"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-marcado"/></svg></span><span class="opcao-texto" data-texto="E-mail">E-mail</span></span></label>
+            </div>
+          </fieldset>
           <div class="campo">
             <label for="f-nome">Nome</label>
             <input id="f-nome" name="nome" type="text" autocomplete="name" required aria-describedby="f-nome-erro">
             <p class="erro" id="f-nome-erro"></p>
           </div>
-          <div class="campo">
+          <div class="campo" data-campo-contato="whatsapp">
             <label for="f-whats">Seu WhatsApp, com DDD</label>
             <input id="f-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="f-whats-erro">
             <p class="erro" id="f-whats-erro"></p>
+          </div>
+          <div class="campo" data-campo-contato="email" hidden>
+            <label for="f-email">Seu e-mail</label>
+            <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="f-email-erro">
+            <p class="erro" id="f-email-erro"></p>
           </div>
           <fieldset class="campo opcoes">
             <legend>Tipo de negócio</legend>

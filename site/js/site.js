@@ -1401,33 +1401,64 @@
     secao.classList.add('conversa-viva');
   })();
 
-  /* ---------- Formulário: valida e abre o WhatsApp com tudo preenchido ---------- */
+  /* ---------- Formulário: valida e envia pelo WhatsApp ou, com o Web3Forms ligado, por e-mail ---------- */
   const form = $('#formulario');
   const retorno = $('#formulario-retorno');
-  if (CONFIG.WEB3FORMS) $('[data-nota-envio]').textContent = 'O WhatsApp abre com a sua mensagem pronta, e ela também chega no meu e-mail.';
+  const botaoForm = $('.botao-form', form);
+  const notaEnvio = $('[data-nota-envio]', form);
+  // O canal escolhido decide o campo de contato, o texto do botão e por onde a mensagem vai.
+  let canal = 'whatsapp', enviando = false;
+  const porCanal = {
+    whatsapp: { botao: 'Enviar pelo WhatsApp', nota: CONFIG.WEB3FORMS ? 'O WhatsApp abre com a sua mensagem pronta, e ela também chega no meu e-mail.' : 'O WhatsApp abre com a sua mensagem pronta para enviar.' },
+    email: { botao: 'Enviar por e-mail', nota: 'A mensagem chega no meu e-mail, e eu respondo no seu.' }
+  };
 
-  // Cópia por e-mail: o contato chega mesmo se a pessoa abrir o WhatsApp e desistir de enviar.
-  // keepalive deixa o envio terminar mesmo se a pessoa sair da página.
-  function enviarEmail() {
-    if (form.elements.botcheck.checked) return;
-    fetch('https://api.web3forms.com/submit', {
+  // Envio pelo Web3Forms. O campo email vira o endereço de resposta; keepalive deixa o envio terminar
+  // mesmo se a pessoa sair da página. Erro de servidor e excesso de envios também respondem sem success.
+  function postar(dados) {
+    return fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        access_key: CONFIG.WEB3FORMS,
-        subject: 'Novo contato pelo site: ' + v('nome'),
-        from_name: 'Site Rafael Garlant',
-        Nome: v('nome'), WhatsApp: v('whatsapp'), 'Tipo de negócio': v('tipo'), Mensagem: v('mensagem')
-      }),
+      body: JSON.stringify({ access_key: CONFIG.WEB3FORMS, subject: 'Novo contato pelo site: ' + v('nome'), from_name: 'Site Rafael Garlant', ...dados }),
       keepalive: true
-    })
-      .then((r) => r.json())
-      .then((d) => { if (d.success) retorno.append('. Uma cópia também chegou no meu e-mail.'); })
+    }).then((r) => r.json()).then((d) => d.success === true);
+  }
+  // Cópia por e-mail no canal WhatsApp: o contato chega mesmo se a pessoa abrir o WhatsApp e desistir de enviar.
+  function enviarCopia() {
+    if (form.elements.botcheck.checked) return;
+    postar({ Nome: v('nome'), WhatsApp: v('whatsapp'), 'Tipo de negócio': v('tipo'), Mensagem: v('mensagem') })
+      .then((ok) => { if (ok) retorno.append('. Uma cópia também chegou no meu e-mail.'); })
       .catch(() => {});
+  }
+  function enviarPorEmail() {
+    enviando = true;
+    botaoForm.disabled = true;
+    botaoForm.textContent = 'Enviando…';
+    // Robô que marcou o campo escondido vê o mesmo retorno, e nada é enviado.
+    (form.elements.botcheck.checked ? Promise.resolve(true) : postar({ email: v('email'), Nome: v('nome'), 'Tipo de negócio': v('tipo'), Mensagem: v('mensagem') }))
+      .catch(() => false)
+      .then((ok) => {
+        enviando = false;
+        botaoForm.disabled = false;
+        botaoForm.textContent = porCanal.email.botao;
+        retorno.className = 'formulario-retorno ' + (ok ? 'ok' : 'problema');
+        if (ok) {
+          retorno.textContent = 'Pronto. A sua mensagem chegou no meu e-mail, e eu respondo em ' + v('email') + '.';
+          registrar('Formulário enviado (e-mail)');
+        } else {
+          retorno.textContent = 'Não deu para enviar agora. Tente de novo em instantes ou ';
+          const a = document.createElement('a');
+          a.href = linkWhats(CONFIG.MENSAGEM + '\n\n' + montarMensagem()); a.target = '_blank'; a.rel = 'noopener';
+          a.textContent = 'chame no WhatsApp';
+          retorno.append(a, '.');
+        }
+        retorno.focus();
+      });
   }
   const regras = {
     nome: (v) => v.trim().length >= 2 ? '' : 'Escreva o seu nome.',
     whatsapp: (v) => { const d = v.replace(/\D/g, ''); return d.length >= 10 && d.length <= 13 ? '' : 'Escreva o WhatsApp com DDD, só com números ou no formato (11) 9XXXX-XXXX.'; },
+    email: (v) => /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(v.trim()) ? '' : 'Escreva o seu e-mail completo, como nome@exemplo.com.',
     tipo: (v) => v ? '' : 'Escolha o tipo de negócio.',
     mensagem: (v) => v.trim().length >= 3 ? '' : 'Escreva em poucas palavras o que você precisa.'
   };
@@ -1441,12 +1472,14 @@
     $('#' + lista[0].getAttribute('aria-describedby')).textContent = msg;
     return !msg;
   }
-  const campos = Object.keys(regras);
+  // O campo de contato que vale é o do canal: whatsapp ou email.
+  const campos = () => ['nome', canal, 'tipo', 'mensagem'];
 
-  // Uma montagem só: o envio junta os pedaços em texto e a prévia desenha os mesmos pedaços.
+  // Uma montagem só: o envio junta os pedaços em texto e a prévia desenha os mesmos pedaços. No e-mail chegam
+  // só os campos, sem a saudação, que é a abertura da conversa no WhatsApp.
   const pedacos = () => [
-    CONFIG.MENSAGEM + '\n\nNome: ', { campo: 'nome' },
-    '\nWhatsApp: ', { campo: 'whatsapp' },
+    canal === 'email' ? 'Nome: ' : CONFIG.MENSAGEM + '\n\nNome: ', { campo: 'nome' },
+    canal === 'email' ? '\nE-mail: ' : '\nWhatsApp: ', { campo: canal },
     '\nTipo de negócio: ', { campo: 'tipo' },
     '\nMensagem: ', { campo: 'mensagem' }
   ];
@@ -1454,7 +1487,7 @@
 
   const previa = $('.previa', form);
   const previaTexto = $('[data-previa]', form);
-  const vazios = { nome: 'seu nome', whatsapp: 'seu número com DDD', tipo: 'sua escolha', mensagem: 'o que você precisa' };
+  const vazios = { nome: 'seu nome', whatsapp: 'seu número com DDD', email: 'seu e-mail', tipo: 'sua escolha', mensagem: 'o que você precisa' };
   function desenharPrevia() {
     previaTexto.replaceChildren(...pedacos().map((p) => {
       if (typeof p === 'string') return p;
@@ -1465,8 +1498,26 @@
       return s;
     }));
   }
+  function trocarCanal(novo) {
+    canal = novo;
+    $$('[data-campo-contato]', form).forEach((campo) => {
+      const n = campo.dataset.campoContato;
+      campo.hidden = n !== canal;
+      // O erro do campo que saiu de cena não fica pendurado.
+      if (n !== canal) { form.elements[n].removeAttribute('aria-invalid'); $('#' + form.elements[n].getAttribute('aria-describedby')).textContent = ''; }
+    });
+    botaoForm.textContent = porCanal[canal].botao;
+    notaEnvio.textContent = porCanal[canal].nota;
+    retorno.className = 'formulario-retorno'; retorno.textContent = '';
+    desenharPrevia();
+  }
+  if (CONFIG.WEB3FORMS) {
+    $('[data-canal]', form).hidden = false;
+    form.addEventListener('change', (e) => { if (e.target.name === 'canal') trocarCanal(e.target.value); });
+  }
   previa.hidden = false;
-  desenharPrevia();
+  // O navegador pode devolver a escolha de uma visita anterior ao recarregar.
+  trocarCanal(CONFIG.WEB3FORMS ? form.elements.canal.value : 'whatsapp');
   // Marca na prévia a linha do campo em uso, para ligar o que se digita ao que vai chegar.
   form.addEventListener('focusin', (e) => { if (regras[e.target.name]) previa.dataset.ativo = e.target.name; });
   form.addEventListener('focusout', () => { delete previa.dataset.ativo; });
@@ -1478,7 +1529,8 @@
   });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const invalidos = campos.filter((n) => !conferir(n));
+    if (enviando) return;
+    const invalidos = campos().filter((n) => !conferir(n));
     retorno.className = 'formulario-retorno';
     if (invalidos.length) {
       retorno.classList.add('problema');
@@ -1486,6 +1538,7 @@
       controles(invalidos[0])[0].focus();
       return;
     }
+    if (canal === 'email') return enviarPorEmail();
     const url = linkWhats(montarMensagem());
     const janela = window.open(url, '_blank');
     if (janela) janela.opener = null;
@@ -1499,6 +1552,6 @@
     retorno.append(a);
     retorno.focus();
     registrar('Formulário enviado');
-    if (CONFIG.WEB3FORMS) enviarEmail();
+    if (CONFIG.WEB3FORMS) enviarCopia();
   });
 })();

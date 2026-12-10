@@ -776,6 +776,7 @@ html.js .previa { grid-area: previa; }
 html.js .formulario-fim { grid-area: fim; }
 .formulario-campos { display: grid; gap: 22px; }
 .campo { display: grid; gap: 8px; }
+.campo[hidden] { display: none; }
 .campo label { font-weight: 600; font-size: 15.5px; }
 .campo input, .campo textarea {
   width: 100%; min-height: 50px; padding: 12px 14px;
@@ -840,6 +841,7 @@ html.js .formulario-fim { grid-area: fim; }
 .previa [data-campo] { text-decoration: underline 1px transparent; text-underline-offset: .28em; transition: text-decoration-color .2s; }
 .previa[data-ativo="nome"] [data-campo="nome"],
 .previa[data-ativo="whatsapp"] [data-campo="whatsapp"],
+.previa[data-ativo="email"] [data-campo="email"],
 .previa[data-ativo="tipo"] [data-campo="tipo"],
 .previa[data-ativo="mensagem"] [data-campo="mensagem"] { text-decoration-color: var(--cromo); }
 
@@ -851,6 +853,7 @@ html.js .formulario-fim { grid-area: fim; }
   background: var(--degrade-botao); color: #0A0A0B; font-weight: 650; font-size: 17px;
 }
 .botao-form:active { transform: scale(.98); }
+.botao-form:disabled { cursor: progress; opacity: .7; transform: none; }
 .formulario-nota { color: var(--apoio); font-size: 15px; flex: 1 1 200px; }
 .formulario-retorno { flex: 1 1 100%; font-size: 16px; }
 .formulario-retorno:empty { display: none; }

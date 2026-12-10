@@ -8,7 +8,7 @@ Contexto para qualquer IA que for trabalhar nesta pasta. O conteúdo do site e o
 - **O que vende:** landing pages e sites sob medida, com animação e interação.
 - **A ideia central, nas palavras dele:** um site mostra melhor a empresa e pode trazer cliente, e muita gente não sabe disso.
 - **Instagram profissional:** @rafaelgarlant. Foi criado só para o portfólio.
-- **Contato no site:** WhatsApp, Instagram e formulário. Sem e-mail.
+- **Contato no site:** WhatsApp, Instagram e formulário, que envia por WhatsApp ou por e-mail (Web3Forms). O endereço de e-mail dele não aparece no site.
 - **Domínio:** ainda não tem. Pensa em "garlant".
 - **Foto:** não aparece no site. Quem quiser ver o Rafael, vê pelo Instagram e pelo WhatsApp.
 - **Ferramenta:** constrói com o Claude Code. Isso não aparece no site.
