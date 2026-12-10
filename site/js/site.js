@@ -637,6 +637,7 @@
   (() => {
     const secao = $('.perguntas');
     const trocas = $$('.troca', secao);
+    const convite = $('.conversa-convite', secao);
     const aviso = document.createElement('p');
     aviso.className = 'so-leitor';
     aviso.setAttribute('role', 'status');
@@ -657,9 +658,26 @@
       b.innerHTML = '<span class="marca-estado" aria-hidden="true"></span>';
       b.append($('.troca-pergunta', troca).textContent);
       b.addEventListener('click', () => escolher(i));
+      if (troca.hasAttribute('data-subpergunta')) b.classList.add('pergunta-sub');
       li.append(b);
       lista.append(li);
       return b;
+    });
+
+    // A subpergunta continua a conversa de cima: a troca anterior reaparece parada, e só a pergunta nova chega.
+    trocas.forEach((troca, i) => {
+      if (!i || !troca.hasAttribute('data-subpergunta')) return;
+      const contexto = document.createElement('div');
+      contexto.className = 'troca-contexto';
+      contexto.setAttribute('aria-hidden', 'true');
+      for (const classe of ['troca-pergunta', 'troca-resposta']) {
+        const p = document.createElement('p');
+        p.className = classe;
+        p.textContent = trocas[i - 1].querySelector(':scope > .' + classe).textContent;
+        contexto.append(p);
+      }
+      troca.prepend(contexto);
+      troca.classList.add('troca-seguida');
     });
 
     function marcar(i) {
@@ -672,23 +690,44 @@
     function escolher(i) {
       if (i === atual) return;
       clearTimeout(espera);
+      const troca = trocas[i];
+      const contexto = $('.troca-contexto', troca);
+      // Vindo da pergunta de cima, guarda onde a troca dela estava: o contexto sobe dali em vez de pular.
+      const deCima = contexto && atual === i - 1;
+      const antes = deCima ? trocas[atual].querySelector(':scope > .troca-pergunta').getBoundingClientRect().top : 0;
+      const conviteAntes = convite.getBoundingClientRect().top;
       trocas[atual].classList.remove('ativa', 'chegou', 'esperando', 'respondeu');
       atual = i;
       marcar(i);
       // No celular as perguntas rolam de lado: a escolhida fica inteira à vista.
       botoes[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduz ? 'auto' : 'smooth' });
-      const troca = trocas[i];
-      const resposta = $('.troca-resposta', troca).textContent;
+      // O desenho dentro da resposta é aria-hidden: o leitor de tela ouve só o texto.
+      const corpo = troca.querySelector(':scope > .troca-resposta').cloneNode(true);
+      $$('[aria-hidden="true"]', corpo).forEach((el) => el.remove());
+      const resposta = corpo.textContent.trim();
       troca.classList.add('ativa');
       if (reduz) { aviso.textContent = resposta; return; }
       aviso.textContent = '';
+      // O quadro muda de altura quando a subpergunta abre ou fecha: o convite do fim desliza até o lugar novo.
+      const desce = conviteAntes - convite.getBoundingClientRect().top;
+      if (Math.abs(desce) > 1) {
+        convite.animate([{ transform: `translate3d(0, ${desce}px, 0)` }, { transform: 'none' }], { duration: 760, easing: 'cubic-bezier(.33, 1, .68, 1)' });
+      }
+      if (contexto) {
+        const quadros = deCima
+          ? [{ transform: `translate3d(0, ${antes - contexto.getBoundingClientRect().top}px, 0)` }, { transform: 'none' }]
+          : [{ opacity: 0 }, { opacity: 1 }];
+        // Curva mais mansa que a do resto do site: o contexto percorre centenas de pixels e não pode dar tranco.
+        contexto.animate(quadros, { duration: deCima ? 760 : 320, easing: 'cubic-bezier(.33, 1, .68, 1)' });
+      }
       troca.append(digitando);
       troca.classList.add('chegou', 'esperando');
+      // A subpergunta espera o contexto assentar antes de responder.
       espera = setTimeout(() => {
         troca.classList.remove('esperando');
         troca.classList.add('respondeu');
         aviso.textContent = resposta;
-      }, 400);
+      }, contexto ? 950 : 400);
     }
 
     trocas[0].classList.add('ativa');
