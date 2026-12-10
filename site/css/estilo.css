@@ -59,6 +59,9 @@
   --item-raio: 18px;
   --luz-borda: rgba(233, 238, 242, .7);
   --tracejado: rgba(255, 255, 255, .3);
+  /* Pontos que seguem a página: miolo firme e o brilho em volta, os mesmos dos pontos desenhados. */
+  --ponto: #ECF2F7;
+  --ponto-brilho: 226, 234, 241;
   /* Barra de rolagem da página. */
   --barra-trilho: #0A0A0B;
   --barra-polegar: #60606A;
@@ -279,6 +282,14 @@ html.js .abertura-acoes { animation: aparece .9s var(--saida) .26s both; }
 .virada { position: relative; }
 /* Os pontos que descem do celular e pousam nas palavras: presos à tela enquanto a virada passa, por cima do texto. */
 .pontos-virada { position: fixed; inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; }
+/* Os pontos que seguem a página depois da virada. Pousados, moram na página (ou no palco preso) e rolam junto;
+   o voo é desenhado na tela por cima de tudo, menos do topo. */
+.pontos-pagina { position: absolute; left: 0; top: 0; z-index: 6; width: 100%; height: 0; pointer-events: none; }
+.pp {
+  position: absolute; left: 0; top: 0; z-index: 6; width: 20px; height: 20px; margin: -10px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, var(--ponto) 0 30%, rgba(var(--ponto-brilho), .7) 40%, rgba(var(--ponto-brilho), .18) 55%, rgba(var(--ponto-brilho), .04) 78%, rgba(var(--ponto-brilho), 0));
+}
+.riscos-pagina { position: fixed; inset: 0; z-index: 45; width: 100%; height: 100%; pointer-events: none; }
 .virada-palco { padding: clamp(96px, 12vw, 160px) 0; }
 .virada.rolagem { height: 230vh; }
 .virada.rolagem .virada-palco {

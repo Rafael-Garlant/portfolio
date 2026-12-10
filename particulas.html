@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Partículas · Rafael Garlant</title>
+<style>
+@font-face {
+  font-family: "Archivo";
+  font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+  src: url("site/fontes/archivo-latin.woff2") format("woff2");
+}
+:root {
+  --fundo: #0A0A0B;
+  --profundo: #070708;
+  --placa: #111114;
+  --tinta: #ECECEE;
+  --apoio: #A1A1A8;
+  --fraco: #85858D;
+  --cromo: #E9EEF2;
+  --fio: rgba(255, 255, 255, .09);
+  --fio-forte: rgba(255, 255, 255, .16);
+  --tracejado: rgba(255, 255, 255, .3);
+  --luz-borda: rgba(233, 238, 242, .7);
+  --balao-fundo: #17171B;
+  --janela-barra: #141418;
+  --degrade-cromo: linear-gradient(180deg, #FFFFFF 10%, #D5DCE2 42%, #8E99A4 60%, #E9EEF2 92%);
+  --degrade-botao: linear-gradient(170deg, #FFFFFF 0%, #DCE2E7 40%, #A9B3BC 62%, #E9EEF2 100%);
+  --largo: 125%;
+  --saida: cubic-bezier(.16, 1, .3, 1);
+  --fonte: "Archivo", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --barra: 72px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--fundo); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--tinta); background: var(--fundo);
+  font-family: var(--fonte); font-size: 17px; line-height: 1.55; font-stretch: 100%;
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+::selection { background: var(--cromo); color: var(--fundo); }
+h1, h2, h3, p, dl, dd, figure { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 2px solid var(--cromo); outline-offset: 3px; border-radius: 6px; }
+.miolo { width: min(1280px, 100% - 64px); margin-inline: auto; }
+.cromado {
+  background: var(--degrade-cromo);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@media (forced-colors: active) { .cromado { background: none; color: CanvasText; } }
+
+/* ---------- Barra fixa: as três ideias e o selo ---------- */
+.barra {
+  position: fixed; inset: 0 0 auto; z-index: 60;
+  background: rgba(10, 10, 11, .84);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2);
+  border-bottom: 1px solid var(--fio);
+}
+.barra-linha { display: flex; align-items: center; gap: 20px; min-height: var(--barra); }
+.barra-marca { flex: 1 1 0; min-width: 0; font-size: 15px; color: var(--apoio); white-space: nowrap; }
+.barra-marca strong { color: var(--tinta); font-weight: 650; }
+.seletor {
+  display: flex; gap: 4px; padding: 4px;
+  background: var(--placa); border: 1px solid var(--fio-forte); border-radius: 999px;
+}
+.seletor button {
+  min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; cursor: pointer;
+  background: none; color: var(--apoio); font-size: 15px; font-weight: 600; white-space: nowrap;
+  transition: background-color .25s, color .25s;
+}
+.seletor button:hover { color: var(--tinta); background: rgba(255, 255, 255, .05); }
+.seletor button[aria-pressed="true"] { background: var(--degrade-botao); color: var(--fundo); }
+.selo-caixa { flex: 1 1 0; display: flex; justify-content: flex-end; }
+.selo {
+  display: inline-flex; align-items: center; gap: 9px; min-height: 36px; padding: 0 14px 0 12px;
+  border: 1px solid var(--fio); border-radius: 999px;
+  color: var(--apoio); font-size: 14px; font-weight: 600; white-space: nowrap;
+  transition: color .3s, border-color .3s;
+}
+.selo i {
+  width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--fraco);
+  transition: background-color .3s, border-color .3s, box-shadow .3s;
+}
+.selo.vivo { color: var(--tinta); border-color: var(--fio-forte); }
+.selo.vivo i { background: var(--cromo); border-color: var(--cromo); box-shadow: 0 0 10px rgba(233, 238, 242, .75); }
+
+/* ---------- Abertura da prancha ---------- */
+.intro { padding-top: calc(var(--barra) + clamp(48px, 7vw, 96px)); }
+.intro-data { color: var(--fraco); font-size: 15px; }
+.intro h1 {
+  margin-top: 18px; max-width: 16ch;
+  font-size: clamp(36px, 5.2vw, 76px); font-stretch: var(--largo); font-weight: 540;
+  line-height: 1; letter-spacing: -0.035em; text-wrap: balance;
+}
+.intro-apoio { margin-top: 26px; max-width: 62ch; color: var(--apoio); font-size: clamp(17px, 1.4vw, 19px); text-wrap: pretty; }
+
+.sobre {
+  margin-top: clamp(36px, 4vw, 52px);
+  background: var(--placa); border: 1px solid var(--fio); border-radius: 22px;
+}
+.sobre summary {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px;
+  min-height: 64px; padding: 14px 22px 14px 26px; cursor: pointer; list-style: none;
+  border-radius: 22px;
+}
+.sobre summary::-webkit-details-marker { display: none; }
+.sobre-nome { font-size: clamp(20px, 1.8vw, 24px); font-stretch: var(--largo); font-weight: 580; letter-spacing: -0.015em; line-height: 1.15; }
+.sobre-tag {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 12px;
+  border: 1px solid var(--fio-forte); border-radius: 999px; color: var(--tinta); font-size: 13.5px; font-weight: 600;
+}
+.sobre-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cromo); box-shadow: 0 0 10px rgba(233, 238, 242, .7); }
+.sobre-tag[hidden] { display: none; }
+.sobre-abre { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; color: var(--apoio); font-size: 15px; font-weight: 600; }
+.sobre-abre svg { width: 16px; height: 16px; transition: transform .4s var(--saida); }
+.sobre[open] .sobre-abre svg { transform: rotate(180deg); }
+.sobre-abre .fechado { display: none; }
+.sobre:not([open]) .sobre-abre .aberto { display: none; }
+.sobre:not([open]) .sobre-abre .fechado { display: inline; }
+.sobre-corpo { padding: 4px 26px 26px; border-top: 1px solid var(--fio); }
+.sobre-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 22px 32px; padding-top: 22px; }
+.sobre-lista dt { color: var(--fraco); font-size: 13.5px; font-weight: 600; letter-spacing: .01em; }
+.sobre-lista dd { margin-top: 4px; color: #C9C9CE; font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+.sobre-pe { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 26px; }
+.parado-botao {
+  display: inline-flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 20px 0 16px;
+  background: none; border: 1px solid var(--fio-forte); border-radius: 999px; cursor: pointer;
+  font-size: 15px; font-weight: 600;
+  transition: background-color .25s, color .25s, border-color .25s;
+}
+.parado-botao:hover { background: #17171B; border-color: rgba(255, 255, 255, .3); }
+.parado-botao i { width: 30px; height: 18px; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .42); position: relative; transition: border-color .25s; }
+.parado-botao i::after {
+  content: ""; position: absolute; left: 2px; top: 2px; width: 11px; height: 11px; border-radius: 50%;
+  background: var(--apoio); transition: transform .3s var(--saida), background-color .25s;
+}
+.parado-botao[aria-pressed="true"] { background: var(--cromo); border-color: var(--cromo); color: var(--fundo); }
+.parado-botao[aria-pressed="true"] i { border-color: var(--fundo); }
+.parado-botao[aria-pressed="true"] i::after { transform: translateX(12px); background: var(--fundo); }
+.parado-botao:disabled { opacity: .55; cursor: default; }
+.sobre-nota { color: var(--fraco); font-size: 14.5px; }
+
+.rumo {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  margin-top: clamp(56px, 7vw, 96px); padding-bottom: 16px; border-bottom: 1px solid var(--fio);
+  color: var(--fraco); font-size: 15px;
+}
+.rumo svg { width: 16px; height: 16px; vertical-align: -3px; margin-left: 6px; }
+
+/* ---------- Maquete do site ---------- */
+.maquete { position: relative; overflow: clip; }
+/* Camada dos pontos que andam com a página: mesma origem da maquete, por cima de tudo, sem pegar clique. */
+.camada { position: absolute; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
+.camada svg { position: absolute; left: 0; top: 0; overflow: visible; }
+/* Camadas presas à tela, das ideias que andam com o dedo e dos riscos. */
+.tela-pontos, .tela-risco { position: fixed; inset: 0; z-index: 40; pointer-events: none; width: 100%; height: 100%; }
+
+/* O ponto de luz: miolo firme e brilho curto, como o ponto do globo. */
+.pt {
+  position: absolute; left: 0; top: 0; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%;
+  background: radial-gradient(circle closest-side, #F4F8FB 0 30%, rgba(226, 234, 241, .7) 40%, rgba(226, 234, 241, .18) 58%, rgba(226, 234, 241, .04) 80%, rgba(226, 234, 241, 0));
+  will-change: transform;
+}
+.pt.eco { opacity: 0; }
+.pt.aceso { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
+.bola { position: absolute; left: 0; top: 0; width: 20px; height: 20px; margin: -10px 0 0 -10px; will-change: transform; }
+.bola::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle closest-side, #F4F8FB 0 30%, rgba(226, 234, 241, .7) 40%, rgba(226, 234, 241, .18) 58%, rgba(226, 234, 241, .04) 80%, rgba(226, 234, 241, 0));
+}
+.cauda {
+  position: absolute; right: 50%; top: 50%; width: 40px; height: 3px; margin-top: -1.5px; border-radius: 3px;
+  background: linear-gradient(90deg, rgba(236, 242, 247, 0), rgba(236, 242, 247, .55));
+  transform-origin: 100% 50%; transform: scaleX(0);
+}
+
+.m-secao { position: relative; padding: clamp(96px, 11vw, 160px) 0; }
+.m-cabeca h2 {
+  font-size: clamp(40px, 6vw, 92px); font-stretch: var(--largo); font-weight: 560;
+  line-height: .98; letter-spacing: -0.035em;
+}
+.m-cabeca p { margin-top: 18px; max-width: 44ch; color: var(--apoio); font-size: clamp(17px, 1.4vw, 19px); }
+
+/* Borda que acende quando um ponto bate ou chega (só opacidade). */
+.acende { position: relative; }
+.acende::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+  border: 1px solid var(--luz-borda); box-shadow: 0 0 24px -6px rgba(233, 238, 242, .5);
+  opacity: 0; transition: opacity .7s var(--saida);
+}
+.acende.bateu::after { opacity: 1; transition-duration: .06s; }
+
+.botao {
+  position: relative; display: inline-flex; align-items: center; overflow: hidden;
+  min-height: 54px; padding: 0 1.6em; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--degrade-botao); color: #0A0A0B;
+  font-weight: 650; font-size: 17px; line-height: 1; text-decoration: none;
+  box-shadow: 0 10px 40px -12px rgba(233, 238, 242, .35);
+}
+.botao::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .85) 50%, transparent 70%);
+  transform: translate3d(-120%, 0, 0); transition: transform .9s var(--saida);
+}
+.botao:hover::after { transform: translate3d(120%, 0, 0); }
+.botao span { position: relative; z-index: 1; }
+.botao-grande { min-height: 64px; font-size: 19px; padding: 0 1.9em; }
+/* O botão do WhatsApp recebe: anel que se abre e brilho em volta, fora do recorte do botão. */
+.botao-casa { position: relative; display: inline-flex; }
+.anel, .halo { position: absolute; pointer-events: none; opacity: 0; }
+.anel { inset: 0; border-radius: 999px; border: 1px solid var(--cromo); }
+.halo { inset: -70% -22%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(233, 238, 242, .34), rgba(233, 238, 242, 0)); }
+.link-seco {
+  display: inline-flex; align-items: center; min-height: 44px;
+  color: var(--tinta); font-weight: 560; text-decoration: underline;
+  text-decoration-thickness: 1px; text-underline-offset: .3em; text-decoration-color: var(--fio-forte);
+  transition: text-decoration-color .25s;
+}
+.link-seco:hover { text-decoration-color: var(--cromo); }
+.marca-estado { flex: none; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--fraco); }
+.marca-estado.acesa { border-color: var(--cromo); background: var(--cromo); box-shadow: 0 0 12px rgba(233, 238, 242, .6); }
+
+/* Topo do site, como ele aparece no alto da página. */
+.m-topo { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 68px; }
+.m-marca { font-weight: 650; font-stretch: var(--largo); letter-spacing: -0.01em; }
+.m-nav { display: flex; align-items: center; gap: 28px; color: var(--apoio); font-size: 15.5px; }
+.m-nav b { font-weight: 500; }
+
+/* 1. Abertura */
+.m-abertura { position: relative; isolation: isolate; overflow: hidden; }
+.m-abertura-luz {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(40% 55% at 74% 46%, rgba(200, 214, 226, .12), transparent 70%),
+    radial-gradient(60% 40% at 25% 110%, rgba(233, 238, 242, .06), transparent 70%);
+}
+.grao {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .05;
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.m-abertura-corpo { min-height: min(86vh, 860px); display: flex; flex-direction: column; justify-content: center; padding: 64px 0 120px; }
+.titulo {
+  max-width: 10.6em;
+  font-size: clamp(38px, 5.6vw, 90px); font-stretch: var(--largo); font-weight: 560;
+  line-height: 1.01; letter-spacing: -0.035em;
+}
+.abertura-apoio { margin-top: clamp(20px, 2.2vw, 30px); max-width: 40ch; color: #B4B4BB; font-size: clamp(17px, 1.45vw, 20px); line-height: 1.5; }
+.abertura-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: clamp(28px, 3vw, 44px); }
+
+/* 2. Virada */
+.virada-texto {
+  max-width: 17em;
+  font-size: clamp(30px, 4.5vw, 70px); font-stretch: var(--largo); font-weight: 520;
+  line-height: 1.06; letter-spacing: -0.03em;
+}
+.virada-texto h2 { font: inherit; letter-spacing: inherit; }
+.virada-texto p { margin-top: .35em; color: var(--fraco); }
+.virada-nota { margin-top: clamp(36px, 4vw, 56px); max-width: 46ch; color: var(--apoio); font-size: clamp(17px, 1.4vw, 19px); }
+
+/* 3. Para quem */
+.faixa {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; margin-top: clamp(40px, 5vw, 64px);
+  padding-block: 26px; border-block: 1px solid var(--fio);
+  font-size: clamp(22px, 2.6vw, 38px); font-stretch: var(--largo); font-weight: 520; letter-spacing: -0.02em; color: var(--fraco);
+}
+.faixa i { width: 8px; height: 8px; border-radius: 50%; background: var(--cromo); opacity: .5; }
+.publicos { display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr; gap: 12px; margin-top: clamp(32px, 4vw, 48px); }
+.publico {
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 18px; min-height: 340px;
+  padding: clamp(24px, 2.6vw, 36px); border-radius: 22px;
+  background: var(--placa); border: 1px solid var(--fio);
+}
+.publico h3 { font-size: clamp(21px, 1.75vw, 25px); font-stretch: var(--largo); font-weight: 560; line-height: 1.12; letter-spacing: -0.02em; }
+.publico.aberto { justify-content: space-between; background: linear-gradient(180deg, rgba(233, 238, 242, .06), rgba(233, 238, 242, 0) 70%), var(--placa); border-color: var(--fio-forte); }
+.publico-frase { font-size: clamp(22px, 2vw, 28px); line-height: 1.2; letter-spacing: -0.01em; max-width: 22ch; }
+.publico-pontos { display: grid; gap: 10px; color: var(--apoio); }
+.publico-pontos li { display: flex; gap: 12px; }
+.publico-pontos li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: .62em; border-radius: 50%; background: var(--apoio); }
+.publico-mais { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--fio-forte); color: var(--apoio); }
+.publico-mais svg { width: 16px; height: 16px; }
+
+/* 4. Trabalhos */
+.lista-trabalhos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); margin-top: clamp(40px, 5vw, 64px); }
+.trabalho { display: flex; flex-direction: column; border-radius: 18px; background: var(--placa); border: 1px solid var(--fio); overflow: hidden; }
+.janela-barra { display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 14px; background: var(--janela-barra); border-bottom: 1px solid var(--fio); }
+.janela-barra::before { content: ""; width: 34px; height: 8px; flex: none; background: radial-gradient(circle at 4px 4px, #3A3A42 3.5px, transparent 4px) 0 0 / 13px 8px repeat-x; }
+.janela-endereco { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--fraco); font-size: 13px; text-align: center; padding-right: 46px; }
+.janela-tela { aspect-ratio: 16 / 10; overflow: hidden; background: #0E0E10; }
+.janela-tela img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.trabalho-info { display: grid; gap: 6px; padding: 20px 22px 18px; }
+.trabalho-nome { font-size: clamp(21px, 1.75vw, 25px); font-stretch: var(--largo); font-weight: 560; line-height: 1.12; letter-spacing: -0.02em; }
+.trabalho-desc { color: var(--apoio); }
+.trabalho-pe { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; }
+.trabalho-estado { display: inline-flex; align-items: center; gap: 10px; color: var(--apoio); font-size: 15px; }
+
+/* 5. O que entra */
+.pacote {
+  position: relative; margin-top: clamp(56px, 6.5vw, 88px);
+  padding: clamp(36px, 3.4vw, 44px) clamp(12px, 1.2vw, 16px) clamp(12px, 1.2vw, 16px);
+  border: 1px solid var(--fio-forte); border-radius: 28px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, 0) 70%);
+}
+.pacote-rotulo {
+  position: absolute; left: clamp(20px, 2.2vw, 32px); top: 0; transform: translate3d(0, -50%, 0);
+  display: inline-flex; align-items: center; gap: 10px; padding: 7px 18px;
+  background: var(--fundo); border: 1px solid var(--fio-forte); border-radius: 999px;
+  font-size: 15.5px; font-weight: 620;
+}
+.itens { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.itens > .item { grid-column: span 2; }
+.itens > .item:nth-child(n+4) { grid-column: span 3; }
+.item {
+  margin: 0; padding: clamp(22px, 2vw, 28px) clamp(20px, 1.8vw, 26px) clamp(26px, 2.4vw, 32px);
+  background: var(--placa); border: 1px solid var(--fio); border-radius: 18px;
+}
+.item dt { font-size: clamp(21px, 1.75vw, 25px); font-stretch: var(--largo); font-weight: 560; line-height: 1.12; letter-spacing: -0.02em; }
+.item dd { margin-top: 12px; color: var(--apoio); max-width: 40ch; }
+.extras { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 12px; margin-top: 34px; }
+.extra { position: relative; background: none; border: 1px dashed var(--tracejado); }
+.extra-selo {
+  position: absolute; left: clamp(18px, 1.8vw, 24px); top: 0; transform: translate3d(0, -50%, 0);
+  display: inline-flex; align-items: center; min-height: 34px; padding: 0 16px;
+  background: var(--fundo); border: 1px dashed var(--tracejado); border-radius: 999px;
+  font-size: 15px; font-weight: 600; white-space: nowrap;
+}
+.extra-mais { border-style: solid; border-color: var(--fio); background: none; }
+.entra-mais { color: var(--apoio); font-size: clamp(17px, 1.4vw, 19px); max-width: 40ch; }
+.entra-mais strong { display: block; margin-bottom: 12px; color: var(--tinta); font-size: clamp(21px, 1.75vw, 25px); font-stretch: var(--largo); font-weight: 560; line-height: 1.12; letter-spacing: -0.02em; }
+
+/* 6. Como funciona */
+.passos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: clamp(40px, 5vw, 64px); }
+.passo { display: flex; flex-direction: column; gap: 22px; padding: 26px 22px 28px; border-radius: 18px; background: var(--placa); border: 1px solid var(--fio); }
+.ilus { width: 72px; height: 72px; fill: none; stroke: url(#g-cromo-120); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.ilus .ponto { fill: url(#g-cromo-120); stroke: none; }
+.ilus .vazado { fill: var(--placa); }
+.passo h3 { font-size: clamp(20px, 1.6vw, 23px); font-stretch: var(--largo); font-weight: 560; line-height: 1.12; letter-spacing: -0.02em; }
+.passo p { margin-top: 10px; color: var(--apoio); font-size: 15.5px; line-height: 1.5; }
+
+/* 7. Perguntas */
+.perguntas-grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+.conversa { display: flex; flex-direction: column; gap: 28px; padding: clamp(20px, 2.4vw, 32px); background: var(--placa); border: 1px solid var(--fio); border-radius: 24px; }
+.escolhas { display: flex; flex-wrap: wrap; gap: 8px; }
+.escolha {
+  min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+  background: rgba(255, 255, 255, .05); border: 1px solid var(--fio-forte);
+  font-size: 15px; font-weight: 600; transition: background-color .25s, border-color .25s;
+}
+.escolha:hover { background: rgba(255, 255, 255, .09); }
+.escolha[aria-pressed="true"] { background: var(--cromo); border-color: var(--cromo); color: var(--fundo); }
+.troca { display: grid; gap: 14px; min-height: 200px; align-content: start; }
+.troca-pergunta {
+  justify-self: end; max-width: 85%; padding: 12px 18px;
+  background: var(--degrade-botao); color: var(--fundo);
+  border-radius: 22px 22px 6px 22px; font-size: 17px; font-weight: 620; line-height: 1.3;
+}
+.troca-resposta {
+  justify-self: start; max-width: min(92%, 60ch); padding: 14px 22px 18px;
+  background: var(--balao-fundo); border: 1px solid var(--fio); border-radius: 22px 22px 22px 6px;
+  font-size: clamp(17px, 1.5vw, 20px); line-height: 1.45;
+}
+.troca-quem { display: block; margin-bottom: 4px; color: var(--fraco); font-size: 14px; font-weight: 600; letter-spacing: .02em; }
+.convite { color: var(--apoio); font-size: 16px; }
+.convite strong { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--fio-forte); text-underline-offset: .3em; }
+
+/* 8. Fechamento */
+.m-fim { position: relative; isolation: isolate; overflow: hidden; padding: clamp(110px, 13vw, 190px) 0 clamp(110px, 12vw, 170px); border-top: 1px solid var(--fio); }
+.m-fim-luz { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(50% 60% at 18% 0%, rgba(200, 214, 226, .09), transparent 70%); }
+.fim-chamada { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: clamp(40px, 6vw, 96px); align-items: end; }
+.fim-chamada h2 { font-size: clamp(46px, 7vw, 112px); font-stretch: var(--largo); font-weight: 540; line-height: .96; letter-spacing: -0.04em; max-width: 8em; }
+.fim-chamada p { color: var(--apoio); font-size: clamp(17px, 1.4vw, 20px); }
+.fim-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; margin-top: clamp(20px, 2.4vw, 32px); }
+.m-rodape { border-top: 1px solid var(--fio); }
+.m-rodape .miolo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 28px; padding-block: 28px 40px; color: var(--fraco); font-size: 15px; }
+.m-rodape ul { display: flex; gap: 24px; }
+
+@media (max-width: 1100px) {
+  .passos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .publicos { grid-template-columns: 1fr 1fr; }
+  .publico.aberto { grid-column: span 2; }
+  .publico:not(.aberto) { min-height: 0; flex-direction: row; align-items: center; justify-content: space-between; }
+}
+/* Os três nomes lado a lado pedem uns 1180 px; abaixo disso, a fileira desce para a segunda linha da barra. */
+@media (max-width: 1180px) {
+  :root { --barra: 122px; }
+  .barra-linha { flex-wrap: wrap; gap: 0 12px; padding-top: 10px; min-height: 0; }
+  .barra-marca { flex: 1; }
+  .selo-caixa { flex: none; }
+  /* No celular os nomes não cabem lado a lado: a fileira corre de lado. */
+  .seletor {
+    order: 3; flex: 1 0 100%; margin: 8px -16px 0; padding: 0 56px 10px 16px; overflow-x: auto; scrollbar-width: none;
+    background: none; border: 0; border-radius: 0; gap: 8px; scroll-padding-inline: 16px;
+  }
+  .seletor::-webkit-scrollbar { display: none; }
+  /* A borda direita some aos poucos: mostra que a fileira continua de lado. */
+  .seletor { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+  .seletor button { flex: none; border: 1px solid var(--fio-forte); background: var(--placa); }
+  .seletor button[aria-pressed="true"] { border-color: transparent; }
+}
+@media (max-width: 900px) {
+  .m-nav b { display: none; }
+  .lista-trabalhos { grid-template-columns: 1fr 1fr; }
+  .perguntas-grade, .fim-chamada { grid-template-columns: 1fr; }
+  .fim-chamada > div { margin-top: 24px; }
+  .itens > .item, .itens > .item:nth-child(n+4) { grid-column: span 3; }
+}
+@media (max-width: 600px) {
+  .miolo { width: calc(100% - 32px); }
+  .sobre summary { padding: 14px 18px; }
+  .sobre-corpo { padding: 4px 18px 22px; }
+  .sobre-abre { margin-left: 0; }
+  .publicos, .passos, .extras { grid-template-columns: 1fr; }
+  .publico.aberto { grid-column: auto; min-height: 0; gap: 28px; }
+  .itens { grid-template-columns: 1fr; }
+  .itens > .item, .itens > .item:nth-child(n+4) { grid-column: auto; }
+  .lista-trabalhos { gap: 12px; }
+  .trabalho-info { padding: 14px 14px 12px; gap: 4px; }
+  .trabalho-desc { display: none; }
+  .trabalho-nome { font-size: 17px; }
+  .trabalho-pe { flex-direction: column; align-items: flex-start; gap: 0; }
+  .trabalho-estado { font-size: 14px; }
+  .trabalho .link-seco { font-size: 15px; }
+  .janela-barra { height: 28px; padding: 0 10px; }
+  .janela-barra::before { width: 26px; background-size: 10px 8px; }
+  .janela-endereco { display: none; }
+  .passo { flex-direction: row; align-items: flex-start; gap: 18px; padding: 20px; }
+  .ilus { width: 52px; height: 52px; }
+  .faixa { gap: 10px 20px; }
+  .m-abertura-corpo { min-height: 0; padding: 48px 0 96px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; }
+  .botao:hover::after { transform: translate3d(-120%, 0, 0); }
+}
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="barra-linha miolo">
+    <span class="barra-marca"><strong>Rafael Garlant</strong> · partículas</span>
+    <div class="seletor" role="group" aria-label="Ideia em demonstração">
+      <button type="button" data-ideia="pousam" aria-pressed="true">Pousam e levam ao WhatsApp</button>
+      <button type="button" data-ideia="seguem" aria-pressed="false">Seguem o dedo e batem</button>
+      <button type="button" data-ideia="ligam" aria-pressed="false">Ligam um elemento ao outro</button>
+    </div>
+    <div class="selo-caixa"><span class="selo" title="Diz se algo está sendo desenhado agora"><i aria-hidden="true"></i><span class="selo-texto">Parado</span></span></div>
+  </div>
+</header>
+
+<main>
+  <section class="intro miolo" aria-labelledby="titulo">
+    <p class="intro-data"><time datetime="2026-12-10">10 de dezembro de 2026</time></p>
+    <h1 id="titulo">Pontos que acompanham quem visita, <span class="cromado">do começo ao fim.</span></h1>
+    <p class="intro-apoio">Três ideias para escolher, no topo. Em todas, os pontos só se mexem quando a pessoa rola, toca ou move o mouse, e param quando ela para. O selo no canto diz “Em movimento” enquanto algo está sendo desenhado e “Parado” quando tudo para. Role a maquete do site logo abaixo.</p>
+
+    <details class="sobre" open>
+      <summary>
+        <span class="sobre-nome" data-sobre="nome">Pousam e levam ao WhatsApp</span>
+        <span class="sobre-tag" data-sobre="tag">A recomendada</span>
+        <span class="sobre-abre"><span class="aberto">Recolher</span><span class="fechado">Como funciona</span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span>
+      </summary>
+      <div class="sobre-corpo">
+        <dl class="sobre-lista">
+          <div><dt>O que faz</dt><dd data-sobre="faz"></dd></div>
+          <div><dt>No computador</dt><dd data-sobre="computador"></dd></div>
+          <div><dt>No celular</dt><dd data-sobre="celular"></dd></div>
+          <div><dt>Com a pessoa parada, lendo</dt><dd data-sobre="parada"></dd></div>
+          <div><dt>Com a animação desligada no aparelho</dt><dd data-sobre="desligada"></dd></div>
+        </dl>
+        <div class="sobre-pe">
+          <button class="parado-botao" type="button" aria-pressed="false"><i aria-hidden="true"></i>Ver com a animação desligada</button>
+          <span class="sobre-nota" data-sobre="nota">Mostra aqui como fica para quem desligou a animação no aparelho.</span>
+        </div>
+      </div>
+    </details>
+
+    <p class="rumo"><span>Maquete do site, na ordem real</span><span>Role para ver<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></span></p>
+  </section>
+
+  <div class="maquete">
+    <!-- 1. Abertura -->
+    <section class="m-abertura" data-secao aria-label="Abertura">
+      <div class="m-abertura-luz" aria-hidden="true"></div>
+      <div class="grao" aria-hidden="true"></div>
+      <div class="miolo">
+        <div class="m-topo">
+          <span class="m-marca">Rafael Garlant</span>
+          <span class="m-nav"><b>Trabalhos</b><b>Como funciona</b><b>Contato</b><span>WhatsApp</span></span>
+        </div>
+        <div class="m-abertura-corpo">
+          <h1 class="titulo" data-alvo="titulo" data-elo data-bate>Seu site pode <span class="cromado">trazer cliente,</span> não só mostrar a empresa.</h1>
+          <p class="abertura-apoio" data-alvo="linha">Landing pages e sites sob medida, com animação e interação de alto nível. No ar em 7 a 15 dias.</p>
+          <div class="abertura-acoes">
+            <span class="botao-casa"><button class="botao acende" type="button" data-alvo="botao" data-junta data-bate data-elo><span>Chamar no WhatsApp</span></button></span>
+            <span class="link-seco">Ver trabalhos</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Virada -->
+    <section class="m-secao" data-secao aria-label="A virada">
+      <div class="miolo">
+        <div class="virada-texto">
+          <h2 data-alvo="titulo" data-elo data-bate>Site não é cartão de visita.</h2>
+          <p data-alvo="linha">Uma boa página leva quem chega até o seu WhatsApp. E muita gente ainda não sabe disso.</p>
+        </div>
+        <p class="virada-nota" data-alvo="linha">Landing page é uma página única, feita para um objetivo só: mais gente chamando você no WhatsApp.</p>
+      </div>
+    </section>
+
+    <!-- 3. Para quem -->
+    <section class="m-secao" data-secao aria-label="Para quem">
+      <div class="miolo">
+        <div class="m-cabeca">
+          <h2 data-alvo="titulo" data-elo data-bate>Para quem</h2>
+          <p data-alvo="linha">O que a sua página faz, de acordo com o seu negócio.</p>
+        </div>
+        <div class="faixa" aria-hidden="true"><span>Profissionais liberais</span><i></i><span>Negócios locais</span><i></i><span>Cursos e mentorias</span><i></i><span>Construtoras e imobiliárias</span></div>
+        <ul class="publicos">
+          <li class="publico aberto acende" data-alvo="cartao" data-junta data-bate data-elo>
+            <h3>Profissionais liberais</h3>
+            <div>
+              <p class="publico-frase">Quem procura você quer confiança antes de marcar.</p>
+              <ul class="publico-pontos" style="margin-top:22px">
+                <li>Mostra quem você é, sua formação e como é o atendimento.</li>
+                <li>Explica o que você resolve, em linguagem simples.</li>
+                <li>Leva direto para marcar pelo WhatsApp.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="publico acende" data-alvo="cartao" data-junta data-bate><h3>Negócios locais</h3><span class="publico-mais" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></span></li>
+          <li class="publico acende" data-alvo="cartao" data-junta data-bate><h3>Cursos e mentorias</h3><span class="publico-mais" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></span></li>
+          <li class="publico acende" data-alvo="cartao" data-junta data-bate><h3>Construtoras e imobiliárias</h3><span class="publico-mais" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. Trabalhos -->
+    <section class="m-secao" data-secao aria-label="Trabalhos">
+      <div class="miolo">
+        <div class="m-cabeca">
+          <h2 data-alvo="titulo" data-elo data-bate>Trabalhos</h2>
+          <p data-alvo="linha">O que já está no ar e o que vem a seguir.</p>
+        </div>
+        <ul class="lista-trabalhos">
+          <li class="trabalho acende" data-alvo="cartao" data-junta data-bate data-elo>
+            <div class="janela-barra" aria-hidden="true"><span class="janela-endereco">z4uoutfit.com.br</span></div>
+            <div class="janela-tela"><img src="site/img/pagina-z4u-640.webp" alt="O começo do site da Z4U." width="640" height="2115" loading="lazy" decoding="async"></div>
+            <div class="trabalho-info">
+              <h3 class="trabalho-nome">Z4U</h3>
+              <p class="trabalho-desc">Site da Z4U, marca de roupa de rua.</p>
+              <div class="trabalho-pe"><p class="trabalho-estado"><span class="marca-estado acesa" aria-hidden="true"></span>No ar</p><span class="link-seco">Abrir o site</span></div>
+            </div>
+          </li>
+          <li class="trabalho acende" data-alvo="cartao" data-junta data-bate>
+            <div class="janela-barra" aria-hidden="true"><span class="janela-endereco">hgmdesign.com.br</span></div>
+            <div class="janela-tela"><img src="site/img/pagina-hgm-640.webp" alt="O começo do site da HGM Design." width="640" height="3381" loading="lazy" decoding="async"></div>
+            <div class="trabalho-info">
+              <h3 class="trabalho-nome">HGM Design</h3>
+              <p class="trabalho-desc">Site da HGM Design, agência de design.</p>
+              <div class="trabalho-pe"><p class="trabalho-estado"><span class="marca-estado acesa" aria-hidden="true"></span>No ar</p><span class="link-seco">Abrir o site</span></div>
+            </div>
+          </li>
+          <li class="trabalho acende" data-alvo="cartao" data-junta data-bate>
+            <div class="janela-barra" aria-hidden="true"><span class="janela-endereco">Seixo Odontologia · exemplo</span></div>
+            <div class="janela-tela"><img src="site/img/pagina-consultorio-640.webp" alt="O começo da página de exemplo do consultório." width="640" height="2635" loading="lazy" decoding="async"></div>
+            <div class="trabalho-info">
+              <h3 class="trabalho-nome">Consultório</h3>
+              <p class="trabalho-desc">Para profissionais liberais</p>
+              <div class="trabalho-pe"><p class="trabalho-estado"><span class="marca-estado" aria-hidden="true"></span>Exemplo</p><span class="link-seco">Ver a página</span></div>
+            </div>
+          </li>
+          <li class="trabalho acende" data-alvo="cartao" data-junta data-bate>
+            <div class="janela-barra" aria-hidden="true"><span class="janela-endereco">Lápis-Lazúli Papelaria · exemplo</span></div>
+            <div class="janela-tela"><img src="site/img/pagina-loja-640.webp" alt="O começo da página de exemplo da loja." width="640" height="2623" loading="lazy" decoding="async"></div>
+            <div class="trabalho-info">
+              <h3 class="trabalho-nome">Loja</h3>
+              <p class="trabalho-desc">Para negócios locais</p>
+              <div class="trabalho-pe"><p class="trabalho-estado"><span class="marca-estado" aria-hidden="true"></span>Exemplo</p><span class="link-seco">Ver a página</span></div>
+            </div>
+          </li>
+          <li class="trabalho acende" data-alvo="cartao" data-junta data-bate>
+            <div class="janela-barra" aria-hidden="true"><span class="janela-endereco">Levedo Escola de Pão · exemplo</span></div>
+            <div class="janela-tela"><img src="site/img/pagina-curso-640.webp" alt="O começo da página de exemplo do curso." width="640" height="3933" loading="lazy" decoding="async"></div>
+            <div class="trabalho-info">
+              <h3 class="trabalho-nome">Curso</h3>
+              <p class="trabalho-desc">Para cursos e mentorias</p>
+              <div class="trabalho-pe"><p class="trabalho-estado"><span class="marca-estado" aria-hidden="true"></span>Exemplo</p><span class="link-seco">Ver a página</span></div>
+            </div>
+          </li>
+          <li class="trabalho acende" data-alvo="cartao" data-junta data-bate>
+            <div class="janela-barra" aria-hidden="true"><span class="janela-endereco">Edifício Arrebol · exemplo</span></div>
+            <div class="janela-tela"><img src="site/img/pagina-lancamento-640.webp" alt="O começo da página de exemplo do lançamento de prédio." width="640" height="3201" loading="lazy" decoding="async"></div>
+            <div class="trabalho-info">
+              <h3 class="trabalho-nome">Lançamento de prédio</h3>
+              <p class="trabalho-desc">Para construtoras e imobiliárias</p>
+              <div class="trabalho-pe"><p class="trabalho-estado"><span class="marca-estado" aria-hidden="true"></span>Exemplo</p><span class="link-seco">Ver a página</span></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. O que entra -->
+    <section class="m-secao" data-secao aria-label="O que entra">
+      <div class="miolo">
+        <div class="m-cabeca">
+          <h2 data-alvo="titulo" data-elo data-bate>O que entra</h2>
+          <p data-alvo="linha">Você recebe a página pronta e no ar, sem precisar contratar mais ninguém.</p>
+        </div>
+        <div class="pacote">
+          <p class="pacote-rotulo"><span class="marca-estado acesa" aria-hidden="true"></span>No pacote</p>
+          <dl class="itens">
+            <div class="item acende" data-alvo="cartao" data-junta data-bate data-elo><dt>Textos da página</dt><dd>Eu escrevo o que vai na página, a partir do que você me conta do negócio.</dd></div>
+            <div class="item acende" data-alvo="cartao" data-junta data-bate><dt>Domínio e hospedagem</dt><dd>O endereço do site e o lugar onde ele fica no ar.</dd></div>
+            <div class="item acende" data-alvo="cartao" data-junta data-bate><dt>Pronto para o Google</dt><dd>O básico para o Google entender e mostrar a sua página: título e descrição na busca, carregamento rápido e tudo funcionando no celular.</dd></div>
+            <div class="item acende" data-alvo="cartao" data-junta data-bate><dt>Integrações</dt><dd>Botão de WhatsApp, formulário que chega no seu e-mail e o código que mede os anúncios do Instagram e do Google.</dd></div>
+            <div class="item acende" data-alvo="cartao" data-junta data-bate><dt>Manutenção mensal</dt><dd>Depois da entrega, eu continuo cuidando da página: troco texto e imagem quando você pedir.</dd></div>
+          </dl>
+        </div>
+        <div class="extras">
+          <dl class="item extra acende" data-alvo="cartao" data-junta data-bate>
+            <div>
+              <dt><span class="extra-selo">Opcional, fora do pacote</span>Identidade visual, se precisar</dt>
+              <dd>Logo, cores e fontes do negócio, para quem ainda não tem marca. Aumenta o prazo de entrega; o prazo novo vem na proposta.</dd>
+            </div>
+          </dl>
+          <div class="item extra extra-mais acende" data-alvo="cartao" data-junta data-bate>
+            <p class="entra-mais"><strong>Precisa de mais de uma página?</strong> Também faço sites com mais páginas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Como funciona -->
+    <section class="m-secao" data-secao aria-label="Como funciona">
+      <div class="miolo">
+        <div class="m-cabeca"><h2 data-alvo="titulo" data-elo data-bate>Como funciona</h2></div>
+        <ol class="passos">
+          <li class="passo acende" data-alvo="cartao" data-junta data-bate data-elo>
+            <svg class="ilus" viewBox="0 0 120 120" aria-hidden="true"><path d="M22 22h52a10 10 0 0 1 10 10v24a10 10 0 0 1-10 10H46L32 78V66H22a10 10 0 0 1-10-10V32a10 10 0 0 1 10-10Z"/><path d="M26 37h44M26 48h30"/><path d="M64 74h34a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8h-2v10L84 102H64a8 8 0 0 1-8-8V82a8 8 0 0 1 8-8Z"/><circle class="ponto" cx="71" cy="88" r="2.2"/><circle class="ponto" cx="81" cy="88" r="2.2"/><circle class="ponto" cx="91" cy="88" r="2.2"/></svg>
+            <div><h3>Conversa no WhatsApp</h3><p>Você me conta do negócio, de quem é o seu cliente e do que a página precisa fazer.</p></div>
+          </li>
+          <li class="passo acende" data-alvo="cartao" data-junta data-bate>
+            <svg class="ilus" viewBox="0 0 120 120" aria-hidden="true"><path d="M34 12h38l18 18v76a4 4 0 0 1-4 4H34a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4Z"/><path d="M72 12v14a4 4 0 0 0 4 4h14"/><path d="M41 46h38M41 57h38M41 68h24M41 94h16"/><circle cx="75" cy="91" r="10"/><path d="m70 91 3.6 3.6L80.5 87"/></svg>
+            <div><h3>Proposta</h3><p>Você recebe a proposta com o que entra, o prazo e o valor.</p></div>
+          </li>
+          <li class="passo acende" data-alvo="cartao" data-junta data-bate>
+            <svg class="ilus" viewBox="0 0 120 120" aria-hidden="true"><rect x="10" y="20" width="100" height="74" rx="7"/><path d="M10 33h100"/><circle class="ponto" cx="19" cy="26.5" r="2"/><circle class="ponto" cx="26" cy="26.5" r="2"/><circle class="ponto" cx="33" cy="26.5" r="2"/><rect x="20" y="43" width="42" height="9" rx="2"/><path d="M20 61h34M20 69h26"/><rect x="20" y="77" width="24" height="9" rx="4.5"/><rect x="70" y="43" width="30" height="43" rx="3"/><path class="vazado" d="M82 72v30l7.5-7 6.5 13.5 5.5-2.6-6.4-13.2H105Z"/></svg>
+            <div><h3>Layout para aprovar</h3><p>Você vê a página antes de ela ir ao ar e pede ajustes à vontade, até aprovar.</p></div>
+          </li>
+          <li class="passo acende" data-alvo="cartao" data-junta data-bate>
+            <svg class="ilus" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="34"/><path d="M60 26c-15 10-15 58 0 68M60 26c15 10 15 58 0 68M26 60h68M30.5 44h59M30.5 76h59"/><ellipse cx="60" cy="60" rx="54" ry="15" transform="rotate(-20 60 60)"/><circle class="ponto" cx="110.7" cy="41.5" r="3.4"/></svg>
+            <div><h3>No ar</h3><p>De 7 a 15 dias, do primeiro contato até a página no ar.</p></div>
+          </li>
+          <li class="passo acende" data-alvo="cartao" data-junta data-bate>
+            <svg class="ilus" viewBox="0 0 120 120" aria-hidden="true"><path d="M96 50a37 37 0 0 0-65.5-15M28 21v14h14"/><path d="M24 70a37 37 0 0 0 65.5 15M92 99V85H78"/><path d="M46 44v32M60 44v32M74 44v32"/><circle class="vazado" cx="46" cy="52" r="4.5"/><circle class="vazado" cx="60" cy="67" r="4.5"/><circle class="vazado" cx="74" cy="57" r="4.5"/></svg>
+            <div><h3>Manutenção</h3><p>Depois da entrega, os ajustes continuam comigo. Você pede e eu faço.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. Perguntas frequentes -->
+    <section class="m-secao" data-secao aria-label="Perguntas frequentes">
+      <div class="miolo perguntas-grade">
+        <div class="m-cabeca">
+          <h2 data-alvo="titulo" data-elo data-bate>Perguntas frequentes</h2>
+          <p data-alvo="linha">Escolha uma pergunta e veja a resposta, do jeito que eu respondo no WhatsApp.</p>
+        </div>
+        <div class="conversa acende" data-alvo="cartao" data-bate data-elo>
+          <div class="escolhas">
+            <button class="escolha" type="button" aria-pressed="true" data-alvo="botao" data-junta data-bate data-resposta="O valor é sob consulta, porque depende do que a sua página precisa. Me chame no WhatsApp e eu mando a proposta.">Quanto custa?</button>
+            <button class="escolha" type="button" aria-pressed="false" data-alvo="botao" data-junta data-bate data-resposta="De 7 a 15 dias, do primeiro contato até a página no ar. Com identidade visual, leva mais; o prazo certo vem na proposta.">Quanto tempo leva?</button>
+            <button class="escolha" type="button" aria-pressed="false" data-alvo="botao" data-junta data-bate data-resposta="Ele sai preparado para o Google ler e mostrar a página, com título e descrição feitos para chamar o clique.">Meu site vai aparecer no Google?</button>
+            <button class="escolha" type="button" aria-pressed="false" data-alvo="botao" data-junta data-bate data-resposta="Sim! Logo, cores e fontes, para o negócio que ainda não tem marca. Entra na mesma proposta e aumenta o prazo de entrega.">Você cria logo?</button>
+            <button class="escolha" type="button" aria-pressed="false" data-alvo="botao" data-junta data-bate data-resposta="Domínio e hospedagem entram no serviço. Você não precisa contratar nada por fora.">E o domínio?</button>
+          </div>
+          <div class="troca" aria-live="polite">
+            <p class="troca-pergunta">Quanto custa?</p>
+            <p class="troca-resposta"><span class="troca-quem">Rafael</span><span class="troca-texto">O valor é sob consulta, porque depende do que a sua página precisa. Me chame no WhatsApp e eu mando a proposta.</span></p>
+          </div>
+          <p class="convite">Sua dúvida não está aqui? <strong>Pergunte no WhatsApp</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Fechamento -->
+    <section class="m-fim" data-secao aria-label="Fechamento">
+      <div class="m-fim-luz" aria-hidden="true"></div>
+      <div class="miolo fim-chamada">
+        <h2 data-alvo="titulo" data-elo data-bate>Me conta do seu negócio.</h2>
+        <div>
+          <p data-alvo="linha">Pelo WhatsApp, pelo formulário ou pelo Instagram.</p>
+          <div class="fim-acoes">
+            <span class="botao-casa"><span class="halo" aria-hidden="true"></span><button class="botao botao-grande acende" type="button" data-alvo="botao" data-junta data-bate data-elo data-final><span>Chamar no WhatsApp</span></button><span class="anel" aria-hidden="true"></span></span>
+            <span class="link-seco">Instagram</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="m-rodape">
+      <div class="miolo"><span>Rafael Garlant</span><ul><li>Instagram</li><li>WhatsApp</li><li>Privacidade</li></ul><span>© 2026</span></div>
+    </footer>
+
+    <div class="camada" aria-hidden="true"></div>
+  </div>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <linearGradient id="g-cromo-120" gradientUnits="userSpaceOnUse" x1="0" y1="12" x2="0" y2="110"><stop offset=".1" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#D5DCE2"/><stop offset=".65" stop-color="#9AA5AF"/><stop offset=".95" stop-color="#E9EEF2"/></linearGradient>
+</svg>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const limitar = (v, a, b) => Math.max(a, Math.min(b, v));
+  const maquete = $('.maquete');
+  const camada = $('.camada', maquete);
+  const barra = $('.barra');
+  const pedeParado = matchMedia('(prefers-reduced-motion: reduce)');
+  let simulaParado = false;
+  const reduz = () => pedeParado.matches || simulaParado;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+  const IDEIAS = {
+    pousam: {
+      nome: 'Pousam e levam ao WhatsApp', recomendada: true,
+      faz: 'Sete pontos de luz acompanham a pessoa pela página. Quando ela para de rolar, eles pousam nas bordas do que está na tela: o fim de um título, o canto de um cartão, a borda de um botão. No fim, todos vão para o botão do WhatsApp, que brilha a cada ponto que chega.',
+      computador: 'Enquanto a página rola, os pontos descem junto, em curva, com um rastro curto. Ao passar o mouse num botão ou cartão, eles se juntam em volta dele e voltam ao lugar quando o mouse sai.',
+      celular: 'Seis pontos, com o mesmo caminho. Tocar num botão ou cartão junta os pontos em volta dele; a próxima rolagem os solta.',
+      parada: 'Os pontos ficam pousados, sem se mexer, e nunca em cima do texto. Nada é desenhado até ela rolar, tocar ou mover o mouse de novo.',
+      desligada: 'Os pontos aparecem já pousados ao longo da página, em títulos, cartões e em volta do último botão do WhatsApp, sem nenhum movimento.'
+    },
+    seguem: {
+      nome: 'Seguem o dedo e batem',
+      faz: 'Os pontos ficam soltos na tela e se comportam como objetos: seguem o mouse ou o dedo com um pouco de atraso e batem nas bordas dos cartões, dos botões e dos títulos, quicando.',
+      computador: 'Mover o mouse chama os pontos. Quando um bate num cartão, a borda dele acende por um instante. A rolagem empurra os pontos para cima ou para baixo.',
+      celular: 'Os pontos seguem o dedo enquanto ele arrasta a página, e a rolagem os empurra.',
+      parada: 'Sem mouse ou dedo se mexendo, os pontos caem, assentam em cima do cartão ou botão mais próximo (ou no pé da tela) e param. Depois disso, nada mais é desenhado.',
+      desligada: 'Os pontos aparecem parados, apoiados em cima de alguns cartões e botões ao longo da página.'
+    },
+    ligam: {
+      nome: 'Ligam um elemento ao outro',
+      faz: 'Cada parte que entra na tela é ligada à anterior por um risco de luz, como os que chegam ao globo da abertura. O risco vai do título ao cartão e do cartão ao botão, deixa um rastro fraco que some e acende um ponto onde chega. A corrente atravessa a página e termina no botão do WhatsApp, que brilha ao receber.',
+      computador: 'O risco corre quando a parte aparece na rolagem. Passar o mouse num cartão ou botão já aceso faz o risco correr de novo até ele.',
+      celular: 'Igual, puxado pela rolagem. Tocar num cartão ou botão já aceso repete o risco até ele.',
+      parada: 'O risco termina de chegar, o rastro some e ficam só os pontos acesos, parados. Nada mais é desenhado até a próxima rolagem.',
+      desligada: 'A corrente inteira aparece pronta: os caminhos bem fracos e todos os pontos acesos, sem movimento.'
+    }
+  };
+
+  /* ---------- Motor: conta o que está se mexendo e liga o selo a isso ---------- */
+  const motor = (() => {
+    const vivas = new Set();
+    const selo = $('.selo'), seloTexto = $('.selo-texto');
+    let laco = 0, passo = null, movendo = false, espera = 0;
+    function aplicar(v) { movendo = v; selo.classList.toggle('vivo', v); seloTexto.textContent = v ? 'Em movimento' : 'Parado'; }
+    function conferir() {
+      const agora = vivas.size > 0 || laco !== 0;
+      if (agora) { clearTimeout(espera); espera = 0; if (!movendo) aplicar(true); return; }
+      // Pequena folga para o selo não piscar entre um voo e o seguinte.
+      if (movendo && !espera) espera = setTimeout(() => { espera = 0; if (!vivas.size && !laco) aplicar(false); }, 160);
+    }
+    function animar(el, quadros, opc) {
+      const a = el.animate(quadros, opc);
+      vivas.add(a); conferir();
+      const fim = () => { if (vivas.delete(a)) conferir(); };
+      a.addEventListener('finish', fim); a.addEventListener('cancel', fim);
+      return a;
+    }
+    // Se o passo religou o laço por dentro (um risco puxando o próximo), o quadro já está pedido.
+    function rodar(t) { laco = 0; if (passo && passo(t) && !laco) laco = requestAnimationFrame(rodar); conferir(); }
+    // O laço só pede o próximo quadro enquanto o passo devolver true.
+    function ligar(fn) { passo = fn; if (!laco) { laco = requestAnimationFrame(rodar); conferir(); } }
+    function parar() {
+      if (laco) cancelAnimationFrame(laco);
+      laco = 0; passo = null;
+      [...vivas].forEach((a) => a.cancel()); vivas.clear(); conferir();
+    }
+    return { animar, ligar, parar };
+  })();
+
+  /* ---------- Medidas, em pixels a partir do canto da maquete ---------- */
+  const origem = () => maquete.getBoundingClientRect();
+  function caixa(el, m = origem()) {
+    const r = el.getBoundingClientRect();
+    return { x: r.left - m.left, y: r.top - m.top, l: r.width, a: r.height, raio: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0 };
+  }
+  const intervalo = document.createRange();
+  function linhas(el, m = origem()) {
+    intervalo.selectNodeContents(el);
+    return [...intervalo.getClientRects()].filter((r) => r.width > 1)
+      .map((r) => ({ x0: r.left - m.left, y0: r.top - m.top, x1: r.right - m.left, y1: r.bottom - m.top }));
+  }
+  // Todas as linhas de texto da maquete, para nenhum ponto pousar nem riscar em cima delas.
+  let textos = [];
+  function medirTextos() {
+    const m = origem();
+    textos = [];
+    const andar = document.createTreeWalker(maquete, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (n.data.trim() && !n.parentElement.closest('.camada') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT)
+    });
+    while (andar.nextNode()) {
+      intervalo.selectNodeContents(andar.currentNode);
+      for (const r of intervalo.getClientRects()) if (r.width > 0) textos.push({ x0: r.left - m.left, y0: r.top - m.top, x1: r.right - m.left, y1: r.bottom - m.top });
+    }
+  }
+  const sobreTexto = (x, y, f) => textos.some((c) => x > c.x0 - f && x < c.x1 + f && y > c.y0 - f && y < c.y1 + f);
+  // Logo depois da última letra do título, na altura de um ponto final.
+  function fimDaLinha(el, m) {
+    const ls = linhas(el, m);
+    if (!ls.length) return null;
+    const r = ls[ls.length - 1], alt = r.y1 - r.y0, x = r.x1 + Math.max(14, alt * 0.22);
+    // Título que encosta na borda da tela: o ponto desce para logo abaixo da última letra.
+    if (x > maquete.clientWidth - 12) return { x: r.x1 - 6, y: r.y1 + 10 };
+    return { x, y: r.y0 + alt * 0.64 };
+  }
+  // Contorno de um retângulo de cantos redondos, afastado o; em(u) dá o ponto na fração u, no sentido do relógio.
+  function contorno(r, o) {
+    const x = r.x - o, y = r.y - o, l = r.l + 2 * o, a = r.a + 2 * o, R = Math.min(r.raio + o, l / 2, a / 2);
+    const sl = l - 2 * R, sa = a - 2 * R, q = (Math.PI * R) / 2, total = 2 * sl + 2 * sa + 4 * q;
+    return (u) => {
+      let d = (((u % 1) + 1) % 1) * total, t;
+      if (d < sl) return { x: x + R + d, y }; d -= sl;
+      if (d < q) { t = d / R; return { x: x + l - R + R * Math.sin(t), y: y + R - R * Math.cos(t) }; } d -= q;
+      if (d < sa) return { x: x + l, y: y + R + d }; d -= sa;
+      if (d < q) { t = d / R; return { x: x + l - R + R * Math.cos(t), y: y + a - R + R * Math.sin(t) }; } d -= q;
+      if (d < sl) return { x: x + l - R - d, y: y + a }; d -= sl;
+      if (d < q) { t = d / R; return { x: x + R - R * Math.sin(t), y: y + a - R + R * Math.cos(t) }; } d -= q;
+      if (d < sa) return { x, y: y + a - R - d }; d -= sa;
+      t = d / R; return { x: x + R - R * Math.cos(t), y: y + R - R * Math.sin(t) };
+    };
+  }
+  const T = (x, y, k = 1) => `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)` + (k !== 1 ? ` scale(${k.toFixed(3)})` : '');
+  const altBarra = () => barra.getBoundingClientRect().bottom;
+  const celular = () => innerWidth < 760;
+
+  function ponto(classe = '') {
+    const el = document.createElement('span');
+    el.className = 'pt' + (classe ? ' ' + classe : '');
+    camada.appendChild(el);
+    return el;
+  }
+
+  // O botão do WhatsApp recebe: o anel se abre e o brilho em volta acende e fica fraco.
+  function receber(botao) {
+    const casa = botao.closest('.botao-casa'), anel = $('.anel', casa), halo = $('.halo', casa);
+    if (!anel) return;
+    const r = botao.getBoundingClientRect(), sx = 1 + 40 / r.width, sy = 1 + 40 / r.height;
+    motor.animar(anel, [{ transform: 'none', opacity: 0.75 }, { transform: `scale(${sx}, ${sy})`, opacity: 0 }], { duration: 950, easing: 'cubic-bezier(.16, 1, .3, 1)' });
+    const a = motor.animar(halo, [{ opacity: getComputedStyle(halo).opacity }, { opacity: 1, offset: 0.18 }, { opacity: 0.4 }], { duration: 1100, easing: 'ease-out' });
+    a.finished.then(() => { halo.style.opacity = '0.4'; a.cancel(); }).catch(() => {});
+  }
+  function apagarBotao(botao) {
+    const halo = $('.halo', botao.closest('.botao-casa'));
+    if (!halo || !parseFloat(getComputedStyle(halo).opacity)) return;
+    const a = motor.animar(halo, [{ opacity: getComputedStyle(halo).opacity }, { opacity: 0 }], { duration: 500 });
+    a.finished.then(() => { halo.style.opacity = ''; a.cancel(); }).catch(() => {});
+  }
+  const luzes = new WeakMap();
+  function acenderBorda(el) {
+    if (!el.classList.contains('acende')) return;
+    el.classList.add('bateu');
+    clearTimeout(luzes.get(el));
+    luzes.set(el, setTimeout(() => el.classList.remove('bateu'), 140));
+  }
+
+  /* ===================== Pousam e levam ao WhatsApp ===================== */
+  function pousam(sinal) {
+    const N = celular() ? 6 : 7;
+    const alvos = $$('[data-alvo]', maquete);
+    const final = $('[data-final]', maquete);
+    const pts = [];
+    for (let i = 0; i < N; i++) pts.push({ el: ponto(), ecos: [ponto('eco'), ponto('eco')], x: 0, y: 0, anim: null, lado: i % 2 ? 1 : -1 });
+
+    // Lugares onde dá para pousar na tela agora: fim de título e de frase, canto de cartão e borda de botão.
+    function vagas(m) {
+      const topo = altBarra() + 14 - m.top, base = innerHeight - 14 - m.top, W = maquete.clientWidth;
+      const foco = { x: W / 2, y: -m.top + innerHeight * 0.48 };
+      const cands = [];
+      for (const el of alvos) {
+        const r = caixa(el, m);
+        if (!r.l || r.y > base || r.y + r.a < topo) continue;
+        const tipo = el.dataset.alvo;
+        if (tipo === 'titulo' || tipo === 'linha') {
+          const p = fimDaLinha(el, m);
+          if (p) cands.push({ ...p, peso: tipo === 'titulo' ? 0 : 2.2 });
+        } else if (tipo === 'botao') {
+          cands.push({ x: r.x + r.l, y: r.y + r.a / 2, peso: 0.6 }, { x: r.x, y: r.y + r.a / 2, peso: 0.8 }, { x: r.x + r.l / 2, y: r.y, peso: 1.2 });
+        } else {
+          const k = r.raio * (1 - Math.SQRT1_2);
+          cands.push({ x: r.x + r.l - k, y: r.y + k, peso: 1 }, { x: r.x + k, y: r.y + k, peso: 1.3 },
+            { x: r.x + r.l - k, y: r.y + r.a - k, peso: 1.6 }, { x: r.x + k, y: r.y + r.a - k, peso: 1.8 });
+        }
+      }
+      const bons = cands
+        .filter((c) => c.y > topo && c.y < base && c.x > 12 && c.x < W - 12 && !sobreTexto(c.x, c.y, 8))
+        .map((c) => ({ ...c, nota: Math.hypot(c.x - foco.x, (c.y - foco.y) * 1.3) + c.peso * 140 }))
+        .sort((a, b) => a.nota - b.nota);
+      const escolhidas = [];
+      for (const c of bons) {
+        if (escolhidas.every((o) => Math.hypot(o.x - c.x, o.y - c.y) > 56)) escolhidas.push(c);
+        if (escolhidas.length === N) break;
+      }
+      // Faltou lugar: os que sobram ficam juntinhos de quem já pousou, fora do texto.
+      for (let k = 0, volta = 0; escolhidas.length < N && volta < 60; volta++) {
+        const base0 = escolhidas[k % Math.max(1, escolhidas.length)] || { x: W - 28, y: foco.y };
+        const ang = volta * 2.4, raio = 20 + (volta % 3) * 9;
+        const c = { x: base0.x + Math.cos(ang) * raio, y: base0.y + Math.sin(ang) * raio };
+        if (c.y > topo && c.y < base && c.x > 12 && c.x < W - 12 && !sobreTexto(c.x, c.y, 6) && escolhidas.every((o) => Math.hypot(o.x - c.x, o.y - c.y) > 16)) { escolhidas.push(c); k++; }
+      }
+      while (escolhidas.length < N) escolhidas.push({ x: W - 24, y: topo + 40 + escolhidas.length * 22 });
+      return escolhidas;
+    }
+
+    function ondeEsta(p) {
+      if (!p.anim) return { x: p.x, y: p.y };
+      const mt = new DOMMatrixReadOnly(getComputedStyle(p.el).transform);
+      return { x: mt.m41, y: mt.m42 };
+    }
+    function colocar(p, x, y) {
+      if (p.anim) { p.anim.cancel(); p.anim = null; }
+      (p.ecoAnims || []).forEach((a) => a.cancel());
+      p.x = x; p.y = y; p.el.style.transform = T(x, y);
+    }
+    // Voo em curva: a reta entre os dois lugares, curvada para um lado, com dois ecos atrás fazendo o rastro.
+    function voar(p, x1, y1, { dur, atraso = 0, curva = 0.28, saida = 3 } = {}) {
+      const a0 = ondeEsta(p), x0 = a0.x, y0 = a0.y, d = Math.hypot(x1 - x0, y1 - y0);
+      if (p.anim) { p.anim.cancel(); p.anim = null; }
+      p.x = x1; p.y = y1;
+      if (d < 1.5) { p.el.style.transform = T(x1, y1); return; }
+      p.lado = -p.lado;
+      const lado = p.lado * curva * (0.7 + Math.random() * 0.6);
+      const cx = (x0 + x1) / 2 - (y1 - y0) * lado, cy = (y0 + y1) / 2 + (x1 - x0) * lado;
+      const K = 16, quadros = [], ecos = [];
+      for (let j = 0; j <= K; j++) {
+        const t = j / K, s = 1 - Math.pow(1 - t, saida);
+        const a = (1 - s) * (1 - s), b = 2 * (1 - s) * s, c = s * s;
+        const x = a * x0 + b * cx + c * x1, y = a * y0 + b * cy + c * y1, k = 1 + 0.45 * Math.sin(Math.PI * t);
+        quadros.push({ transform: T(x, y, k), offset: t });
+        ecos.push({ transform: T(x, y, k * 0.8), opacity: Math.sin(Math.PI * t), offset: t });
+      }
+      dur = dur || limitar(520 + d * 0.75, 620, 1500);
+      const anim = motor.animar(p.el, quadros, { duration: dur, delay: atraso, fill: 'both', easing: 'linear' });
+      p.anim = anim;
+      anim.finished.then(() => { if (p.anim !== anim) return; p.el.style.transform = T(x1, y1); anim.cancel(); p.anim = null; }).catch(() => {});
+      (p.ecoAnims || []).forEach((a) => a.cancel());
+      p.ecoAnims = p.ecos.map((e, i) => {
+        const op = i ? 0.22 : 0.42;
+        const ea = motor.animar(e, ecos.map((q) => ({ ...q, opacity: q.opacity * op })), { duration: dur, delay: atraso + 45 * (i + 1), fill: 'backwards', easing: 'linear' });
+        ea.finished.then(() => ea.cancel()).catch(() => {});
+        return ea;
+      });
+      return anim;
+    }
+    // Liga cada ponto a um lugar, sem cruzar: ordena os dois pelo ângulo em volta do centro e acha o melhor giro.
+    function distribuir(lugares, centro) {
+      const ang = (p) => Math.atan2(p.y - centro.y, p.x - centro.x);
+      const ps = pts.map((p) => ({ p, ...ondeEsta(p) })).sort((a, b) => ang(a) - ang(b));
+      const ls = [...lugares].sort((a, b) => ang(a) - ang(b));
+      let melhor = 0, menor = Infinity;
+      for (let g = 0; g < N; g++) {
+        let s = 0;
+        for (let i = 0; i < N; i++) { const l = ls[(i + g) % N]; s += Math.hypot(l.x - ps[i].x, l.y - ps[i].y); }
+        if (s < menor) { menor = s; melhor = g; }
+      }
+      return ps.map((q, i) => ({ p: q.p, l: ls[(i + melhor) % N] }));
+    }
+    function pares(lugares) {
+      const livres = [...pts], res = [];
+      for (const l of lugares) {
+        let k = 0, dm = Infinity;
+        livres.forEach((p, i) => { const d = Math.hypot(p.x - l.x, p.y - l.y); if (d < dm) { dm = d; k = i; } });
+        res.push({ p: livres.splice(k, 1)[0], l });
+      }
+      return res;
+    }
+
+    let modo = 'pousado', foco = null;
+    function pousar(animado) {
+      let m = origem();
+      // Maquete ainda abaixo da tela: os pontos já esperam pousados na abertura dela.
+      if (m.top > innerHeight * 0.5) m = { top: altBarra(), left: m.left };
+      const ls = vagas(m);
+      if (modo === 'final') apagarBotao(final);
+      modo = 'pousado';
+      pares(ls).forEach(({ p, l }, i) => (animado ? voar(p, l.x, l.y, { atraso: i * 55 + Math.random() * 50 }) : colocar(p, l.x, l.y)));
+    }
+    function juntar(el) {
+      foco = el;
+      const m = origem(), r = caixa(el, m), botao = el.dataset.alvo === 'botao';
+      const em = contorno(r, botao ? 9 : 5), fase = Math.random();
+      const lugares = Array.from({ length: N }, (_, i) => em(fase + i / N));
+      distribuir(lugares, { x: r.x + r.l / 2, y: r.y + r.a / 2 }).forEach(({ p, l }, i) => voar(p, l.x, l.y, { dur: 640 + i * 30, curva: 0.18 }));
+    }
+    function irAoFinal() {
+      modo = 'final'; foco = null;
+      const m = origem(), r = caixa(final, m), em = contorno(r, 2);
+      const lugares = Array.from({ length: N }, (_, i) => em(0.06 + i / N));
+      distribuir(lugares, { x: r.x + r.l / 2, y: r.y + r.a / 2 }).forEach(({ p, l }, i) => {
+        const a = voar(p, l.x, l.y, { atraso: i * 120, dur: 900 + i * 40 });
+        if (a) a.finished.then(() => receber(final)).catch(() => {});
+      });
+    }
+    const finalNaTela = () => { const r = final.getBoundingClientRect(); return r.top > altBarra() && r.bottom < innerHeight - 8; };
+
+    if (reduz()) {
+      // Parados ao longo da página, na mesma história: pousados nas partes e em volta do último botão.
+      const m = origem();
+      const t = (sel) => { const el = $(sel, maquete); return el && fimDaLinha(el, m); };
+      const canto = (el) => { const r = caixa(el, m), k = r.raio * (1 - Math.SQRT1_2); return { x: r.x + r.l - k, y: r.y + k }; };
+      const em = contorno(caixa(final, m), 2);
+      // Os três do último botão entram sempre; as partes de cima ficam com o que sobrar.
+      const pelaPagina = [t('.titulo'), canto($('.publico', maquete)), t('.virada-texto h2'), canto($('.trabalho', maquete)), canto($('.item', maquete))].filter(Boolean);
+      const lugares = [...pelaPagina.slice(0, N - 3), em(0.12), em(0.38), em(0.88)];
+      lugares.forEach((l, i) => colocar(pts[i], l.x, l.y));
+      return { medir() {} };
+    }
+
+    pousar(false);
+    let fimRolagem = 0, ultimoPasso = 0, ultimoY = scrollY, soltar = 0;
+    // Enquanto rola: os pontos que ficaram para trás descem atrás de quem lê, numa faixa perto do alto da tela.
+    let rolagemAntes = { y: scrollY, t: performance.now() };
+    function acompanhar() {
+      const m = origem(), H = innerHeight, W = maquete.clientWidth, topo = altBarra(), agora = performance.now();
+      // Mira onde a faixa vai estar quando o voo acabar: rolagem rápida não deixa os pontos para trás.
+      const vel = limitar((scrollY - rolagemAntes.y) / Math.max(16, agora - rolagemAntes.t), -6, 6);
+      rolagemAntes = { y: scrollY, t: agora };
+      pts.forEach((p, i) => {
+        const a = ondeEsta(p), vy = a.y + m.top, dur = 420 + i * 35;
+        const de = topo + H * (0.06 + 0.045 * i), ate = H * (0.9 - 0.04 * i);
+        const ny = limitar(vy, de, ate) - m.top + vel * dur * 0.45, nx = limitar(a.x, 18, W - 18);
+        // Quem ficou muito para trás reaparece logo fora da tela e entra por ali, em vez de cruzar a página inteira.
+        if (vy < topo - 140) colocar(p, nx, topo - 40 - i * 14 - m.top);
+        else if (vy > H + 140) colocar(p, nx, H + 40 + i * 14 - m.top);
+        const b = ondeEsta(p);
+        if (Math.abs(ny - b.y) > 2 || Math.abs(nx - b.x) > 2) voar(p, nx, ny, { dur, curva: 0.1, saida: 2 });
+      });
+    }
+    addEventListener('scroll', () => {
+      if (scrollY === ultimoY) return;
+      ultimoY = scrollY; foco = null;
+      if (modo === 'final') { apagarBotao(final); modo = 'seguindo'; }
+      modo = 'seguindo';
+      clearTimeout(fimRolagem);
+      fimRolagem = setTimeout(() => (finalNaTela() ? irAoFinal() : pousar(true)), 170);
+      const agora = performance.now();
+      if (agora - ultimoPasso > 130) { ultimoPasso = agora; acompanhar(); }
+    }, { passive: true, signal: sinal });
+
+    maquete.addEventListener('pointerover', (e) => {
+      if (e.pointerType !== 'mouse' || modo === 'seguindo') return;
+      const el = e.target.closest('[data-junta]');
+      clearTimeout(soltar);
+      if (el && el !== foco) juntar(el);
+    }, { signal: sinal });
+    maquete.addEventListener('pointerout', (e) => {
+      if (e.pointerType !== 'mouse' || !foco) return;
+      const el = e.target.closest('[data-junta]');
+      if (!el || (e.relatedTarget && el.contains(e.relatedTarget))) return;
+      clearTimeout(soltar);
+      soltar = setTimeout(() => {
+        if (!foco || foco !== el) return;
+        foco = null;
+        if (finalNaTela()) irAoFinal(); else pousar(true);
+      }, 280);
+    }, { signal: sinal });
+    maquete.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse') return;
+      const el = e.target.closest('[data-junta]');
+      if (el && el !== foco) juntar(el);
+    }, { signal: sinal });
+
+    return { medir() { if (modo !== 'seguindo') { foco = null; if (finalNaTela()) irAoFinal(); else pousar(false); } } };
+  }
+
+  /* ===================== Seguem o dedo e batem ===================== */
+  function seguem(sinal) {
+    const N = celular() ? 6 : 7, R = 5;
+    const elementos = $$('[data-bate]', maquete);
+    let blocos = [];
+    // Os títulos batem pela caixa das letras, não pela largura inteira da linha.
+    function medirBlocos() {
+      const m = origem();
+      blocos = [];
+      for (const el of elementos) {
+        if (el.dataset.alvo === 'titulo') {
+          // As linhas de um título viram uma caixa só: entre linhas apertadas, o ponto pousaria dentro das letras.
+          const ls = linhas(el, m);
+          if (ls.length) blocos.push({ x0: Math.min(...ls.map((l) => l.x0)), y0: Math.min(...ls.map((l) => l.y0)), x1: Math.max(...ls.map((l) => l.x1)), y1: Math.max(...ls.map((l) => l.y1)), el: null });
+        } else { const r = caixa(el, m); if (r.l) blocos.push({ x0: r.x, y0: r.y, x1: r.x + r.l, y1: r.y + r.a, el }); }
+      }
+    }
+    medirBlocos();
+
+    if (reduz()) {
+      // Parados, apoiados em cima de alguns cartões e botões.
+      const m = origem();
+      const apoiar = (el, fr) => { const r = caixa(el, m); return { x: r.x + r.l * fr, y: r.y - R - 1 }; };
+      const lugares = [
+        apoiar($('.m-abertura .botao', maquete), 0.3), apoiar($('.m-abertura .botao', maquete), 0.62),
+        apoiar($$('.publico', maquete)[1], 0.5), apoiar($$('.trabalho', maquete)[1], 0.7),
+        apoiar($$('.item', maquete)[2], 0.4), apoiar($$('.passo', maquete)[3], 0.5), apoiar($('[data-final]', maquete), 0.5)
+      ];
+      lugares.slice(0, N).forEach((l) => { ponto().style.transform = T(l.x, l.y); });
+      return { medir() {} };
+    }
+
+    const tela = document.createElement('div');
+    tela.className = 'tela-pontos';
+    tela.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(tela);
+    sinal.addEventListener('abort', () => tela.remove());
+    const bolas = [];
+    {
+      const b = $('.m-abertura .botao', maquete).getBoundingClientRect();
+      for (let i = 0; i < N; i++) {
+        const el = document.createElement('span');
+        el.className = 'bola';
+        el.innerHTML = '<i class="cauda"></i>';
+        tela.appendChild(el);
+        const ang = (i / N) * Math.PI * 2;
+        bolas.push({
+          el, cauda: el.firstChild, x: b.left + b.width * (0.18 + (0.64 * i) / (N - 1)), y: b.top - R - 1, vx: 0, vy: 0, luz: 0,
+          ox: Math.cos(ang) * (22 + (i % 3) * 12), oy: Math.sin(ang) * (22 + (i % 3) * 12), k: 24 + i * 7
+        });
+      }
+    }
+    function desenhar() {
+      for (const b of bolas) {
+        const v = Math.hypot(b.vx, b.vy), rabo = Math.min(1, v / 900);
+        b.el.style.transform = T(b.x, b.y, 1 + b.luz * 0.7);
+        b.cauda.style.transform = rabo > 0.04 ? `rotate(${Math.atan2(b.vy, b.vx)}rad) scaleX(${rabo.toFixed(3)})` : 'scaleX(0)';
+      }
+    }
+    desenhar();
+
+    let alvo = null, ultimaAcao = -1e9, anterior = 0, ultimoY = scrollY;
+    function passo(t) {
+      const dt = anterior ? Math.min(0.032, (t - anterior) / 1000) : 1 / 60;
+      anterior = t;
+      const m = origem(), W = innerWidth, H = innerHeight, teto = altBarra() + R, ocioso = t - ultimaAcao > 650;
+      let quietas = 0;
+      for (const b of bolas) {
+        if (!ocioso && alvo) {
+          const c = 2 * Math.sqrt(b.k) * 0.5;
+          b.vx += ((alvo.x + b.ox - b.x) * b.k - b.vx * c) * dt;
+          b.vy += ((alvo.y + b.oy - b.y) * b.k - b.vy * c) * dt;
+        } else {
+          b.vx -= b.vx * 1.6 * dt;
+          b.vy += 1500 * dt;
+        }
+        const v = Math.hypot(b.vx, b.vy);
+        if (v > 2400) { b.vx *= 2400 / v; b.vy *= 2400 / v; }
+        const px = b.x, py = b.y;
+        b.x += b.vx * dt; b.y += b.vy * dt;
+        let apoiada = false;
+        // Bordas da tela.
+        if (b.x < R) { b.x = R; b.vx = Math.abs(b.vx) * 0.5; }
+        if (b.x > W - R) { b.x = W - R; b.vx = -Math.abs(b.vx) * 0.5; }
+        if (b.y < teto) { b.y = teto; b.vy = Math.abs(b.vy) * 0.5; }
+        if (b.y > H - R - 6) { b.y = H - R - 6; b.vy = -Math.abs(b.vy) * 0.35; apoiada = true; }
+        // Cartões, botões e títulos batem só por fora, pelo lado por onde o ponto chegou. O que está sob o mouse ou o
+        // dedo deixa entrar, para os pontos chegarem até ele, e quem já está dentro sai livre.
+        for (const c of blocos) {
+          const x0 = c.x0 + m.left - R, x1 = c.x1 + m.left + R, y0 = c.y0 + m.top - R, y1 = c.y1 + m.top + R;
+          if (b.x <= x0 || b.x >= x1 || b.y <= y0 || b.y >= y1) continue;
+          if (px > x0 && px < x1 && py > y0 && py < y1) continue;
+          if (!ocioso && alvo && alvo.x > x0 && alvo.x < x1 && alvo.y > y0 && alvo.y < y1) continue;
+          const vertical = py <= y0 || py >= y1;
+          const forca = vertical ? Math.abs(b.vy) : Math.abs(b.vx);
+          if (py <= y0) { b.y = y0; b.vy = -Math.abs(b.vy) * 0.35; apoiada = true; }
+          else if (py >= y1) { b.y = y1; b.vy = Math.abs(b.vy) * 0.5; }
+          else if (px <= x0) { b.x = x0; b.vx = -Math.abs(b.vx) * 0.5; }
+          else { b.x = x1; b.vx = Math.abs(b.vx) * 0.5; }
+          if (forca > 160) { b.luz = 1; if (c.el) acenderBorda(c.el); }
+        }
+        b.apoiada = apoiada;
+        b.luz = Math.max(0, b.luz - dt * 3.5);
+      }
+      // Um ponto não entra no outro: os que caem juntos se ajeitam lado a lado, e quem está em cima de um apoiado se apoia.
+      for (let i = 0; i < bolas.length; i++) {
+        for (let j = i + 1; j < bolas.length; j++) {
+          const a = bolas[i], c = bolas[j];
+          let dx = c.x - a.x, dy = c.y - a.y;
+          const d = Math.hypot(dx, dy), min = 2 * R + 1;
+          if (d >= min) continue;
+          if (Math.abs(dx) < 0.5) dx = i % 2 ? 0.5 : -0.5;
+          const k = (min - d) / 2 / Math.max(d, 0.5);
+          a.x -= dx * k; a.y -= dy * k; c.x += dx * k; c.y += dy * k;
+          if (dy > 0 && c.apoiada) a.apoiada = true;
+          if (dy < 0 && a.apoiada) c.apoiada = true;
+        }
+      }
+      for (const b of bolas) {
+        if (ocioso && b.apoiada && Math.abs(b.vy) < 40 && Math.abs(b.vx) < 30) { b.vy = 0; b.vx *= 0.5; }
+        if (ocioso && b.apoiada && Math.hypot(b.vx, b.vy) < 6 && b.luz === 0) quietas++;
+      }
+      // Sem ninguém mexendo, todas apoiadas e quietas: o laço para. Passado o tempo, para de qualquer jeito.
+      const fim = (ocioso && quietas === bolas.length) || t - ultimaAcao > 2200;
+      if (fim) bolas.forEach((b) => { b.vx = b.vy = 0; b.luz = 0; });
+      desenhar();
+      if (fim) anterior = 0;
+      return !fim;
+    }
+    const acordar = () => { ultimaAcao = performance.now(); motor.ligar(passo); };
+    addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; alvo = { x: e.clientX, y: e.clientY }; acordar(); }, { passive: true, signal: sinal });
+    document.documentElement.addEventListener('pointerleave', () => { alvo = null; }, { signal: sinal });
+    const dedo = (e) => { const p = e.touches[0]; if (p) { alvo = { x: p.clientX, y: p.clientY }; acordar(); } };
+    addEventListener('touchstart', dedo, { passive: true, signal: sinal });
+    addEventListener('touchmove', dedo, { passive: true, signal: sinal });
+    addEventListener('scroll', () => {
+      const dy = scrollY - ultimoY;
+      if (!dy) return;
+      ultimoY = scrollY;
+      // A página sobe e empurra os pontos junto, um pouco.
+      for (const b of bolas) b.vy = limitar(b.vy - dy * 7, -1800, 1800);
+      acordar();
+    }, { passive: true, signal: sinal });
+    return { medir() { medirBlocos(); } };
+  }
+
+  /* ===================== Ligam um elemento ao outro ===================== */
+  // O mesmo risco de luz do site: o caminho marcado de leve, a cauda que afina para trás e a cabeça acesa.
+  const brilho = (() => {
+    const c = document.createElement('canvas');
+    c.width = c.height = 64;
+    const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, 'rgba(236,242,247,1)'); g.addColorStop(0.3, 'rgba(236,242,247,1)'); g.addColorStop(0.4, 'rgba(226,234,241,.7)');
+    g.addColorStop(0.55, 'rgba(226,234,241,.18)'); g.addColorStop(0.78, 'rgba(226,234,241,.04)'); g.addColorStop(1, 'rgba(226,234,241,0)');
+    x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+    return c;
+  })();
+  const tela = { x: 0, y: 0 };
+  function tracar(ctx, pos, de, ate, passos) {
+    ctx.beginPath();
+    for (let j = 0; j <= passos; j++) {
+      pos(de + ((ate - de) * j) / passos);
+      if (j) ctx.lineTo(tela.x, tela.y); else ctx.moveTo(tela.x, tela.y);
+    }
+    ctx.stroke();
+  }
+  function riscoDeLuz(ctx, pos, u, cabeca) {
+    const s = u < 1 ? (1 - Math.cos(Math.PI * u)) / 2 : 1;
+    ctx.lineWidth = 1;
+    ctx.globalAlpha = 0.24 * (u < 1 ? 1 : Math.max(0, 1 - (u - 1) / 0.6));
+    tracar(ctx, pos, 0, s, 32);
+    if (u >= 1) return true;
+    const de = Math.max(0, s - 0.38), K = 12;
+    for (let j = 0; j < K; j++) {
+      const g = (j + 1) / K;
+      ctx.globalAlpha = g * g; ctx.lineWidth = 0.6 + g * 2.2;
+      tracar(ctx, pos, de + ((s - de) * j) / K, de + (s - de) * g, 2);
+    }
+    pos(s);
+    ctx.globalAlpha = 1;
+    ctx.drawImage(brilho, tela.x - cabeca / 2, tela.y - cabeca / 2, cabeca, cabeca);
+    return false;
+  }
+
+  function ligam(sinal) {
+    const nos = $$('[data-elo]', maquete).map((el) => ({ el, tipo: el.dataset.alvo, aceso: false, luz: null, p: null, topo: 0 }));
+    // Cartões e botões: o risco evita passar por cima deles, além do texto.
+    let blocos = [];
+    function medirBlocos() {
+      const m = origem();
+      blocos = $$('.publico, .trabalho, .item, .passo, .conversa, .botao', maquete).map((el) => ({ el, ...caixa(el, m) })).filter((r) => r.l);
+    }
+    const bez = (c, s) => {
+      const u = 1 - s, a = u * u * u, b = 3 * u * u * s, d = 3 * u * s * s, e = s * s * s;
+      return { x: a * c.ax + b * c.c1x + d * c.c2x + e * c.bx, y: a * c.ay + b * c.c1y + d * c.c2y + e * c.by };
+    };
+    // Entre dois pontos, a curva que menos passa por cima de texto e de cartão: arcos para os dois lados, um S que
+    // desce reto e, nos caminhos longos, a volta pela margem da página.
+    function curva(a, b, de, ate) {
+      const W = maquete.clientWidth, margem = Math.max(10, $('.miolo', maquete).getBoundingClientRect().left - origem().left);
+      const dx = b.x - a.x, dy = b.y - a.y, opcoes = [];
+      for (const lado of [0.2, -0.2, 0.4, -0.4, 0.6, -0.6]) {
+        const qx = (a.x + b.x) / 2 - dy * lado, qy = (a.y + b.y) / 2 + dx * lado;
+        opcoes.push({ c1x: a.x + ((qx - a.x) * 2) / 3, c1y: a.y + ((qy - a.y) * 2) / 3, c2x: b.x + ((qx - b.x) * 2) / 3, c2y: b.y + ((qy - b.y) * 2) / 3 });
+      }
+      opcoes.push({ c1x: a.x, c1y: a.y + dy * 0.65, c2x: b.x, c2y: b.y - dy * 0.65 }, { c1x: a.x + dx * 0.65, c1y: a.y, c2x: b.x - dx * 0.65, c2y: b.y });
+      for (const g of [margem * 0.45, W - margem * 0.45]) {
+        // Controles na mesma coluna, calculados para o meio da curva encostar em g, sem sair da tela.
+        const G = (g - 0.125 * (a.x + b.x)) / 0.75;
+        opcoes.push({ c1x: G, c1y: a.y + dy * 0.15, c2x: G, c2y: b.y - dy * 0.15 });
+      }
+      // Só o que está perto do caminho entra na conta.
+      const y0 = Math.min(a.y, b.y) - Math.abs(dx) - 40, y1 = Math.max(a.y, b.y) + Math.abs(dx) + 40;
+      const perto = textos.filter((c) => c.y1 > y0 && c.y0 < y1);
+      const caixas = blocos.filter((r) => r.y + r.a > y0 && r.y < y1 && !r.el.contains(de) && !r.el.contains(ate));
+      let melhor = null;
+      const reta = Math.hypot(dx, dy);
+      for (const o of opcoes) {
+        const c = { ax: a.x, ay: a.y, bx: b.x, by: b.y, ...o };
+        let custo = 0, comprimento = 0, antes = a, texto = 0;
+        for (let j = 1; j < 40; j++) {
+          const p = bez(c, j / 40);
+          comprimento += Math.hypot(p.x - antes.x, p.y - antes.y); antes = p;
+          if (p.x < 6 || p.x > W - 6) custo += 4;
+          if (perto.some((q) => p.x > q.x0 - 4 && p.x < q.x1 + 4 && p.y > q.y0 - 4 && p.y < q.y1 + 4)) { custo += 6; texto++; }
+          if (caixas.some((r) => p.x > r.x && p.x < r.x + r.l && p.y > r.y && p.y < r.y + r.a)) custo += 1;
+        }
+        // Volta grande demais também custa: o risco não atravessa a tela para fugir de uma linha.
+        custo += Math.max(0, comprimento + Math.hypot(b.x - antes.x, b.y - antes.y) - reta) / 60;
+        if (!melhor || custo < melhor.custo) melhor = { ...c, custo, texto };
+      }
+      return melhor;
+    }
+    // Onde o risco pode chegar em cada parte: antes ou depois do título, nas pontas do botão, nos cantos de cima do cartão.
+    function lugares(n, m) {
+      const r = caixa(n.el, m), W = maquete.clientWidth;
+      if (n.tipo === 'titulo') {
+        const ls = linhas(n.el, m), l = ls[0], alt = l.y1 - l.y0, ant = { x: l.x0 - Math.max(14, alt * 0.22), y: l.y0 + alt * 0.64 };
+        // Sem margem à esquerda (celular), o lugar de antes do título sobe para cima da primeira letra.
+        return [fimDaLinha(n.el, m), ant.x > 8 ? ant : { x: l.x0 + 5, y: l.y0 - 6 }];
+      }
+      if (n.tipo === 'botao') return [{ x: r.x, y: r.y + r.a / 2 }, { x: r.x + r.l, y: r.y + r.a / 2 }, { x: r.x + r.l / 2, y: r.y }].filter((p) => p.x > 8 && p.x < W - 8);
+      const k = r.raio * (1 - Math.SQRT1_2);
+      return [{ x: r.x + k, y: r.y + k }, { x: r.x + r.l - k, y: r.y + k }];
+    }
+    // Escolhe juntos os lugares de chegada e os caminhos da corrente inteira, pelo menor custo somado: para cada lugar
+    // de uma parte, guarda o melhor jeito de chegar até ele, e no fim volta do último para o primeiro.
+    function medirNos() {
+      const m = origem();
+      nos.forEach((n) => { n.topo = caixa(n.el, m).y; n.lugares = lugares(n, m); });
+      const tabela = [nos[0].lugares.map(() => ({ custo: 0, de: -1 }))];
+      for (let i = 1; i < nos.length; i++) {
+        const n = nos[i], ant = nos[i - 1];
+        tabela.push(n.lugares.map((l) => {
+          let melhor = null;
+          ant.lugares.forEach((q, k) => {
+            const c = curva(q, l, ant.el, n.el), total = tabela[i - 1][k].custo + c.custo;
+            if (!melhor || total < melhor.custo) melhor = { custo: total, de: k, curva: c };
+          });
+          return melhor;
+        }));
+      }
+      const ultima = tabela[tabela.length - 1];
+      let k = ultima.reduce((a, c, j) => (c.custo < ultima[a].custo ? j : a), 0);
+      for (let i = nos.length - 1; i >= 0; i--) {
+        nos[i].p = nos[i].lugares[k];
+        if (i) { nos[i].curva = tabela[i][k].curva; k = tabela[i][k].de; }
+      }
+      nos.forEach((n) => { if (n.luz) n.luz.style.transform = T(n.p.x, n.p.y); });
+    }
+    function acender(n, animado) {
+      if (!n.luz) { n.luz = ponto('aceso'); n.luz.style.transform = T(n.p.x, n.p.y); }
+      n.aceso = true;
+      if (!animado) return;
+      const base = T(n.p.x, n.p.y);
+      const a = motor.animar(n.luz, [{ transform: base + ' scale(.2)', opacity: 0 }, { transform: base + ' scale(1.9)', opacity: 1, offset: 0.3 }, { transform: base, opacity: 1 }], { duration: 700, easing: 'ease-out' });
+      a.finished.then(() => a.cancel()).catch(() => {});
+      if (n.tipo === 'cartao' || n.tipo === 'botao') acenderBorda(n.el);
+      if (n.el.dataset.final !== undefined) receber(n.el);
+    }
+
+    medirTextos();
+    medirBlocos();
+    medirNos();
+    if (reduz()) {
+      // A corrente inteira, pronta e parada.
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('width', maquete.clientWidth); svg.setAttribute('height', maquete.scrollHeight);
+      let d = '';
+      for (let i = 1; i < nos.length; i++) {
+        const c = nos[i].curva, f = (v) => v.toFixed(1);
+        // Parado, o caminho fica na tela o tempo todo: o que passaria por cima de texto não é desenhado.
+        if (c.texto) continue;
+        d +=`M${f(c.ax)} ${f(c.ay)}C${f(c.c1x)} ${f(c.c1y)} ${f(c.c2x)} ${f(c.c2y)} ${f(c.bx)} ${f(c.by)}`;
+      }
+      svg.innerHTML = `<path d="${d}" fill="none" stroke="rgba(236,242,247,.2)" stroke-width="1"/>`;
+      camada.appendChild(svg);
+      nos.forEach((n) => acender(n, false));
+      return { medir() {} };
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.className = 'tela-risco';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(canvas);
+    sinal.addEventListener('abort', () => canvas.remove());
+    const ctx = canvas.getContext('2d');
+    let W = 0, H = 0;
+    function dimensionar() {
+      W = innerWidth; H = innerHeight;
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    dimensionar();
+
+    const riscos = [];
+    let proximo = 0, meta = 0, correndo = false, ultimoY = scrollY, ultimoPasso = 0, atrasado = 0;
+    // O que já está na tela ao abrir aparece aceso, sem movimento.
+    {
+      const mt = origem().top;
+      while (proximo < nos.length && nos[proximo].topo + mt < innerHeight * 0.78) acender(nos[proximo++], false);
+      meta = proximo - 1;
+    }
+    function lancar(i, deNovo) {
+      const a = nos[i - 1].p, b = nos[i].p, d = Math.hypot(b.x - a.x, b.y - a.y);
+      riscos.push({ c: nos[i].curva, ini: performance.now(), dur: limitar(700 + d * 0.55, 800, 1500), no: i, chegou: false, deNovo });
+      motor.ligar(passo);
+    }
+    function seguir() {
+      if (correndo) return;
+      const mt = origem().top;
+      // Partes que já passaram para cima da tela acendem direto; o risco só corre onde a pessoa vê.
+      while (proximo <= meta && nos[proximo].p.y + mt < altBarra() - 30) acender(nos[proximo++], false);
+      if (proximo <= meta && proximo > 0) { correndo = true; lancar(proximo, false); }
+    }
+    function passo(t) {
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.strokeStyle = 'rgb(236,242,247)';
+      ctx.lineCap = 'round';
+      const m = origem();
+      for (let i = riscos.length - 1; i >= 0; i--) {
+        const r = riscos[i], u = (t - r.ini) / r.dur;
+        if (u > 1.6) { riscos.splice(i, 1); continue; }
+        const pos = (s) => { const p = bez(r.c, s); tela.x = p.x + m.left; tela.y = p.y + m.top; };
+        if (riscoDeLuz(ctx, pos, Math.max(0, u), 14) && !r.chegou) {
+          r.chegou = true;
+          acender(nos[r.no], true);
+          if (!r.deNovo) { proximo = r.no + 1; correndo = false; seguir(); }
+        }
+      }
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+      if (!riscos.length) ctx.clearRect(0, 0, W, H);
+      return riscos.length > 0;
+    }
+    function rolou() {
+      const mt = origem().top, limite = innerHeight * 0.78;
+      for (let i = meta + 1; i < nos.length && nos[i].topo + mt < limite; i++) meta = i;
+      seguir();
+    }
+    addEventListener('scroll', () => {
+      if (scrollY === ultimoY) return;
+      ultimoY = scrollY;
+      const agora = performance.now();
+      clearTimeout(atrasado);
+      if (agora - ultimoPasso > 100) { ultimoPasso = agora; rolou(); } else atrasado = setTimeout(rolou, 110);
+    }, { passive: true, signal: sinal });
+    // Passar o mouse ou tocar num cartão ou botão já aceso faz o risco correr de novo até ele.
+    const repetir = (e) => {
+      const el = e.target.closest('[data-elo]');
+      if (!el) return;
+      const i = nos.findIndex((n) => n.el === el);
+      if (i > 0 && nos[i].aceso && nos[i].tipo !== 'titulo' && !riscos.some((r) => r.no === i && !r.chegou)) lancar(i, true);
+    };
+    maquete.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') repetir(e); }, { signal: sinal });
+    maquete.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') repetir(e); }, { signal: sinal });
+    return { medir() { dimensionar(); medirBlocos(); medirNos(); } };
+  }
+
+  /* ---------- Prancha: troca de ideia, painel e o modo parado ---------- */
+  const montar = { pousam, seguem, ligam };
+  const botoes = $$('.seletor button');
+  const sobre = $('.sobre');
+  const paradoBotao = $('.parado-botao');
+  let atual = null, idAtual = 'pousam', controle = null;
+
+  function iniciar(id, { manterRolagem = false } = {}) {
+    if (controle) controle.abort();
+    motor.parar();
+    camada.replaceChildren();
+    $$('.bateu', maquete).forEach((el) => el.classList.remove('bateu'));
+    $$('.halo', maquete).forEach((el) => { el.style.opacity = ''; });
+    idAtual = id;
+    const ideia = IDEIAS[id];
+    botoes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ideia === id)));
+    $('[data-sobre="nome"]').textContent = ideia.nome;
+    $('[data-sobre="tag"]').hidden = !ideia.recomendada;
+    for (const k of ['faz', 'computador', 'celular', 'parada', 'desligada']) $(`[data-sobre="${k}"]`).textContent = ideia[k];
+    if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+    if (!manterRolagem) scrollTo({ top: 0, behavior: 'instant' });
+    controle = new AbortController();
+    medirTextos();
+    atual = montar[id](controle.signal);
+  }
+  botoes.forEach((b) => b.addEventListener('click', () => {
+    b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    iniciar(b.dataset.ideia);
+  }));
+
+  function marcarParado() {
+    paradoBotao.setAttribute('aria-pressed', String(reduz()));
+    paradoBotao.disabled = pedeParado.matches;
+    $('[data-sobre="nota"]').textContent = pedeParado.matches
+      ? 'O seu aparelho já está com a animação desligada: a maquete mostra esse jeito.'
+      : 'Mostra aqui como fica para quem desligou a animação no aparelho.';
+  }
+  paradoBotao.addEventListener('click', () => { simulaParado = !simulaParado; marcarParado(); iniciar(idAtual, { manterRolagem: true }); });
+  pedeParado.addEventListener('change', () => { marcarParado(); iniciar(idAtual, { manterRolagem: true }); });
+
+  // Perguntas: escolher troca a resposta, sem animação.
+  const escolhas = $$('.escolha', maquete);
+  escolhas.forEach((b) => b.addEventListener('click', () => {
+    escolhas.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    $('.troca-pergunta', maquete).textContent = b.textContent;
+    $('.troca-texto', maquete).textContent = b.dataset.resposta;
+    medirTextos();
+  }));
+
+  let redimensionar = 0, larguraAntes = innerWidth;
+  addEventListener('resize', () => {
+    clearTimeout(redimensionar);
+    redimensionar = setTimeout(() => {
+      // No celular, a barra de endereço que some muda só a altura: não precisa refazer.
+      if (innerWidth === larguraAntes && celular()) return;
+      larguraAntes = innerWidth;
+      if (atual && atual.medir) { medirTextos(); atual.medir(); }
+    }, 200);
+  });
+  // A fonte chega depois e muda a largura dos títulos: mede de novo sem mexer em nada.
+  document.fonts && document.fonts.ready.then(() => { medirTextos(); iniciar(idAtual, { manterRolagem: true }); });
+
+  marcarParado();
+  const pedida = location.hash.slice(1);
+  iniciar(IDEIAS[pedida] ? pedida : 'pousam');
+})();
+</script>
+</body>
+</html>

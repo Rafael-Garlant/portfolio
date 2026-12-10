@@ -91,13 +91,13 @@ Contexto para qualquer IA que for trabalhar nesta pasta. O conteúdo do site e o
   - `robots.txt` e `sitemap.xml`: para o Google.
 - **As seções da página, em ordem:**
   1. Abertura, com o globo de partículas: mensagens chegando ao ponto aceso, pontos que fogem do mouse e, presa na rolagem, o globo que vira página.
-  2. A virada, com os pontos que saem do celular e pousam em cada palavra.
+  2. A virada, com os pontos que saem do celular e pousam em cada palavra. Quando ela termina, nascem da última palavra os pontos que seguem a página até o fechamento (pousam no fim de título, no canto de cartão e na ponta de botão).
   3. Para quem: faixa que corre sozinha e painéis por tipo de negócio.
   4. Trabalhos: galeria que corre de lado com a página inteira descendo em cada janela.
   5. O que entra.
   6. Como funciona: passos presos na rolagem.
   7. Perguntas frequentes, em forma de conversa.
-  8. Fechamento, com o formulário, a prévia da mensagem e os pontos que mandam mensagens ao botão do WhatsApp.
+  8. Fechamento, com o formulário, a prévia da mensagem e os pontos que mandam mensagens ao botão do WhatsApp; os pontos que seguem a página pousam em volta dele.
 - **Trabalho novo:** copiar um bloco `li.trabalho` inteiro. A trilha da galeria se monta sozinha.
 - **Domínio provisório:** `SEU-DOMINIO.com.br`. Os lugares onde trocar estão listados no comentário do topo de `site/index.html`.
 - **Desempenho**, porque o site precisa ser leve em celular fraco:
