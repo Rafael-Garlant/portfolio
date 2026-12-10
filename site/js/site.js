@@ -679,13 +679,27 @@
 
     const paginas = itens.map((li) => ({
       img: $('.janela-pagina', li), tela: $('.janela-tela', li), polegar: $('.janela-rolagem i', li),
-      pos: 0, vel: 0, fase: 'espera', relogio: 0
+      curso: 0, fatia: 1, alturaPolegar: '', ciclo: null, volta: null
     }));
+    // Altura da página e da janela, medidas só quando mudam: lidas a cada quadro, faziam o navegador recalcular a página.
+    function medirJanela(g) {
+      const alta = Math.max(1, g.img.offsetHeight), tela = g.tela.clientHeight;
+      const curso = Math.max(0, alta - tela);
+      g.fatia = Math.min(1, tela / alta);
+      const h = (g.fatia * 100).toFixed(2) + '%';
+      if (h !== g.alturaPolegar) g.polegar.style.height = g.alturaPolegar = h;
+      if (Math.abs(curso - g.curso) < 1) return;
+      g.curso = curso;
+      // Mudou no meio da descida: volta ao topo e recomeça com a medida nova. Sem medida antes, a descida não tinha começado.
+      if (g.ciclo) devolver(g);
+      else if (g === paginas[ativo]) ligar();
+    }
+    paginas.forEach((g) => g.img.addEventListener('load', () => medirJanela(g)));
     let modo = '', distancia = 0, centros = [], naTela = false;
     let posicao = 0, sobMouse = -1, comFoco = -1, ativo = -1;
-    let rodando = false, ultimo = 0, quadro = 0;
 
     function medir() {
+      paginas.forEach(medirJanela);
       centros = itens.map((li) => li.offsetLeft + li.offsetWidth / 2);
       if (modo !== 'presa') { distancia = 0; secao.style.height = ''; return; }
       distancia = Math.max(0, trilho.scrollWidth - miolo.clientWidth);
@@ -721,55 +735,61 @@
     function marcar() {
       const k = modo ? (comFoco >= 0 ? comFoco : sobMouse >= 0 ? sobMouse : posicao) : -1;
       if (k === ativo) return;
+      const antes = paginas[ativo];
       ativo = k;
       itens.forEach((li, i) => li.classList.toggle('ativo', i === k));
-      if (k >= 0) {
-        const g = paginas[k]; g.fase = g.pos > 0 ? 'volta' : 'espera'; g.relogio = 0; g.vel = 0;
-        carregar(k); carregar(k + 1);
-      }
+      if (antes) devolver(antes);
+      if (k >= 0) { carregar(k); carregar(k + 1); }
       ligar();
     }
 
     const deveDescer = () => ativo >= 0 && naTela && !document.hidden;
-    const voltar = (g, dt) => { g.pos -= g.pos * (1 - Math.pow(0.015, dt)); if (g.pos < 0.5) g.pos = 0; };
-
-    function pintar(g, curso) {
-      g.img.style.transform = g.pos ? 'translate3d(0,' + (-g.pos).toFixed(1) + 'px,0)' : '';
-      const fatia = Math.min(1, g.tela.clientHeight / Math.max(1, g.img.offsetHeight));
-      g.polegar.style.height = (fatia * 100).toFixed(2) + '%';
-      g.polegar.style.transform = 'translate3d(0,' + (curso ? (g.pos / curso) * ((1 - fatia) / fatia) * 100 : 0).toFixed(2) + '%,0)';
+    const imgEm = (pos) => 'translate3d(0,' + (-pos).toFixed(1) + 'px,0)';
+    const polegarEm = (g, pos) => 'translate3d(0,' + (g.curso ? (pos / g.curso) * ((1 - g.fatia) / g.fatia) * 100 : 0).toFixed(2) + '%,0)';
+    // Onde a página está agora: quem a move é o navegador, e o JavaScript pergunta a ele.
+    const posAtual = (g) => { const m = getComputedStyle(g.img).transform; return m && m !== 'none' ? -new DOMMatrixReadOnly(m).m42 : 0; };
+    function parar(g) {
+      for (const par of [g.ciclo, g.volta]) if (par) par.forEach((a) => a.cancel());
+      g.ciclo = g.volta = null;
+    }
+    // A página que sai de foco volta ao topo, rápida no começo e mansa no fim.
+    function devolver(g) {
+      const pos = posAtual(g);
+      parar(g);
+      if (pos < 0.5) return;
+      const opc = { duration: 1400, easing: 'cubic-bezier(.16,1,.3,1)' };
+      g.volta = [g.img.animate([{ transform: imgEm(pos) }, { transform: imgEm(0) }], opc), g.polegar.animate([{ transform: polegarEm(g, pos) }, { transform: polegarEm(g, 0) }], opc)];
+      g.volta[0].onfinish = () => { g.volta = null; ligar(); };
     }
 
-    // Desce devagar até o fim da página, para um pouco, volta ao topo e recomeça.
-    function passo(t) {
-      const dt = Math.min(0.05, (t - (ultimo || t)) / 1000);
-      ultimo = t;
-      let segue = false;
-      paginas.forEach((g, i) => {
-        const curso = Math.max(0, g.img.offsetHeight - g.tela.clientHeight);
-        if (i === ativo && deveDescer()) {
-          segue = true;
-          if (g.fase === 'espera') { g.relogio += dt; if (g.relogio > 0.8) { g.fase = 'desce'; g.vel = 0; } }
-          else if (g.fase === 'desce') {
-            const maxima = Math.max(150, curso / 12);
-            g.vel = Math.min(maxima, g.vel + maxima * 1.5 * dt);
-            g.pos = Math.min(curso, g.pos + g.vel * dt);
-            if (g.pos >= curso) { g.fase = 'fim'; g.relogio = 0; }
-          } else if (g.fase === 'fim') { g.relogio += dt; if (g.relogio > 1.6) g.fase = 'volta'; }
-          else { voltar(g, dt); if (!g.pos) { g.fase = 'espera'; g.relogio = 0; } }
-        } else if (g.pos) {
-          voltar(g, dt);
-          segue = true;
-        } else return;
-        pintar(g, curso);
-      });
-      if (segue) quadro = requestAnimationFrame(passo);
-      else rodando = false;
+    // Desce devagar até o fim da página, para um pouco, volta ao topo e recomeça. É uma animação do próprio
+    // navegador: movida pelo JavaScript a cada quadro, ocupava metade do celular fraco.
+    function comecar(g) {
+      const c = g.curso;
+      if (!c) return;
+      // Acelera até a velocidade máxima em 2/3 de segundo (a curva t² é a do movimento acelerado) e segue nela.
+      const maxima = Math.max(150, c / 12), acel = maxima * 1.5;
+      const dAcel = Math.min(c, maxima * maxima / acel / 2), tAcel = Math.sqrt(2 * dAcel / acel), tReta = (c - dAcel) / maxima;
+      const espera = 0.8, fim = 1.6, volta = 1.4, total = espera + tAcel + tReta + fim + volta;
+      const quadros = (em) => [
+        { offset: 0, transform: em(0) },
+        { offset: espera / total, transform: em(0), easing: 'cubic-bezier(.333,0,.667,.333)' },
+        { offset: (espera + tAcel) / total, transform: em(dAcel) },
+        { offset: (espera + tAcel + tReta) / total, transform: em(c) },
+        { offset: (espera + tAcel + tReta + fim) / total, transform: em(c), easing: 'cubic-bezier(.16,1,.3,1)' },
+        { offset: 1, transform: em(0) }
+      ];
+      const opc = { duration: total * 1000, iterations: Infinity };
+      g.ciclo = [g.img.animate(quadros(imgEm), opc), g.polegar.animate(quadros((pos) => polegarEm(g, pos)), opc)];
     }
 
+    // Fora da tela ou com a aba escondida, a descida pausa onde está.
     function ligar() {
-      if (rodando || !(deveDescer() || paginas.some((g) => g.pos))) return;
-      rodando = true; ultimo = 0; quadro = requestAnimationFrame(passo);
+      const g = paginas[ativo];
+      if (!g) return;
+      if (!deveDescer()) { if (g.ciclo) g.ciclo.forEach((a) => a.pause()); return; }
+      if (g.ciclo) g.ciclo.forEach((a) => a.play());
+      else if (!g.volta) comecar(g);
     }
 
     function modos() {
@@ -777,10 +797,7 @@
       secao.classList.toggle('presa', modo === 'presa');
       secao.classList.toggle('lado', modo === 'lado');
       trilho.style.transform = '';
-      if (!modo) {
-        cancelAnimationFrame(quadro); rodando = false;
-        paginas.forEach((g) => { g.pos = 0; pintar(g, 0); });
-      }
+      paginas.forEach((g) => { if (modo) { if (g.ciclo) devolver(g); } else parar(g); });
       medir();
       posicao = -1; ativo = -2;
       if (modo === 'lado') seguir(progressoLado());
@@ -828,38 +845,59 @@
   })();
 
   /* ---------- Faixa do Para quem: corre sozinha, e a rolagem dá um empurrão ---------- */
+  // A corrida é uma animação do próprio navegador: movida pelo JavaScript a cada quadro, ela ocupava o celular fraco
+  // tanto quanto o globo. O JavaScript só entra durante o empurrão, mudando a velocidade.
   const faixa = (() => {
     const caixa = $('.faixa');
     const trilho = $('.faixa-trilho', caixa);
     const pecas = trilho.children;
-    let ciclo = 0, x = 0, empurrao = 0, rolagem = scrollY, naTela = false, rodando = false, ultimo = 0, quadro = 0;
+    let ciclo = 0, vel = 0, anim = null, empurrao = 0, rolagem = scrollY, naTela = false, ultimo = 0, quadro = 0;
     // O trilho tem os nomes duas vezes: andar a distância entre a primeira peça e a sua cópia fecha o laço sem emenda.
-    const medir = () => { ciclo = pecas[pecas.length / 2].getBoundingClientRect().left - pecas[0].getBoundingClientRect().left; };
-    function passo(t) {
+    function montar() {
+      if (reduz) return;
+      const c = pecas[pecas.length / 2].getBoundingClientRect().left - pecas[0].getBoundingClientRect().left;
+      const v = innerWidth > 760 ? 46 : 26;
+      if (!c || (anim && Math.abs(c - ciclo) < 0.5 && v === vel)) return;
+      // Recomeça do mesmo ponto: a fonte que chega ou a tela que gira não dão salto.
+      const fase = anim ? (anim.currentTime % (ciclo / vel * 1000)) / (ciclo / vel * 1000) : 0;
+      if (anim) anim.cancel();
+      ciclo = c; vel = v;
+      const dur = ciclo / vel * 1000;
+      anim = trilho.animate([{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(' + (-ciclo) + 'px,0,0)' }], { duration: dur, iterations: Infinity });
+      // Mil voltas adiante: o empurrão para trás, da rolagem para cima, nunca chega ao começo da animação.
+      anim.currentTime = (1000 + fase) * dur;
+      ligar();
+    }
+    function soltar(t) {
       const dt = Math.min(0.05, (t - (ultimo || t)) / 1000);
       ultimo = t;
-      x += ((innerWidth > 760 ? 46 : 26) + empurrao) * dt;
       empurrao *= Math.pow(0.06, dt);
-      if (ciclo) x = ((x % ciclo) + ciclo) % ciclo;
-      trilho.style.transform = 'translate3d(' + (-x).toFixed(1) + 'px,0,0)';
-      quadro = requestAnimationFrame(passo);
+      if (Math.abs(empurrao) < 1) empurrao = 0;
+      anim.updatePlaybackRate((vel + empurrao) / vel);
+      quadro = empurrao ? requestAnimationFrame(soltar) : 0;
     }
     function ligar() {
-      const deve = !reduz && naTela && !document.hidden;
-      if (deve && !rodando) { rodando = true; ultimo = 0; quadro = requestAnimationFrame(passo); }
-      else if (!deve && rodando) { rodando = false; cancelAnimationFrame(quadro); }
-      if (reduz) { x = empurrao = 0; trilho.style.transform = ''; }
+      if (reduz) {
+        if (anim) { anim.cancel(); anim = null; }
+        cancelAnimationFrame(quadro); quadro = 0; empurrao = 0;
+        return;
+      }
+      if (!anim) return montar();
+      if (naTela && !document.hidden) anim.play(); else anim.pause();
     }
     addEventListener('scroll', () => {
       const dy = scrollY - rolagem;
       rolagem = scrollY;
-      if (rodando) empurrao = limitar(empurrao + dy * 1.2, -900, 1400);
+      if (!anim || anim.playState !== 'running') return;
+      empurrao = limitar(empurrao + dy * 1.2, -900, 1400);
+      if (!quadro) { ultimo = 0; quadro = requestAnimationFrame(soltar); }
     }, { passive: true });
     new IntersectionObserver((ent) => { naTela = ent[ent.length - 1].isIntersecting; ligar(); }).observe(caixa);
     document.addEventListener('visibilitychange', ligar);
-    // A Archivo chega depois do primeiro desenho e muda a largura dos nomes.
-    new ResizeObserver(medir).observe(trilho);
-    medir();
+    // A Archivo chega depois do primeiro desenho e muda a largura dos nomes; a tela que passa de 760 muda a velocidade.
+    new ResizeObserver(montar).observe(trilho);
+    addEventListener('resize', montar);
+    montar();
     return { ligar };
   })();
 

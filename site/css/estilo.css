@@ -299,6 +299,11 @@ html.js .abertura-acoes { animation: aparece .9s var(--saida) .26s both; }
 }
 .virada.rolagem .vp.aceso::after { opacity: 1; }
 .virada-nota { margin-top: clamp(36px, 5vw, 64px); max-width: 40ch; color: var(--apoio); font-size: clamp(17px, 1.4vw, 19px); }
+/* Tela baixa (celular deitado): presa na tela, a virada não cabia, e a última linha só aparecia depois de soltar. */
+@media (max-height: 559px) {
+  .virada-texto { max-width: 24em; font-size: clamp(24px, 7.4vh, 40px); }
+  .virada-nota { margin-top: 20px; }
+}
 
 /* ---------- 3. Para quem ---------- */
 .faixa {
@@ -322,6 +327,8 @@ html.js .abertura-acoes { animation: aparece .9s var(--saida) .26s both; }
   position: relative; isolation: isolate; overflow: hidden; overflow: clip;
   background: var(--placa); border: 1px solid var(--fio); border-radius: var(--publico-raio);
   transition: background-color .3s, border-color .3s, box-shadow .2s;
+  /* No celular, o site.js rola até o painel aberto; sem esta margem o nome dele parava atrás do topo. */
+  scroll-margin-top: calc(var(--topo) + 12px);
 }
 /* Luz fixa no canto do painel aberto: um degradê parado, sem filtro. */
 .publico::after {

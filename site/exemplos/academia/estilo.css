@@ -442,6 +442,8 @@ html.js .oito path { animation: risca 1.1s .5s var(--saida) both; }
 
 @media (max-width: 380px) {
   .miolo { width: calc(100% - 32px); }
+  /* A tabela vai até a borda da tela: a margem acompanha a do miolo, que aqui é de 16 px. */
+  .tabela-rolo { margin-inline: -16px; padding-inline: 10px; }
   .marca span { font-size: 27px; }
 }
 

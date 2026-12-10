@@ -269,6 +269,8 @@ html.js .produtos.caiu .objeto svg { animation: cai .8s var(--mola) calc(var(--i
 .talao-num { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--lazuli); font-family: var(--titulo); font-size: 20px; color: var(--lazuli); }
 .talao h3 { font-size: 21px; font-weight: 700; line-height: 1.25; }
 .talao-passos p { margin-top: 4px; color: var(--apoio); font-size: 17px; }
+/* O carimbo entra ampliado e, por meio segundo, passava da borda da tela no celular. */
+.como { overflow-x: clip; }
 /* Fica abaixo do último passo, sem cobrir texto. */
 .carimbo {
   display: table; margin: 10px 0 0 auto;
