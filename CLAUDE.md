@@ -90,7 +90,7 @@ Contexto para qualquer IA que for trabalhar nesta pasta. O conteúdo do site e o
   - `site/404.html` e `site/privacidade.html`: as páginas simples.
   - `robots.txt` e `sitemap.xml`: para o Google.
 - **As seções da página, em ordem:**
-  1. Abertura, com o globo de partículas.
+  1. Abertura, com o globo de partículas: mensagens chegando ao ponto aceso, pontos que fogem do mouse e, presa na rolagem, o globo que vira página.
   2. A virada.
   3. Para quem: faixa que corre sozinha e painéis por tipo de negócio.
   4. Trabalhos: galeria que corre de lado com a página inteira descendo em cada janela.

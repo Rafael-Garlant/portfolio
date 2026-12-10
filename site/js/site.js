@@ -57,19 +57,24 @@
 
   /* ---------- Globo de partículas da abertura ---------- */
   const abertura = $('.abertura');
+  const palco = $('.abertura-palco', abertura);
   const globo = (() => {
     const canvas = $('.globo');
     const ctx = canvas.getContext('2d');
     const brilho = $('.brilho');
     const sprite = document.createElement('canvas');
-    sprite.width = sprite.height = 48;
+    sprite.width = sprite.height = 64;
     const sctx = sprite.getContext('2d');
-    const g = sctx.createRadialGradient(24, 24, 0, 24, 24, 24);
-    g.addColorStop(0, 'rgba(226,234,241,1)');
-    g.addColorStop(0.28, 'rgba(226,234,241,.85)');
+    // Miolo firme com borda definida e um brilho curto em volta: o degradê até a borda deixava o ponto borrado.
+    const g = sctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, 'rgba(236,242,247,1)');
+    g.addColorStop(0.3, 'rgba(236,242,247,1)');
+    g.addColorStop(0.4, 'rgba(226,234,241,.7)');
+    g.addColorStop(0.55, 'rgba(226,234,241,.18)');
+    g.addColorStop(0.78, 'rgba(226,234,241,.04)');
     g.addColorStop(1, 'rgba(226,234,241,0)');
     sctx.fillStyle = g;
-    sctx.fillRect(0, 0, 48, 48);
+    sctx.fillRect(0, 0, 64, 64);
 
     // Aparelho fraco ou celular começa na versão leve; se os quadros caírem durante o uso, desce mais um nível.
     const fraco = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
@@ -78,13 +83,85 @@
     const passoMin = toque ? 29 : 0;
     let nivel = fraco || toque || innerWidth < 760 ? 'leve' : 'cheio';
 
-    let W = 0, H = 0, R = 0, cx = 0, cy = 0, dpr = 1;
+    const D = 3.2;
+    let W = 0, H = 0, R = 0, cx = 0, cy = 0, dpr = 1, resp = 0;
     let pts = [], anel = [];
+    // Mensagens chegando: um risco de luz sai de um ponto do globo e chega ao ponto aceso, que pulsa ao receber.
+    // O ponto aceso fica parado diante de quem olha e o globo gira por baixo dele, para ele nunca passar para trás.
+    // Um pouco à esquerda e abaixo do centro: longe do título e da borda, onde o arco pareceria órbita.
+    const destino = unitario([-0.15, 0.2, 0.97]);
+    let msgs = [], pulsos = [], proxima = 0, acesoEm = -1e9;
+    let pulsosCel = [], proximaCel = 0, acesoCelEm = -1e9;
+    const tela = { x: 0, y: 0 }, rot = [0, 0, 0];
+    // Sem animação, três caminhos fixos contam a mesma história.
+    const origensFixas = [[0.55, -0.35, 0.76], [0.62, 0.35, 0.7], [0.05, -0.7, 0.71]].map(unitario);
     let giro = 0.6, inclX = 0, inclY = 0, alvoX = 0, alvoY = 0;
     let rodando = false, ultimo = 0, quadro = 0, visivel = true;
-    let contagem = 0, inicioContagem = 0;
+    let contagem = 0, inicioContagem = 0, lentas = 0;
     const ponteiro = { x: 0, y: 0, dentro: false };
     const brilhoPos = { x: 0, y: 0 };
+    // O globo vira a página: ao rolar, cada ponto sai do globo para o seu lugar no desenho de um celular, e volta ao subir.
+    let morf = 0, alvoMorf = 0, alvos = [];
+    const celular = { x: 0, y: 0, l: 0, a: 0, botao: null };
+    // Os pontos fogem do mouse e voltam devagar: fx e fy guardam o quanto cada um está afastado do seu lugar.
+    let fx = new Float32Array(0), fy = new Float32Array(0), restoFuga = false, kSai = 0, kVolta = 0;
+
+    // O desenho, em pixels a partir do canto de cima do aparelho: contorno, menu, título, texto, botão, imagem e mais texto.
+    function gerarAlvos(n) {
+      const l = celular.l, a = celular.a, m = l * 0.12, u = l - 2 * m;
+      const formas = [];
+      const traco = (p, peso, luz) => formas.push({ p, peso, luz });
+      const seg = (x0, y0, x1, y1, peso, luz) => traco([[x0, y0], [x1, y1]], peso, luz);
+      const caixa = (x0, y0, x1, y1, r, peso, luz) => {
+        const p = [];
+        [[x1 - r, y0 + r], [x1 - r, y1 - r], [x0 + r, y1 - r], [x0 + r, y0 + r]].forEach(([qx, qy], c) => {
+          for (let k = 0; k <= 6; k++) { const t = (c - 1 + k / 6) * Math.PI / 2; p.push([qx + Math.cos(t) * r, qy + Math.sin(t) * r]); }
+        });
+        p.push(p[0]);
+        traco(p, peso, luz);
+      };
+      caixa(0, 0, l, a, l * 0.17, 1, 0.95);
+      seg(l * 0.4, a * 0.04, l * 0.6, a * 0.04, 1, 0.8);
+      seg(m, a * 0.1, m + l * 0.2, a * 0.1, 0.8, 0.8);
+      seg(l - m - l * 0.14, a * 0.1, l - m, a * 0.1, 0.8, 0.6);
+      [0.78, 0.7, 0.46].forEach((w, i) => {
+        const y = a * (0.19 + i * 0.05);
+        seg(m, y, m + u * w, y, 1, 0.95);
+        seg(m, y + a * 0.012, m + u * w, y + a * 0.012, 1, 0.95);
+      });
+      [0.72, 0.5].forEach((w, i) => seg(m, a * (0.37 + i * 0.025), m + u * w, a * (0.37 + i * 0.025), 0.6, 0.5));
+      const b = { x: m, y: a * 0.45, l: u * 0.55, a: a * 0.056 };
+      caixa(b.x, b.y, b.x + b.l, b.y + b.a, b.a / 2, 1.3, 1);
+      celular.botao = b;
+      caixa(m, a * 0.57, l - m, a * 0.8, l * 0.05, 0.8, 0.55);
+      traco([[m + u * 0.08, a * 0.78], [m + u * 0.36, a * 0.66], [m + u * 0.55, a * 0.73], [m + u * 0.7, a * 0.68], [l - m - u * 0.06, a * 0.78]], 0.6, 0.45);
+      [0.8, 0.7, 0.45].forEach((w, i) => seg(m, a * (0.85 + i * 0.026), m + u * w, a * (0.85 + i * 0.026), 0.5, 0.4));
+      seg(l * 0.38, a * 0.965, l * 0.62, a * 0.965, 1, 0.7);
+
+      const pedacos = [];
+      let total = 0;
+      formas.forEach((f) => {
+        for (let k = 1; k < f.p.length; k++) {
+          const [x0, y0] = f.p[k - 1], [x1, y1] = f.p[k];
+          const c = Math.hypot(x1 - x0, y1 - y0) * f.peso;
+          if (c) { pedacos.push({ x0, y0, x1, y1, c, luz: f.luz }); total += c; }
+        }
+      });
+      const lista = new Array(n);
+      for (let i = 0, j = 0, acum = 0; i < n; i++) {
+        const alvo = ((i + 0.5) / n) * total;
+        while (j < pedacos.length - 1 && acum + pedacos[j].c < alvo) { acum += pedacos[j].c; j++; }
+        const pd = pedacos[j], f = limitar((alvo - acum) / pd.c, 0, 1);
+        const x = pd.x0 + (pd.x1 - pd.x0) * f, y = pd.y0 + (pd.y1 - pd.y0) * f, ang = Math.random() * Math.PI * 2;
+        lista[i] = {
+          x: x - l / 2, y: y - a / 2, luz: pd.luz, ordem: y + (Math.random() - 0.5) * a * 0.08,
+          // O alto se forma primeiro; no meio do caminho cada ponto se desvia um pouco, para parecer que se soltou.
+          d: 0.22 * (y / a) + Math.random() * 0.12, amp: R * (0.06 + Math.random() * 0.2), ox: Math.cos(ang), oy: Math.sin(ang),
+        };
+      }
+      // Os pontos do globo vêm de baixo para cima; os alvos na mesma ordem, e o globo parece se desenrolar em página.
+      return lista.sort((p, q) => q.ordem - p.ordem);
+    }
 
     function gerar() {
       const area = W * H;
@@ -103,27 +180,209 @@
       for (let i = 0; i < m; i++) {
         anel[i] = { a: Math.random() * Math.PI * 2, d: 1.42 + Math.pow(Math.random(), 1.6) * 0.42, h: (Math.random() - 0.5) * 0.05, s: 0.5 + Math.random() * 0.6 };
       }
+      alvos = gerarAlvos(n);
+      fx = new Float32Array(n); fy = new Float32Array(n); restoFuga = false;
+      msgs = [];
+    }
+
+    function unitario(v) {
+      const l = Math.hypot(v[0], v[1], v[2]);
+      return [v[0] / l, v[1] / l, v[2] / l];
+    }
+
+    function projetar(x, y, z) {
+      const esc = (D / (D - z)) * (1 + resp);
+      tela.x = cx + x * R * esc; tela.y = cy + y * R * esc;
+    }
+
+    // Caminho de a até o ponto aceso pela superfície, erguido no meio como um arco.
+    function arco(a, m) {
+      const w = Math.acos(limitar(a[0] * destino[0] + a[1] * destino[1] + a[2] * destino[2], -1, 1));
+      m.a = a; m.w = w; m.sw = Math.sin(w); m.alt = 0.08 + w * 0.13;
+      return m;
+    }
+
+    function noArco(m, s) {
+      const ka = Math.sin((1 - s) * m.w) / m.sw, kb = Math.sin(s * m.w) / m.sw, h = 1 + m.alt * Math.sin(Math.PI * s);
+      projetar((m.a[0] * ka + destino[0] * kb) * h, (m.a[1] * ka + destino[1] * kb) * h, (m.a[2] * ka + destino[2] * kb) * h);
+    }
+
+    // Ponto da mensagem na fração s do caminho: no globo, o arco até o ponto aceso; no celular, uma curva até o botão.
+    function posicao(m, s) {
+      if (!m.cel) { noArco(m, s); return; }
+      const a = (1 - s) * (1 - s), b = 2 * (1 - s) * s, c = s * s;
+      tela.x = a * m.ox + b * m.qx + c * m.tx; tela.y = a * m.oy + b * m.qy + c * m.ty;
+    }
+
+    function linha(m, de, ate, passos) {
+      ctx.beginPath();
+      for (let j = 0; j <= passos; j++) {
+        posicao(m, de + ((ate - de) * j) / passos);
+        if (j) ctx.lineTo(tela.x, tela.y); else ctx.moveTo(tela.x, tela.y);
+      }
+      ctx.stroke();
+    }
+
+    function girar(p, cY, sY, cX, sX) {
+      const z1 = p.x * sY + p.z * cY;
+      rot[0] = p.x * cY - p.z * sY; rot[1] = p.y * cX - z1 * sX; rot[2] = p.y * sX + z1 * cX;
+      return unitario(rot);
+    }
+
+    function lancar(t, cY, sY, cX, sX) {
+      proxima = t + 1100 + Math.random() * 1700;
+      for (let tentativa = 0; tentativa < 16; tentativa++) {
+        const i = (Math.random() * pts.length) | 0;
+        const a = girar(pts[i], cY, sY, cX, sX);
+        // Sai da face do globo, pela direita, a uma distância média do ponto aceso: perto da borda o arco parece órbita,
+        // e pela esquerda passaria embaixo do título.
+        const d = a[0] * destino[0] + a[1] * destino[1] + a[2] * destino[2];
+        if (a[2] < 0.55 || a[0] < -0.3 || d > 0.82 || d < 0.2) continue;
+        msgs.push({ o: i, ini: t, dur: 1400 + Math.acos(d) * 500, chegou: false });
+        return;
+      }
+    }
+
+    // No celular formado, a mensagem vem de fora do aparelho, dentro da tela; no computador, nunca do lado do título.
+    function lancarCelular(t) {
+      proximaCel = t + 1300 + Math.random() * 1400;
+      const b = celular.botao, tx = celular.x - celular.l / 2 + b.x + b.l / 2, ty = celular.y - celular.a / 2 + b.y + b.a / 2;
+      for (let tentativa = 0; tentativa < 20; tentativa++) {
+        const ang = Math.random() * Math.PI * 2, dist = celular.a * (0.45 + Math.random() * 0.3);
+        const ox = tx + Math.cos(ang) * dist, oy = ty + Math.sin(ang) * dist;
+        if (Math.abs(ox - celular.x) < celular.l / 2 + 24 && Math.abs(oy - celular.y) < celular.a / 2 + 24) continue;
+        if (ox < 16 || ox > W - 16 || oy < 80 || oy > H - 16 || (W > 760 && ox < celular.x - celular.l / 2)) continue;
+        const lado = Math.random() < 0.5 ? -0.3 : 0.3;
+        msgs.push({ cel: true, ox, oy, tx, ty, qx: (ox + tx) / 2 - (ty - oy) * lado, qy: (oy + ty) / 2 + (tx - ox) * lado, ini: t, dur: 1200 + dist * 1.2, chegou: false });
+        return;
+      }
+    }
+
+    // Uma mensagem a caminho: o caminho percorrido marcado de leve, que se apaga depois da chegada, e o risco com cauda
+    // que afina para trás e cabeça acesa. Devolve se já chegou.
+    function cometa(m, u, f, base) {
+      const s = u < 1 ? (1 - Math.cos(Math.PI * u)) / 2 : 1;
+      ctx.lineWidth = 1;
+      ctx.globalAlpha = 0.24 * (u < 1 ? 1 : 1 - (u - 1) / 0.6) * f;
+      linha(m, 0, s, 32);
+      if (u >= 1) return true;
+      const de = Math.max(0, s - 0.38), N = 12;
+      for (let j = 0; j < N; j++) {
+        const g = (j + 1) / N;
+        ctx.globalAlpha = g * g * f;
+        ctx.lineWidth = 0.6 + g * 2.2;
+        linha(m, de + ((s - de) * j) / N, de + (s - de) * g, 2);
+      }
+      posicao(m, s);
+      const tc = base * 3.2;
+      ctx.globalAlpha = f;
+      ctx.drawImage(sprite, tela.x - tc / 2, tela.y - tc / 2, tc, tc);
+      return false;
+    }
+
+    function mensagens(t, cY, sY, cX, sX, base) {
+      ctx.strokeStyle = ctx.fillStyle = 'rgb(236,242,247)';
+      ctx.lineCap = 'round';
+      // Quando o globo começa a virar página, as mensagens do globo somem logo no começo da rolagem; as do celular
+      // só aparecem com ele formado.
+      const f = 1 - limitar(morf * 4, 0, 1), fc = limitar((morf - 0.9) / 0.08, 0, 1);
+      if (!rodando) {
+        ctx.lineWidth = 1;
+        ctx.globalAlpha = 0.24 * f;
+        if (f > 0) for (let i = 0; i < origensFixas.length; i++) linha(arco(origensFixas[i], {}), 0, 1, 40);
+      } else {
+        if (morf) proxima = t + 900;
+        else if (t >= proxima && msgs.length < (nivel === 'cheio' ? 3 : 2)) lancar(t, cY, sY, cX, sX);
+        if (morf < 0.98) proximaCel = t + 700;
+        else if (t >= proximaCel && msgs.length < 2) lancarCelular(t);
+        for (let i = msgs.length - 1; i >= 0; i--) {
+          const m = msgs[i];
+          const u = (t - m.ini) / m.dur, fm = m.cel ? fc : f;
+          if (u > 1.6 || fm <= 0) { msgs.splice(i, 1); continue; }
+          if (!m.cel) arco(girar(pts[m.o], cY, sY, cX, sX), m);
+          if (cometa(m, u, fm, base) && !m.chegou) {
+            m.chegou = true;
+            if (m.cel) { acesoCelEm = t; pulsosCel.push(t); } else { acesoEm = t; pulsos.push(t); }
+          }
+        }
+      }
+      // O ponto aceso, com o anel fino que o separa dos outros pontos mesmo parado. Na página, ele vira o botão.
+      projetar(destino[0], destino[1], destino[2]);
+      const b = celular.botao, vb = suave(limitar((morf - 0.15) / 0.6, 0, 1));
+      const lx = tela.x + (celular.x - celular.l / 2 + b.x + b.l / 2 - tela.x) * vb;
+      const ly = tela.y + (celular.y - celular.a / 2 + b.y + b.a / 2 - tela.y) * vb;
+      const k = rodando ? Math.max(0, 1 - (t - acesoEm) / 700) : 0;
+      const tp = base * (4 + 2.5 * k) * (1 - vb * 0.5);
+      ctx.globalAlpha = 0.9 * (1 - vb);
+      ctx.drawImage(sprite, lx - tp / 2, ly - tp / 2, tp, tp);
+      ctx.lineWidth = 1;
+      ctx.globalAlpha = (0.4 + 0.4 * k) * f;
+      ctx.beginPath(); ctx.arc(lx, ly, base * 3.4, 0, Math.PI * 2); ctx.stroke();
+      for (let i = pulsos.length - 1; i >= 0; i--) {
+        const p = (t - pulsos[i]) / 1000;
+        if (!rodando || p >= 1) { pulsos.splice(i, 1); continue; }
+        const e = 1 - Math.pow(1 - p, 3);
+        ctx.globalAlpha = 0.6 * Math.pow(1 - p, 1.5) * f;
+        ctx.beginPath(); ctx.arc(lx, ly, base * (3.4 + 7 * e), 0, Math.PI * 2); ctx.stroke();
+      }
+      // O botão só se preenche quando os pontos dele já chegaram; antes disso o preenchimento era uma mancha solta.
+      const vf = limitar((morf - 0.7) / 0.3, 0, 1);
+      if (vf > 0 && ctx.roundRect) {
+        // Ao receber uma mensagem, o botão acende e solta um contorno que se abre e some, como o ponto aceso no globo.
+        const kc = rodando ? Math.max(0, 1 - (t - acesoCelEm) / 700) : 0;
+        const bx = celular.x - celular.l / 2 + b.x, by = celular.y - celular.a / 2 + b.y;
+        ctx.globalAlpha = (0.16 + 0.24 * kc) * vf * vf;
+        ctx.beginPath(); ctx.roundRect(bx, by, b.l, b.a, b.a / 2); ctx.fill();
+        ctx.lineWidth = 1;
+        for (let i = pulsosCel.length - 1; i >= 0; i--) {
+          const p = (t - pulsosCel[i]) / 1000;
+          if (!rodando || p >= 1) { pulsosCel.splice(i, 1); continue; }
+          const e = (1 - Math.pow(1 - p, 3)) * base * 3.5;
+          ctx.globalAlpha = 0.6 * Math.pow(1 - p, 1.5) * vf;
+          ctx.beginPath(); ctx.roundRect(bx - e, by - e, b.l + 2 * e, b.a + 2 * e, b.a / 2 + e); ctx.stroke();
+        }
+      }
+    }
+
+    function suave(q) { return q * q * (3 - 2 * q); }
+
+    function rolar(p) {
+      alvoMorf = p;
+      if (!rodando) { morf = p; desenhar(0); }
     }
 
     function medir() {
-      W = abertura.clientWidth; H = abertura.clientHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, nivel === 'cheio' ? 2 : 1.5);
+      W = palco.clientWidth; H = palco.clientHeight;
+      // Densidade até 2: com 1,5 o celular de tela 3x via o globo com metade da nitidez. Aparelho fraco fica em 1,5,
+      // porque o 2 quase dobra os pontos a pintar e o celular lento simulado passou a engasgar.
+      dpr = Math.min(window.devicePixelRatio || 1, fraco ? 1.5 : 2);
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (W <= 760) { R = Math.min(W * 0.38, 200); cx = W * 0.6; cy = Math.min(H * 0.27, 240); }
-      else { R = Math.min(H * 0.36, W * 0.24); cx = W * 0.72; cy = H * 0.5; }
+      // No celular o texto sai de cena e o desenho fica no meio da tela; no computador, no lugar do globo.
+      if (W <= 760) {
+        R = Math.min(W * 0.38, 200); cx = W * 0.6; cy = Math.min(H * 0.27, 240);
+        celular.a = Math.min(H * 0.64, W * 1.3); celular.x = W / 2; celular.y = H * 0.5;
+      } else {
+        R = Math.min(H * 0.36, W * 0.24); cx = W * 0.72; cy = H * 0.5;
+        celular.a = Math.min(H * 0.7, R * 2.2); celular.x = cx; celular.y = H * 0.48;
+      }
+      celular.l = celular.a * 0.48;
       gerar();
     }
 
     function desenhar(t) {
       ctx.clearRect(0, 0, W, H);
       ctx.globalCompositeOperation = 'lighter';
-      const D = 3.2;
       const ay = giro + inclY, ax = -0.28 + inclX;
       const cY = Math.cos(ay), sY = Math.sin(ay), cX = Math.cos(ax), sX = Math.sin(ax);
       const base = Math.max(W <= 760 ? 2.3 : 1.9, R / 70);
-      const resp = rodando ? Math.sin(t * 0.0006) * 0.012 : 0;
+      const tamCelular = Math.max(3.8, base * 0.95);
+      resp = rodando ? Math.sin(t * 0.0006) * 0.012 : 0;
+      const fuga = rodando && (ponteiro.dentro || restoFuga);
+      // Abre um círculo em volta do cursor; no desenho do celular, menor, para as linhas só se curvarem.
+      const raio = R * (0.3 - 0.1 * morf), raio2 = raio * raio;
+      let maiorFuga = 0;
       for (let i = 0; i < pts.length; i++) {
         const p = pts[i];
         const x1 = p.x * cY - p.z * sY;
@@ -132,14 +391,44 @@
         const z2 = p.y * sX + z1 * cX;
         const esc = (D / (D - z2)) * (1 + resp);
         const prof = (z2 + 1) * 0.5;
-        const tam = base * p.s * (0.55 + prof * 1.05) * esc;
-        ctx.globalAlpha = 0.1 + Math.pow(prof, 1.7) * 0.85;
-        ctx.drawImage(sprite, cx + x1 * R * esc - tam / 2, cy + y2 * R * esc - tam / 2, tam, tam);
+        let x = cx + x1 * R * esc, y = cy + y2 * R * esc;
+        let tam = base * p.s * (0.55 + prof * 1.05) * esc;
+        let alfa = 0.1 + Math.pow(prof, 1.7) * 0.85;
+        if (morf > 0) {
+          const a = alvos[i];
+          const q = limitar((morf - a.d) / 0.66, 0, 1);
+          if (q > 0) {
+            const e = suave(q), o = Math.sin(Math.PI * e) * a.amp;
+            x += (celular.x + a.x - x) * e + a.ox * o;
+            y += (celular.y + a.y - y) * e + a.oy * o;
+            tam += (tamCelular - tam) * e;
+            alfa += (a.luz - alfa) * e;
+          }
+        }
+        if (fuga) {
+          let ax = 0, ay = 0;
+          if (ponteiro.dentro) {
+            const dx = x - ponteiro.x, dy = y - ponteiro.y, d2 = dx * dx + dy * dy;
+            if (d2 < raio2 && d2 > 0.01) {
+              const d = Math.sqrt(d2), e = ((raio - d) * 0.75) / d;
+              ax = dx * e; ay = dy * e;
+            }
+          }
+          // Foge rápido e volta devagar.
+          const k = ax * ax + ay * ay > fx[i] * fx[i] + fy[i] * fy[i] ? kSai : kVolta;
+          fx[i] += (ax - fx[i]) * k; fy[i] += (ay - fy[i]) * k;
+          x += fx[i]; y += fy[i];
+          maiorFuga = Math.max(maiorFuga, Math.abs(fx[i]) + Math.abs(fy[i]));
+        }
+        ctx.globalAlpha = alfa;
+        ctx.drawImage(sprite, x - tam / 2, y - tam / 2, tam, tam);
       }
-      // Anel em outro plano, girando ao contrário, para dar profundidade.
+      // Anel em outro plano, girando ao contrário, para dar profundidade. Na página, ele se apaga.
       const ga = -giro * 1.7, iA = 1.18 + inclX * 0.6;
       const cA = Math.cos(iA), sA = Math.sin(iA), cG = Math.cos(inclY), sG = Math.sin(inclY);
-      for (let i = 0; i < anel.length; i++) {
+      if (fuga) restoFuga = maiorFuga > 0.05;
+      const fica = 1 - limitar(morf * 2, 0, 1);
+      for (let i = 0; fica > 0 && i < anel.length; i++) {
         const q = anel[i];
         const a = q.a + ga;
         const x = Math.cos(a) * q.d, z = Math.sin(a) * q.d, y = q.h;
@@ -150,9 +439,10 @@
         const esc = D / (D - z2 * 0.8);
         const prof = limitar((z2 + 1.9) / 3.8, 0, 1);
         const tam = base * q.s * (0.5 + prof) * esc;
-        ctx.globalAlpha = 0.06 + prof * 0.5;
+        ctx.globalAlpha = (0.06 + prof * 0.5) * fica;
         ctx.drawImage(sprite, cx + x2 * R * esc - tam / 2, cy + y2 * R * esc - tam / 2, tam, tam);
       }
+      mensagens(t, cY, sY, cX, sX, base);
       ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = 'source-over';
     }
@@ -164,8 +454,12 @@
       if (t - inicioContagem < 2000) return;
       const fps = (contagem * 1000) / (t - inicioContagem);
       inicioContagem = t; contagem = 0;
-      if (nivel === 'cheio' && fps < 45) { nivel = 'leve'; medir(); }
-      else if (nivel === 'leve' && fps < (toque ? 20 : 26)) { nivel = 'parado'; ligar(); desenhar(0); }
+      // Só rebaixa com duas medições lentas seguidas: uma engasgada (outra aba, um carregamento) não tira o anel para sempre.
+      lentas = fps < (nivel === 'cheio' ? 45 : toque ? 20 : 26) ? lentas + 1 : 0;
+      if (lentas < 2) return;
+      lentas = 0;
+      if (nivel === 'cheio') { nivel = 'leve'; medir(); }
+      else if (nivel === 'leve') { nivel = 'parado'; ligar(); desenhar(0); }
     }
 
     function passo(t) {
@@ -177,6 +471,10 @@
       const k = 1 - Math.pow(0.04, dt);
       inclX += (alvoX - inclX) * k;
       inclY += (alvoY - inclY) * k;
+      // A rolagem do mouse anda aos saltos; o desenho alcança a rolagem em pouco mais de um décimo de segundo.
+      morf += (alvoMorf - morf) * (1 - Math.pow(0.0004, dt));
+      if (Math.abs(alvoMorf - morf) < 0.001) morf = alvoMorf;
+      kSai = 1 - Math.pow(0.00005, dt); kVolta = 1 - Math.pow(0.03, dt);
       desenhar(t);
       if (ponteiro.dentro) {
         const kb = 1 - Math.pow(0.002, dt);
@@ -189,12 +487,12 @@
 
     function ligar() {
       const deve = !reduz && nivel !== 'parado' && visivel && !document.hidden;
-      if (deve && !rodando) { rodando = true; ultimo = 0; inicioContagem = 0; quadro = requestAnimationFrame(passo); }
+      if (deve && !rodando) { rodando = true; ultimo = 0; inicioContagem = 0; proxima = performance.now() + 900; quadro = requestAnimationFrame(passo); }
       else if (!deve && rodando) { rodando = false; cancelAnimationFrame(quadro); desenhar(0); }
     }
 
-    abertura.addEventListener('pointermove', (e) => {
-      const r = abertura.getBoundingClientRect();
+    palco.addEventListener('pointermove', (e) => {
+      const r = palco.getBoundingClientRect();
       ponteiro.x = e.clientX - r.left; ponteiro.y = e.clientY - r.top;
       const mouse = e.pointerType === 'mouse';
       if (mouse && !ponteiro.dentro && !reduz) {
@@ -207,21 +505,21 @@
       alvoX = -((ponteiro.y - cy) / H) * 0.7;
     });
     const sair = () => { ponteiro.dentro = false; alvoX = alvoY = 0; abertura.classList.remove('mouse-dentro'); };
-    abertura.addEventListener('pointerleave', sair);
-    abertura.addEventListener('pointercancel', sair);
-    abertura.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') sair(); });
+    palco.addEventListener('pointerleave', sair);
+    palco.addEventListener('pointercancel', sair);
+    palco.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') sair(); });
 
-    new IntersectionObserver((ent) => { visivel = ent[ent.length - 1].isIntersecting; ligar(); }).observe(abertura);
+    new IntersectionObserver((ent) => { visivel = ent[ent.length - 1].isIntersecting; ligar(); }).observe(palco);
     document.addEventListener('visibilitychange', ligar);
     let espera = 0;
     new ResizeObserver(() => {
       cancelAnimationFrame(espera);
       espera = requestAnimationFrame(() => { medir(); if (!rodando) desenhar(0); });
-    }).observe(abertura);
+    }).observe(palco);
 
     medir();
     desenhar(0);
-    return { ligar };
+    return { ligar, rolar };
   })();
 
   /* ---------- Botão que puxa o mouse ---------- */
@@ -573,10 +871,28 @@
   const barras = $$('.trilha em', como);
   let passoAtual = -1;
 
+  const conteudoAbertura = $('.abertura-conteudo', abertura);
+  const veuAbertura = $('.abertura-veu', abertura);
+  const luzAbertura = $('.abertura-luz', abertura);
+  let textoAbertura = -1;
+  // No celular o texto fica na frente do globo: sai de cena para o desenho da página ocupar a tela. O véu e a luz saem
+  // junto: o véu escurecia a metade de baixo do desenho, e sem ele a luz virava uma faixa clara atrás do celular.
+  function mostrarTextoAbertura(o) {
+    if (o === textoAbertura) return;
+    textoAbertura = o;
+    conteudoAbertura.style.opacity = veuAbertura.style.opacity = luzAbertura.style.opacity = o < 1 ? o.toFixed(3) : '';
+    conteudoAbertura.style.transform = o < 1 ? 'translate3d(0,' + ((o - 1) * 40).toFixed(1) + 'px,0)' : '';
+    conteudoAbertura.style.visibility = o > 0 ? '' : 'hidden';
+  }
+
   let rolagemLigada = false;
   function aplicarModos() {
     const comoLigado = !reduz && innerWidth > 760 && innerHeight >= 560;
+    // Tela baixa (celular deitado) não prende a abertura: o texto não caberia no palco.
+    const aberturaLigada = !reduz && innerHeight >= 560;
     rolagemLigada = !reduz;
+    abertura.classList.toggle('rolagem', aberturaLigada);
+    if (!aberturaLigada) { globo.rolar(0); mostrarTextoAbertura(1); }
     virada.classList.toggle('rolagem', !reduz);
     como.classList.toggle('rolagem', comoLigado);
     faixa.ligar();
@@ -591,6 +907,15 @@
     const vh = innerHeight;
     topo.classList.toggle('rolou', scrollY > 24);
     if (!rolagemLigada) return;
+
+    if (abertura.classList.contains('rolagem')) {
+      const ra = abertura.getBoundingClientRect();
+      if (ra.bottom > 0) {
+        const p = limitar(-ra.top / Math.max(1, abertura.offsetHeight - vh), 0, 1);
+        globo.rolar(limitar((p - 0.04) / 0.74, 0, 1));
+        mostrarTextoAbertura(innerWidth <= 760 ? 1 - limitar(p / 0.2, 0, 1) : 1);
+      }
+    }
 
     const rv = virada.getBoundingClientRect();
     if (rv.bottom > 0 && rv.top < vh) {

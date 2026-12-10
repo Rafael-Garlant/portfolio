@@ -205,14 +205,18 @@ svg { width: 1.15em; height: 1.15em; flex: none; }
 .link-seco:hover { text-decoration-color: var(--cromo); }
 
 /* ---------- 1. Abertura ---------- */
-.abertura {
+.abertura { position: relative; }
+.abertura-palco {
   position: relative; isolation: isolate; overflow: hidden;
   min-height: 100vh; min-height: 100svh;
   display: flex; align-items: center;
   padding: calc(var(--topo) + 40px) 0 96px;
   touch-action: pan-y;
 }
-.abertura > [aria-hidden="true"] { position: absolute; inset: 0; pointer-events: none; }
+/* Com rolagem, a abertura fica presa enquanto o globo vira a página. */
+.abertura.rolagem { height: 185vh; }
+.abertura.rolagem .abertura-palco { position: sticky; top: 0; }
+.abertura-palco > [aria-hidden="true"] { position: absolute; inset: 0; pointer-events: none; }
 .abertura-luz {
   z-index: 0;
   background:
@@ -235,6 +239,9 @@ svg { width: 1.15em; height: 1.15em; flex: none; }
 .abertura.mouse-dentro .brilho { opacity: 1; }
 .grao {
   z-index: 3; opacity: .05;
+  /* Some no pé: a textura deixava a abertura mais clara que a seção seguinte, e a emenda aparecia ao rolar. */
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent);
+  mask-image: linear-gradient(180deg, #000 55%, transparent);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .abertura-conteudo { position: relative; z-index: 4; }
@@ -942,7 +949,7 @@ html.js .nao-achou h1 { animation: aparece .9s var(--saida) .1s both; }
   html:not(.js) .topo-linha { height: auto; flex-wrap: wrap; padding: 10px 0; }
   html:not(.js) .nav ul { gap: 16px; }
 
-  .abertura { align-items: flex-end; padding: calc(var(--topo) + 36vh) 0 64px; }
+  .abertura-palco { align-items: flex-end; padding: calc(var(--topo) + 36vh) 0 64px; }
   .abertura-veu {
     background: linear-gradient(180deg, rgba(10, 10, 11, 0) 22%, rgba(10, 10, 11, .7) 44%, rgba(10, 10, 11, .94) 64%, var(--fundo) 100%);
   }
