@@ -492,6 +492,8 @@ html.js .publico.aberto .publico-vertical { opacity: 0; transition: opacity .12s
   height: 100%; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); gap: clamp(20px, 3vh, 32px);
   padding: calc(var(--topo) + 20px) 0 clamp(28px, 5vh, 56px);
 }
+/* relative: os pontos que seguem a página pousam no título dentro do trilho e andam com ele. */
+.trabalhos-trilho { position: relative; }
 .trabalhos.presa .trabalhos-trilho { display: flex; align-items: center; gap: clamp(40px, 5vw, 80px); width: max-content; }
 .trabalhos.presa .cabeca { flex: none; width: clamp(280px, 27vw, 420px); }
 .trabalhos.presa .cabeca h2 { font-size: clamp(40px, 4.6vw, 76px); }

@@ -1208,11 +1208,11 @@
     const final = $('.fim .botao-grande');
     const secoes = $$('main > section');
     const faixaEl = $('.faixa');
-    const titulos = $$('main h2').filter((el) => !el.closest('.virada'));
-    const frasesVirada = $$('.virada-texto h2, .virada-texto p');
-    const linhas = $$('.virada-nota, .publico-frase, .fim-chamada > p, .passo h3');
-    const cartoes = $$('.publico, .janela, .item, .conversa, .passo');
-    const botoes = $$('main .botao, .conversa-convite');
+    const titulos = $$('main h2');
+    // O passo de Como funciona não tem caixa, só a linha de baixo: o canto dele era um ponto solto na ponta da linha.
+    const linhas = $$('.virada-texto p, .virada-nota, .publico-frase, .fim-chamada > p, .passo h3, .passo-texto p');
+    const cartoes = $$('.publico, .janela, .item, .conversa');
+    const botoes = $$('main .botao, .conversa-convite, .botao-form');
     const JUNTA = '.publico, .trabalho, .item, .conversa, main .botao, .conversa-convite';
     const pts = Array.from({ length: N }, () => {
       const el = document.createElement('span');
@@ -1220,16 +1220,16 @@
       camada.append(el);
       return { el, casa: camada, x: 0, y: 0, voo: null, sumindo: null };
     });
-    let ativo = false, modo = 'pousado', foco = null, espera = 0, soltar = 0, rolouEm = 0, largura = innerWidth;
+    let ativo = false, modo = 'pousado', foco = null, espera = 0, soltar = 0, rolouEm = 0, largura = innerWidth, tocando = false;
     let voos = [], quadro = 0, W = 0, H = 0, textos = [];
 
     const T = (x, y, k) => 'translate(' + x.toFixed(1) + 'px, ' + y.toFixed(1) + 'px)' + (k ? ' scale(' + k + ')' : '');
     const caixa = (el) => el.getBoundingClientRect();
     const raio = (el) => parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
-    // Pousado, o ponto mora na peça que se move com o que ele marca: o cartão da galeria, o palco preso da seção,
-    // ou a camada da página. Assim o palco preso não passa por baixo dele.
+    // Pousado, o ponto mora na peça que se move com o que ele marca: o cartão ou o trilho da galeria, o palco preso
+    // da seção, ou a camada da página. Assim nem o palco preso nem a galeria passam por baixo dele.
     function casaDe(el) {
-      const t = el.closest('.trabalho');
+      const t = el.closest('.trabalho, .trabalhos-trilho');
       if (t) return t;
       const palco = el.closest('.virada-palco, .trabalhos-palco, .como-palco');
       return palco && getComputedStyle(palco).position === 'sticky' ? palco : camada;
@@ -1255,8 +1255,9 @@
     }
     const sobreTexto = (x, y, f) => textos.some((c) => x > c.left - f && x < c.right + f && y > c.top - f && y < c.bottom + f);
 
-    // Logo depois da última letra de cada linha (ou só da última), na altura de um ponto final.
-    function pontas(el, todas) {
+    // Logo depois da última letra do texto, na altura de um ponto final. Só a última linha: no meio do parágrafo, o
+    // ponto parecia pontuação fora do lugar.
+    function fimDoTexto(el) {
       intervalo.selectNodeContents(el);
       const ls = [];
       for (const r of intervalo.getClientRects()) {
@@ -1265,12 +1266,10 @@
         if (l) { l.right = Math.max(l.right, r.right); l.top = Math.min(l.top, r.top); l.bottom = Math.max(l.bottom, r.bottom); }
         else ls.push({ top: r.top, bottom: r.bottom, right: r.right });
       }
-      ls.sort((a, b) => a.top - b.top);
-      return (todas ? ls : ls.slice(-1)).map((l) => {
-        const alt = l.bottom - l.top, x = l.right + Math.max(14, alt * 0.22);
-        // Linha que encosta na borda da tela: o ponto desce para logo abaixo da última letra.
-        return x > innerWidth - 12 ? { x: l.right - 6, y: l.bottom + 10 } : { x, y: l.top + alt * 0.64 };
-      });
+      if (!ls.length) return [];
+      const l = ls.reduce((a, b) => (b.top > a.top ? b : a)), alt = l.bottom - l.top;
+      // Colado como um ponto final; texto que encosta na borda da tela fica sem ponto.
+      return [{ x: l.right + Math.max(9, alt * 0.13), y: l.top + alt * 0.64 }];
     }
     // Contorno de um retângulo de cantos redondos, afastado o; devolve o ponto na fração u, no sentido do relógio.
     function contorno(r, raioR, o) {
@@ -1289,8 +1288,8 @@
       };
     }
 
-    // Lugares livres na tela agora, os mais perto do meio dela primeiro; fixos são os que já têm ponto.
-    function vagas(fixos, n) {
+    // Todos os lugares bons na tela agora, os mais perto do meio dela primeiro.
+    function lugares() {
       const cima = topo.offsetHeight + 14, baixo = innerHeight - 14, L = innerWidth;
       const centro = { x: L / 2, y: innerHeight * 0.48 };
       const cands = [];
@@ -1299,27 +1298,30 @@
       // Painel fechado e passo que ainda não é o da vez estão na página, mas não à vista.
       const escondido = (el) => el.closest('.publico:not(.aberto)') || (el.closest('.como.rolagem') && !el.closest('.passo.ativo'));
       const por = (el, lista, peso) => { const casa = casaDe(el); lista.forEach((c) => cands.push({ ...c, casa, peso })); };
-      titulos.forEach((el) => { if (visivel(el)) por(el, pontas(el, false), 0); });
-      frasesVirada.forEach((el) => { if (visivel(el)) por(el, pontas(el, true), 0.4); });
-      linhas.forEach((el) => { if (!escondido(el) && visivel(el)) por(el, pontas(el, false), 2.2); });
+      titulos.forEach((el) => { if (visivel(el)) por(el, fimDoTexto(el), 0); });
+      linhas.forEach((el) => { if (!escondido(el) && visivel(el)) por(el, fimDoTexto(el), 1.6); });
       botoes.forEach((el) => {
         const r = visivel(el), y = r && r.top + r.height / 2;
         if (r) { por(el, [{ x: r.right, y }], 0.6); por(el, [{ x: r.left, y }], 0.8); por(el, [{ x: r.left + r.width / 2, y: r.top }], 1.2); }
       });
       cartoes.forEach((el) => {
-        if (escondido(el) || el.closest('.como.rolagem')) return;
+        if (escondido(el)) return;
         const r = visivel(el);
         if (!r) return;
         const k = raio(el) * (1 - Math.SQRT1_2);
         por(el, [{ x: r.right - k, y: r.top + k }], 1); por(el, [{ x: r.left + k, y: r.top + k }], 1.3);
         por(el, [{ x: r.right - k, y: r.bottom - k }], 1.6); por(el, [{ x: r.left + k, y: r.bottom - k }], 1.8);
       });
-      const longe = (c, lista, d) => lista.every((o) => Math.hypot(o.x - c.x, o.y - c.y) > d);
-      const bons = cands.filter((c) => c.y > cima && c.y < baixo && c.x > 12 && c.x < L - 12 && !sobreTexto(c.x, c.y, 8) && longe(c, fixos, 40))
+      return cands.filter((c) => c.y > cima && c.y < baixo && c.x > 12 && c.x < L - 12 && !sobreTexto(c.x, c.y, 8))
         .map((c) => ({ ...c, nota: Math.hypot(c.x - centro.x, (c.y - centro.y) * 1.3) + c.peso * 140 }))
         .sort((a, b) => a.nota - b.nota);
-      const escolhidas = [], espaco = L <= 760 ? 44 : 56;
+    }
+    // Dos lugares bons, n longe dos que já têm ponto (fixos) e longe uns dos outros.
+    function vagas(bons, fixos, n) {
+      const longe = (c, lista, d) => lista.every((o) => Math.hypot(o.x - c.x, o.y - c.y) > d);
+      const escolhidas = [], espaco = innerWidth <= 760 ? 44 : 56;
       for (const c of bons) {
+        if (!longe(c, fixos, 40)) continue;
         if (escolhidas.length === n) break;
         if (longe(c, escolhidas, espaco)) escolhidas.push(c);
       }
@@ -1384,6 +1386,8 @@
     }
     // Voa da peça onde está até o lugar (x, y) da tela, que passa a ser medido a partir da casa.
     function voar(p, casa, x, y, atraso, aoChegar) {
+      // Apagando, ele sai de onde estava, já escondido.
+      if (p.sumindo) { p.sumindo.cancel(); p.sumindo = null; p.el.hidden = true; }
       let o = ondeEsta(p), de;
       const vh = innerHeight, vw = innerWidth;
       const solto = (p.voo && p.voo.saiu) || o.y < -40 || o.y > vh + 40 || o.x < -40 || o.x > vw + 40;
@@ -1396,7 +1400,7 @@
       if (p.voo) tirar(p.voo);
       const rc = caixa(casa), para = { casa, x: x - rc.left, y: y - rc.top }, d = Math.hypot(x - o.x, y - o.y);
       if (d < 2 && !p.el.hidden) { pousar(p, casa, para.x, para.y); return; }
-      const v = { p, de, para, lado: curvaLivre(o, x, y), ini: performance.now() + (atraso || 0), dur: limitar(480 + d * 0.6, 560, 900), saiu: false, chegou: false, aoChegar };
+      const v = { p, de, para, lado: curvaLivre(o, x, y), ini: performance.now() + (atraso || 0), dur: limitar(300 + d * 0.35, 350, 550), saiu: false, chegou: false, aoChegar };
       p.voo = v;
       voos.push(v);
       girar();
@@ -1408,7 +1412,7 @@
       pousar(p, v.para.casa, v.para.x, v.para.y);
       // A chegada acende o ponto: ele cresce e assenta.
       p.el.animate([{ transform: T(p.x, p.y, 0.2), opacity: 0.6 }, { transform: T(p.x, p.y, 1.9), opacity: 1, offset: 0.3 }, { transform: T(p.x, p.y, 1) }],
-        { duration: 520, easing: 'cubic-bezier(.16, 1, .3, 1)' });
+        { duration: 380, easing: 'cubic-bezier(.16, 1, .3, 1)' });
       if (v.aoChegar) v.aoChegar();
     }
 
@@ -1479,7 +1483,7 @@
       const alvo = el.matches('.trabalho') ? $('.janela', el) : el;
       const r = caixa(alvo), casa = casaDe(alvo), em = contorno(r, raio(alvo), alvo.matches('.botao, .conversa-convite') ? 9 : 5), fase = Math.random();
       const lugares = Array.from({ length: N }, (_, i) => em(fase + i / N));
-      distribuir(lugares, { x: r.left + r.width / 2, y: r.top + r.height / 2 }).forEach(({ p, l }, i) => voar(p, casa, l.x, l.y, i * 30));
+      distribuir(lugares, { x: r.left + r.width / 2, y: r.top + r.height / 2 }).forEach(({ p, l }, i) => voar(p, casa, l.x, l.y, i * 20));
     }
     // No fechamento, todos vão para o botão do WhatsApp, um depois do outro, e ele pulsa a cada chegada.
     function irAoFinal() {
@@ -1487,7 +1491,7 @@
       modo = 'final';
       const r = caixa(final), em = contorno(r, raio(final), 2);
       const lugares = Array.from({ length: N }, (_, i) => em(0.06 + i / N));
-      distribuir(lugares, { x: r.left + r.width / 2, y: r.top + r.height / 2 }).forEach(({ p, l }, i) => voar(p, camada, l.x, l.y, i * 120, pontosFim.receber));
+      distribuir(lugares, { x: r.left + r.width / 2, y: r.top + r.height / 2 }).forEach(({ p, l }, i) => voar(p, camada, l.x, l.y, i * 80, pontosFim.receber));
     }
     const finalNaTela = () => { const r = caixa(final); return r.top > topo.offsetHeight && r.bottom < innerHeight - 8; };
 
@@ -1496,22 +1500,29 @@
     function assentar() {
       espera = 0;
       if (!ativo) return;
+      // Dedo parado na tela ainda é rolagem: os pontos esperam ele soltar.
+      if (tocando) { adiar(110); return; }
       medirTextos();
       if (foco) { juntar(foco); return; }
       if (finalNaTela()) { irAoFinal(); return; }
-      const cima = topo.offsetHeight + 10, baixo = innerHeight - 10;
+      const bons = lugares();
+      // Fica quem ainda está num lugar bom. Só não estar em cima de texto não basta: no passo preso de Como funciona
+      // o título muda embaixo do ponto, e ele ficava solto no vazio.
       const firme = (p) => {
         if (p.el.hidden && !p.voo) return false;
         const d = destino(p);
-        return d.y > cima && d.y < baixo && d.x > 8 && d.x < innerWidth - 8 && !sobreTexto(d.x, d.y, 6);
+        return bons.some((c) => Math.hypot(c.x - d.x, c.y - d.y) < 6);
       };
       const ficam = modo === 'pousado' ? pts.filter(firme) : [];
       modo = 'pousado';
       const vao = pts.filter((p) => !ficam.includes(p));
       if (!vao.length) return;
       const fixos = ficam.map((p) => ({ ...destino(p), casa: (p.voo && p.voo.para.casa) || p.casa }));
-      pares(vao, vagas(fixos, vao.length)).sort((a, b) => a.l.y - b.l.y)
-        .forEach(({ p, l }, i) => voar(p, l.casa, l.x, l.y, i * 70));
+      const ida = pares(vao, vagas(bons, fixos, vao.length)).sort((a, b) => a.l.y - b.l.y);
+      ida.forEach(({ p, l }, i) => voar(p, l.casa, l.x, l.y, i * 40));
+      // Sem lugar bom na tela, o ponto se apaga e espera: parado onde estava, ficava solto num vazio ou meio escondido
+      // atrás do topo.
+      vao.filter((p) => !ida.some((q) => q.p === p)).forEach((p) => apagar(p, 250));
     }
     function adiar(ms) { clearTimeout(espera); espera = setTimeout(assentar, ms); }
 
@@ -1535,13 +1546,16 @@
       ativo = false; foco = null;
       clearTimeout(espera); clearTimeout(soltar);
       voos.slice().forEach(tirar);
-      pts.forEach((p) => {
-        if (p.el.hidden || p.sumindo) return;
-        if (reduz) { p.el.hidden = true; return; }
-        const a = p.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, easing: 'ease-out', fill: 'forwards' });
-        p.sumindo = a;
-        a.finished.then(() => { p.el.hidden = true; p.sumindo = null; a.cancel(); }).catch(() => {});
-      });
+      pts.forEach((p) => apagar(p, 450));
+    }
+    function apagar(p, ms) {
+      if (p.voo) tirar(p.voo);
+      if (p.el.hidden || p.sumindo) return;
+      const o = ondeEsta(p);
+      if (reduz || o.y < -30 || o.y > innerHeight + 30 || o.x < -30 || o.x > innerWidth + 30) { p.el.hidden = true; return; }
+      const a = p.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, easing: 'ease-out', fill: 'forwards' });
+      p.sumindo = a;
+      a.finished.then(() => { p.el.hidden = true; p.sumindo = null; a.cancel(); }).catch(() => {});
     }
 
     // Chamada a cada rolagem: os pontos existem do fim da virada para baixo.
@@ -1554,7 +1568,7 @@
       rolouEm = performance.now();
       foco = null;
       clearTimeout(soltar);
-      adiar(170);
+      adiar(110);
     }
 
     // Mouse em cima de cartão ou botão: os pontos se juntam em volta. O navegador também avisa quando a página
@@ -1572,6 +1586,8 @@
       clearTimeout(soltar);
       soltar = setTimeout(() => { if (foco === el) { foco = null; assentar(); } }, 280);
     });
+    addEventListener('touchstart', () => { tocando = true; }, { passive: true });
+    ['touchend', 'touchcancel'].forEach((tipo) => addEventListener(tipo, (e) => { tocando = e.touches.length > 0; }, { passive: true }));
     // No toque, o toque no cartão faz o mesmo, até a próxima rolagem.
     if (toque) document.addEventListener('click', (e) => {
       const el = ativo && e.target.closest(JUNTA);
