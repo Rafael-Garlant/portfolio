@@ -30,8 +30,8 @@ SITUACOES = ['sem site (e-mail gratuito)', 'domínio não abre', 'site com erro'
              'domínio leva a rede social', 'sem e-mail: conferir no Google', 'e-mail do contador: conferir no Google',
              'site no ar']
 CABECALHO = ['situação do site', 'tipo', 'nome', 'razão social', 'ramo', 'aberta em', 'porte', 'capital social',
-             'telefone 1', 'telefone 2', 'WhatsApp', 'e-mail', 'endereço testado', 'endereço', 'bairro', 'CEP', 'CNPJ']
-LARGURAS = [30, 17, 36, 36, 44, 14, 13, 17, 15, 15, 17, 34, 32, 44, 24, 11, 17]
+             'telefone 1', 'telefone 2', 'WhatsApp', 'aviso do telefone', 'e-mail', 'endereço testado', 'endereço', 'bairro', 'CEP', 'CNPJ']
+LARGURAS = [30, 17, 36, 36, 44, 14, 13, 17, 15, 15, 17, 40, 34, 32, 44, 24, 11, 17]
 # (fundo, texto) de cada grupo: verde é lead forte, amarelo falta conferir, cinza já tem site.
 CORES = {'forte': ('DCFCE7', '166534'), 'conferir': ('FEF3C7', '92400E'), 'tem site': ('F3F4F6', '6B7280')}
 
@@ -136,8 +136,38 @@ def tabela(url):
     return dict((c[0], c[1]) for c in map(campos, linhas_do_zip(url)) if len(c) > 1)
 
 
+DDDS = {str(d) for d in (*range(11, 20), 21, 22, 24, 27, 28, *range(31, 36), 37, 38, *range(41, 50), 51,
+                         *range(53, 56), *range(61, 70), 71, *range(73, 76), 77, 79, *range(81, 90), *range(91, 100))}
+
+
+def suspeito(ddd, numero):
+    """Número que não existe: DDD inválido, começa com 0 ou 1, ou é um dígito só ou sequência."""
+    ddd, numero = re.sub(r'\D', '', ddd).lstrip('0'), re.sub(r'\D', '', numero)
+    return (ddd not in DDDS or len(numero) != 8 or numero[0] in '01' or len(set(numero)) == 1
+            or numero in '0123456789' or numero in '9876543210')
+
+
+def marcar_telefones(linhas):
+    """Põe a coluna "aviso do telefone" depois do WhatsApp. Número em 3 ou mais empresas da lista é, quase
+    sempre, do contador que abriu os CNPJs, não de quem decide."""
+    partes = lambda t: (re.match(r'\((\d*)\)\s*(\d+)', t) or re.match(r'()()', '')).groups()
+    conta = Counter(t for l in linhas for t in (l[8], l[9]) if t)
+    novas = []
+    for l in linhas:
+        avisos = []
+        for i, t in ((1, l[8]), (2, l[9])):
+            if t and suspeito(*partes(t)):
+                avisos.append(f'tel. {i} não existe')
+            elif t and conta[t] >= 3:
+                avisos.append(f'tel. {i} em {conta[t]} empresas: provável contador')
+        novas.append(l[:11] + ['; '.join(avisos)] + l[11:])
+    return novas
+
+
 def whatsapp(ddd, numero):
     """Link wa.me do celular. A Receita guarda o celular com 8 dígitos, sem o 9 da frente: ele volta aqui."""
+    if suspeito(ddd, numero):
+        return ''
     ddd, numero = re.sub(r'\D', '', ddd).lstrip('0'), re.sub(r'\D', '', numero)
     if len(numero) == 8 and numero[0] in '6789':
         numero = '9' + numero
@@ -198,7 +228,9 @@ def gravar_planilha(caminho, linhas, filtros):
             celulas[1].font = cor_do_tipo[linha[1]]
         celulas[5].number_format = 'DD/MM/YYYY'
         celulas[7].number_format = '"R$" #,##0.00'
-        for cel, rotulo in ((celulas[10], 'abrir conversa'), (celulas[12], None)):
+        if celulas[11].value:
+            celulas[11].font = Font(bold=True, color=CORES['conferir'][1])
+        for cel, rotulo in ((celulas[10], 'abrir conversa'), (celulas[13], None)):
             if cel.value:
                 cel.hyperlink, cel.font = cel.value, link
                 cel.value = rotulo or cel.value
@@ -317,7 +349,7 @@ def principal():
                        l['email'], l.get('final', ''),
                        ' '.join(x for x in (c[13], c[14], c[15], c[16]) if x.strip()), c[17], c[18],
                        f'{c[0]}{c[1]}{c[2]}'])
-    gravar_planilha(saida, linhas, {'Município (código da Receita)': f'{cidade} ({arg.municipio})',
+    gravar_planilha(saida, marcar_telefones(linhas), {'Município (código da Receita)': f'{cidade} ({arg.municipio})',
                                     'Abertas desde': date.fromisoformat(arg.desde).strftime('%d/%m/%Y'),
                                     'Base da Receita': arg.mes,
                                     'Fora da lista': 'MEI, filiais, holdings e o que não é empresa'})
