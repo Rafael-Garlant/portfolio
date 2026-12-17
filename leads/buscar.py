@@ -18,6 +18,8 @@ GRATUITOS = {'gmail.com', 'hotmail.com', 'hotmail.com.br', 'outlook.com', 'outlo
              'yahoo.com', 'yahoo.com.br', 'bol.com.br', 'uol.com.br', 'terra.com.br', 'ig.com.br', 'icloud.com',
              'me.com', 'globo.com', 'globomail.com', 'zipmail.com.br', 'protonmail.com', 'proton.me'}
 CARA_DE_CONTADOR = re.compile(r'contab|contabil|escrit|fiscal|assessoria')
+# Contador com Gmail: "arcontabil500", "admcont276". "cont" sozinho pegaria contato, encontro e desconto.
+CONTADOR_NO_NOME = re.compile(r'contab|contador|fiscal|cont\d')
 HOLDINGS = {'6462000', '6463800'}  # participação em outras empresas: não vende ao público
 # Pelo começo do código do ramo (CNAE). "PJ" é o profissional que fatura como empresa para um só contratante:
 # raramente compra site. A lista é palpite a ajustar com as respostas; o resto fica em "outros".
@@ -318,6 +320,8 @@ def principal():
         dom = email.rsplit('@', 1)[1] if '@' in email else ''
         if not dom:
             situacao = 'sem e-mail: conferir no Google'
+        elif dom in GRATUITOS and CONTADOR_NO_NOME.search(email.split('@')[0]):
+            situacao = 'e-mail do contador: conferir no Google'
         elif dom in GRATUITOS:
             situacao = 'sem site (e-mail gratuito)'
         elif dominios[dom] >= 5 or CARA_DE_CONTADOR.search(dom):
